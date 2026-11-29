@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAYEGAN — Attendance</title>
+<meta name="description" content="Signature-based class attendance with on-device computer vision. Photos are never stored; only protected signature hashes are kept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="attendance.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="SHAYEGAN home">
+    <svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Shayegan mark">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4fd8"/><stop offset="0.55" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2e88"/>
+        </linearGradient>
+      </defs>
+      <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="rgba(139,61,255,.12)" stroke="url(#lg1)" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="32,14 47.59,23 47.59,41 32,50 16.41,41 16.41,23" fill="none" stroke="#ff4fd8" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="32,23 39.79,27.5 39.79,36.5 32,41 24.21,36.5 24.21,27.5" fill="url(#lg1)"/>
+      <circle cx="32" cy="32" r="3" fill="#0a0618"/>
+    </svg>
+    <span>SHAYEGAN</span>
+  </a>
+  <nav>
+    <a href="index.html#movies">Movies</a><a href="index.html#series">Series</a><a href="index.html#games">Games</a>
+    <a href="index.html#apps">Apps</a><a href="index.html#projects">Projects</a><a href="index.html#news">News</a>
+    <a href="attendance.html" class="cta">Attendance</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="block att-hero">
+    <h1 class="glitch">ATTENDANCE</h1>
+    <p class="section-note">Signature-based class attendance, verified with computer vision <b>entirely on this device</b>. Your photo is processed in memory and discarded — it is never uploaded and never stored. What is stored is a protected hash of your signature that cannot be turned back into an image. Not even the professor can see anyone's signature photo, because no photo exists after processing.</p>
+    <div id="sessionBar" class="session-bar">Loading…</div>
+  </section>
+
+  <section class="block">
+    <h2>Student check-in</h2>
+    <p class="section-note">Sign on plain paper with dark ink. Draw this session's challenge shape in the <b>top-right corner</b> of the paper. One photo may contain <b>two signatures</b> — each one is detected and checked separately.</p>
+
+    <div class="mode-row" role="radiogroup" aria-label="Mode">
+      <label><input type="radio" name="attMode" value="auto" checked> Check in (auto-identify)</label>
+      <label><input type="radio" name="attMode" value="verify"> Verify me (name + PIN)</label>
+      <label><input type="radio" name="attMode" value="enroll"> Enroll my signature</label>
+    </div>
+
+    <div id="enrollBox" class="subbox" style="display:none">
+      <h3>Enrollment (once)</h3>
+      <p>Pick your name, set a 4-digit PIN, then photograph your signature <b>twice</b> (two natural signatures, not tracings). Only protected hashes of the two samples are stored; the photos are discarded.</p>
+      <div class="form-row">
+        <select id="enrollPerson" aria-label="Your name"></select>
+        <input id="enrollPin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" aria-label="PIN">
+        <button id="enrollStart" class="btn">Start enrollment</button>
+      </div>
+      <p id="enrollStep" class="step-note"></p>
+    </div>
+
+    <div id="verifyBox" class="subbox" style="display:none">
+      <h3>Verify me</h3>
+      <div class="form-row">
+        <select id="verifyPerson" aria-label="Your name"></select>
+        <input id="verifyPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="PIN">
+      </div>
+    </div>
+
+    <div class="capture-row">
+      <button id="camBtn" class="btn">Use camera</button>
+      <button id="snapBtn" class="btn" style="display:none">Take photo</button>
+      <label class="btn ghost" for="fileInput">Choose photo</label>
+      <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
+    </div>
+    <video id="camVideo" autoplay playsinline style="display:none"></video>
+    <canvas id="previewCanvas" width="288" height="144" style="display:none" aria-label="Detected signature preview"></canvas>
+    <div id="resultBox" class="result" style="display:none"></div>
+  </section>
+
+  <section class="block">
+    <h2>Professor panel</h2>
+    <div id="profLocked" class="subbox">
+      <p>Attendance lists are visible only here, behind the professor password. The password is stored only as a salted hash on this device.</p>
+      <div class="form-row">
+        <input id="profPw" type="password" placeholder="Professor password" aria-label="Professor password">
+        <button id="profLoginBtn" class="btn">Unlock</button>
+      </div>
+      <p class="step-note">First time here? The password you enter now becomes the professor password for this device.</p>
+    </div>
+
+    <div id="profPanel" style="display:none">
+      <div class="subbox">
+        <h3>Session</h3>
+        <div class="form-row">
+          <button id="newSessionBtn" class="btn">Start new session</button>
+          <button id="closeSessionBtn" class="btn ghost">Close current session</button>
+          <label class="check"><input type="checkbox" id="requireShape" checked> Require challenge shape</label>
+        </div>
+        <p class="step-note">Each new session picks a random challenge shape (triangle, square, circle or star) that students must draw on the paper. Old photos from earlier sessions fail this check.</p>
+      </div>
+
+      <div class="subbox">
+        <h3>Roster</h3>
+        <div class="form-row">
+          <input id="newName" type="text" placeholder="Full name (English)" aria-label="Full name in English">
+          <input id="newNameFa" type="text" placeholder="نام (فارسی)" aria-label="Full name in Persian" dir="rtl" lang="fa">
+          <select id="newRole" aria-label="Role">
+            <option value="student">Student</option>
+            <option value="guest">Guest</option>
+            <option value="professor">Professor</option>
+          </select>
+          <button id="addPersonBtn" class="btn">Add</button>
+        </div>
+        <table class="att-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Enrollment</th><th></th></tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+
+      <div class="subbox">
+        <h3>Attendance list</h3>
+        <div class="form-row">
+          <select id="sessionSelect" aria-label="Session"></select>
+          <button id="exportCsvBtn" class="btn ghost">Export CSV</button>
+        </div>
+        <p id="attSummary" class="step-note"></p>
+        <table class="att-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Time</th><th>Match</th><th>Capture</th><th>Flag</th></tr></thead>
+          <tbody id="attBody"></tbody>
+        </table>
+        <p class="step-note">“Review” means the match score was borderline — the professor decides. No signature images exist anywhere in this system, so there is nothing to view or download.</p>
+      </div>
+
+      <div class="subbox">
+        <h3>Data on this device</h3>
+        <div class="form-row">
+          <button id="exportJsonBtn" class="btn ghost">Export data (JSON)</button>
+          <label class="btn ghost" for="importJsonInput">Import data</label>
+          <input id="importJsonInput" type="file" accept="application/json" hidden>
+          <button id="wipeBtn" class="btn danger">Delete all data</button>
+        </div>
+        <p class="step-note">Everything lives in this browser on this device (roster, protected signature hashes, attendance records). Export regularly and keep the file safe — it contains no photos and no reversible signature images.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <svg class="pipeline" viewBox="0 0 1100 150" role="img" aria-label="Processing pipeline diagram">
+      <defs>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#00e5ff"/>
+        </linearGradient>
+      </defs>
+      <g font-family="Rajdhani, sans-serif" font-size="15" fill="#e8e2ff" text-anchor="middle">
+        <g>
+          <rect x="5" y="45" width="120" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="65" y="72">Photo</text><text x="65" y="92" font-size="12" fill="#b9a8e8">in memory only</text>
+        </g>
+        <path d="M125 75 H150" stroke="#8b3dff" stroke-width="2" marker-end="url(#arr)"/>
+        <g>
+          <rect x="155" y="45" width="130" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="220" y="72">Grayscale + blur</text><text x="220" y="92" font-size="12" fill="#b9a8e8">Otsu threshold</text>
+        </g>
+        <path d="M285 75 H310" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="315" y="45" width="150" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="390" y="72">Connected components</text><text x="390" y="92" font-size="12" fill="#b9a8e8">+ stroke clustering</text>
+        </g>
+        <path d="M465 75 H490" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="495" y="45" width="140" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="565" y="72">Normalization</text><text x="565" y="92" font-size="12" fill="#b9a8e8">centroid + scale</text>
+        </g>
+        <path d="M635 75 H660" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="665" y="45" width="150" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="740" y="72">Features</text><text x="740" y="92" font-size="12" fill="#b9a8e8">grid · Hu · skeleton</text>
+        </g>
+        <path d="M815 75 H840" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="845" y="45" width="120" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="905" y="72">Protected hash</text><text x="905" y="92" font-size="12" fill="#b9a8e8">256-bit SimHash</text>
+        </g>
+        <path d="M965 75 H990" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="995" y="45" width="100" height="60" rx="8" fill="#150b2e" stroke="url(#pg)"/>
+          <text x="1045" y="72">Match</text><text x="1045" y="92" font-size="12" fill="#b9a8e8">score + flag</text>
+        </g>
+      </g>
+      <text x="550" y="25" font-family="Orbitron, sans-serif" font-size="16" fill="#ff4fd8" text-anchor="middle">ON-DEVICE PIPELINE — THE PHOTO NEVER LEAVES THIS BROWSER</text>
+      <text x="550" y="135" font-family="Rajdhani, sans-serif" font-size="13" fill="#b9a8e8" text-anchor="middle">Challenge shape: contour tracing + polygon approximation · Replay guard: 1024-bit photo fingerprint · Templates: per-student seeded hash, no image stored</text>
+    </svg>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>Security by design</h3>
+        <ul>
+          <li><b>No photo storage.</b> The image exists only in memory during processing, then it is discarded. There is no server and no upload.</li>
+          <li><b>Templates are hashes, not images.</b> Each signature becomes a 256-bit locality-sensitive hash (SimHash) computed with a per-student random seed, plus coarse statistics (aspect ratio, ink density, skeleton endpoints, Hu moments). Rebuilding an image from 256 sign bits is infeasible.</li>
+          <li><b>The professor sees results, not signatures.</b> The panel shows names, times and match scores only.</li>
+          <li><b>No accounts at all.</b> There is no sign-up and no login anywhere in this module — nothing to register, nothing to leak. Students pick their name and sign; the optional PIN is only a local check on this device.</li>
+          <li><b>Passwords/PINs</b> are stored as salted SHA-256 hashes.</li>
+        </ul>
+      </div>
+      <div class="how-card">
+        <h3>Anti-cheating</h3>
+        <ul>
+          <li><b>Per-session challenge shape:</b> a random shape must be drawn fresh on the paper each session — yesterday's photo fails.</li>
+          <li><b>Live capture preferred:</b> camera photos are marked as such; gallery uploads are flagged in the record.</li>
+          <li><b>Replay guard:</b> a 1024-bit fingerprint of every accepted photo is kept for the session; resubmitting the same photo is rejected.</li>
+          <li><b>One check-in per person per session</b>, and borderline matches are flagged “review” instead of silently accepted.</li>
+          <li><b>Two signatures, one photo:</b> stroke clustering separates them and each is matched on its own.</li>
+        </ul>
+      </div>
+      <div class="how-card">
+        <h3>Honest limits</h3>
+        <ul>
+          <li>This is a static site with no backend: <b>all data lives in this browser on this device</b>. Run it on the professor's device (or one classroom device) and export the data regularly.</li>
+          <li>Signature matching here is a course-project matcher (validated on synthetic tests), not a forensic system. Keep the challenge shape on and review flagged records.</li>
+          <li>Good photos matter: dark ink, plain paper, even light, signature large in frame.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>SHAYEGAN — Attendance module · Computer Vision course project · Processing happens locally in your browser.</p>
+</footer>
+
+<script src="attendance.js?v=1"></script>
+</body>
+</html>

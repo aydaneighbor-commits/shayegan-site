@@ -226,7 +226,7 @@ function analyzeFace(grayImg, face) {
       const mid = cols.slice(Math.floor(cols.length / 2) - k, Math.floor(cols.length / 2) + k);
       const midY = mid.reduce((a, b) => a + b, 0) / mid.length;
       // Smile: corners higher (smaller y) than center.
-      smile = Math.max(-1, Math.min(1, ((midY - (leftY + rightY) / 2) / fh) * 8));
+      smile = Math.max(-1, Math.min(1, ((midY - (leftY + rightY) / 2) / fh) * 9));
       // Wide mouth supports smile.
       if (mw / fw > 0.42 && smile > 0) smile = Math.min(1, smile * 1.25);
     }
@@ -401,7 +401,7 @@ if (typeof document !== 'undefined') {
         }
         const my = cy + fh * 0.3;
         x.strokeStyle = '#7a3b2e'; x.lineWidth = 4;
-        if (st[1] === 'smile') { x.beginPath(); x.ellipse(cx, my - fh * 0.06, fw * 0.2, fh * 0.09, 0, Math.PI * 0.15, Math.PI * 0.85); x.stroke(); }
+        if (st[1] === 'smile') { x.beginPath(); x.ellipse(cx, my - fh * 0.09, fw * 0.21, fh * 0.13, 0, Math.PI * 0.12, Math.PI * 0.88); x.stroke(); }
         else { x.beginPath(); x.moveTo(cx - fw * 0.15, my); x.lineTo(cx + fw * 0.15, my); x.stroke(); }
       }
       frames.push({ t: fi * 5, img: x.getImageData(0, 0, W, H) });

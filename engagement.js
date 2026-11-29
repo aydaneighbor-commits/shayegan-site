@@ -14,17 +14,20 @@
 // Frames are { w, h, data: Uint8ClampedArray } in RGBA order (canvas ImageData-like).
 
 function downscaleRGBA(frame, maxW) {
-  if (frame.w <= maxW) return frame;
-  const scale = maxW / frame.w;
-  const w2 = Math.round(frame.w * scale), h2 = Math.round(frame.h * scale);
+  // Accept both {w,h,data} and canvas ImageData {width,height,data}.
+  const fw = frame.w ?? frame.width, fh = frame.h ?? frame.height;
+  const src = { w: fw, h: fh, data: frame.data };
+  if (src.w <= maxW) return src;
+  const scale = maxW / src.w;
+  const w2 = Math.round(src.w * scale), h2 = Math.round(src.h * scale);
   const out = new Uint8ClampedArray(w2 * h2 * 4);
   for (let y = 0; y < h2; y++) {
-    const sy = Math.min(frame.h - 1, (y / scale) | 0);
+    const sy = Math.min(src.h - 1, (y / scale) | 0);
     for (let x = 0; x < w2; x++) {
-      const sx = Math.min(frame.w - 1, (x / scale) | 0);
-      const si = (sy * frame.w + sx) * 4, di = (y * w2 + x) * 4;
-      out[di] = frame.data[si]; out[di + 1] = frame.data[si + 1];
-      out[di + 2] = frame.data[si + 2]; out[di + 3] = 255;
+      const sx = Math.min(src.w - 1, (x / scale) | 0);
+      const si = (sy * src.w + sx) * 4, di = (y * w2 + x) * 4;
+      out[di] = src.data[si]; out[di + 1] = src.data[si + 1];
+      out[di + 2] = src.data[si + 2]; out[di + 3] = 255;
     }
   }
   return { w: w2, h: h2, data: out };

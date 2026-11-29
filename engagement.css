@@ -1,0 +1,15 @@
+/* Engagement page styles (extends attendance.css). */
+.dist-bar { display: flex; height: 22px; border-radius: 8px; overflow: hidden; border: 1px solid #8b3dff; margin: 10px 0; }
+.dist-seg { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 16px; }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.chart { width: 100%; height: auto; margin: 8px 0 18px; }
+.track-card { border: 1px solid rgba(139, 61, 255, .55); border-radius: 12px; padding: 14px; margin: 12px 0; background: rgba(21, 11, 46, .6); }
+.track-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+.track-head b { font-family: Orbitron, sans-serif; color: #00e5ff; }
+.seat-label { background: #0a0618; color: #e8e2ff; border: 1px solid #8b3dff; border-radius: 8px; padding: 7px 10px; font-family: Rajdhani, sans-serif; }
+.att-score { color: #b9a8e8; }
+.timeline { display: flex; gap: 2px; height: 18px; margin: 6px 0; }
+.timeline .seg { flex: 1; border-radius: 3px; min-width: 6px; }
+.shares { color: #e8e2ff; font-size: .98rem; }

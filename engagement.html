@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAYEGAN — Engagement</title>
+<meta name="description" content="Classroom engagement analysis with on-device computer vision: per-student state trends from session photos or video. Nothing is uploaded or stored.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="attendance.css?v=1">
+<link rel="stylesheet" href="engagement.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="SHAYEGAN home">
+    <svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Shayegan mark">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4fd8"/><stop offset="0.55" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2e88"/>
+        </linearGradient>
+      </defs>
+      <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="rgba(139,61,255,.12)" stroke="url(#lg1)" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="32,14 47.59,23 47.59,41 32,50 16.41,41 16.41,23" fill="none" stroke="#ff4fd8" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="32,23 39.79,27.5 39.79,36.5 32,41 24.21,36.5 24.21,27.5" fill="url(#lg1)"/>
+      <circle cx="32" cy="32" r="3" fill="#0a0618"/>
+    </svg>
+    <span>SHAYEGAN</span>
+  </a>
+  <nav>
+    <a href="index.html#movies">Movies</a><a href="index.html#series">Series</a><a href="index.html#games">Games</a>
+    <a href="index.html#apps">Apps</a><a href="index.html#projects">Projects</a><a href="index.html#news">News</a>
+    <a href="attendance.html">Attendance</a><a href="engagement.html" class="cta">Engagement</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="block att-hero">
+    <h1 class="glitch">ENGAGEMENT</h1>
+    <p class="section-note">Give it photos or a video from a class session and it estimates <b>each student's state over time</b> — attentive, happy/engaged, tired, distracted/away — using classic computer-vision cues, <b>entirely on this device</b>. Frames are processed in memory and discarded: no image is uploaded or stored, no face is recognized, and students are followed anonymously by seat position. Only state labels with timestamps are kept.</p>
+  </section>
+
+  <section class="block">
+    <h2>Analyze a session</h2>
+    <div class="subbox">
+      <h3>Option A — photos</h3>
+      <p>Select several photos taken during the session (they are analyzed in filename order).</p>
+      <div class="form-row">
+        <label class="btn" for="photoInput">Choose photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <div class="subbox">
+      <h3>Option B — video</h3>
+      <p>Select a session video. Frames are sampled every few seconds (max 40 frames).</p>
+      <div class="form-row">
+        <label class="btn" for="videoInput">Choose video</label>
+        <input id="videoInput" type="file" accept="video/*" hidden>
+        <label>Every <input id="frameInterval" type="number" value="3" min="1" max="30" style="width:64px"> seconds</label>
+      </div>
+    </div>
+    <div class="subbox">
+      <h3>Option C — synthetic demo</h3>
+      <p>No photos handy? Run the built-in demo: six drawn classroom frames with three students whose states change over time. No real people involved.</p>
+      <div class="form-row">
+        <button id="demoBtn" class="btn">Run demo</button>
+      </div>
+    </div>
+    <p id="engStatus" class="step-note"></p>
+    <div id="resultsBox"></div>
+  </section>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <svg class="pipeline" viewBox="0 0 1100 150" role="img" aria-label="Processing pipeline diagram">
+      <defs>
+        <linearGradient id="pg2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#00e5ff"/>
+        </linearGradient>
+      </defs>
+      <g font-family="Rajdhani, sans-serif" font-size="15" fill="#e8e2ff" text-anchor="middle">
+        <g>
+          <rect x="5" y="45" width="130" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="70" y="72">Frames</text><text x="70" y="92" font-size="12" fill="#b9a8e8">photos / video</text>
+        </g>
+        <path d="M135 75 H160" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="165" y="45" width="150" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="240" y="72">Skin segmentation</text><text x="240" y="92" font-size="12" fill="#b9a8e8">YCbCr + morphology</text>
+        </g>
+        <path d="M315 75 H340" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="345" y="45" width="140" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="415" y="72">Face candidates</text><text x="415" y="92" font-size="12" fill="#b9a8e8">components + NMS</text>
+        </g>
+        <path d="M485 75 H510" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="515" y="45" width="170" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="600" y="72">Eyes · mouth · tilt</text><text x="600" y="92" font-size="12" fill="#b9a8e8">dark-blob analysis</text>
+        </g>
+        <path d="M685 75 H710" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="715" y="45" width="130" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="780" y="72">State estimate</text><text x="780" y="92" font-size="12" fill="#b9a8e8">rule-based cues</text>
+        </g>
+        <path d="M845 75 H870" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="875" y="45" width="100" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="925" y="72">Seat tracking</text><text x="925" y="92" font-size="12" fill="#b9a8e8">anonymous</text>
+        </g>
+        <path d="M975 75 H1000" stroke="#8b3dff" stroke-width="2"/>
+        <g>
+          <rect x="1005" y="45" width="90" height="60" rx="8" fill="#150b2e" stroke="url(#pg2)"/>
+          <text x="1050" y="72">Trends</text><text x="1050" y="92" font-size="12" fill="#b9a8e8">per student</text>
+        </g>
+      </g>
+      <text x="550" y="25" font-family="Orbitron, sans-serif" font-size="16" fill="#ff4fd8" text-anchor="middle">ON-DEVICE PIPELINE — FRAMES NEVER LEAVE THIS BROWSER</text>
+      <text x="550" y="135" font-family="Rajdhani, sans-serif" font-size="13" fill="#b9a8e8" text-anchor="middle">Attentive: eyes open, facing forward · Happy: smile curvature · Tired: eyes closed · Distracted: face turned away or missing · Tracking by seat position, never by identity</text>
+    </svg>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>Privacy by design</h3>
+        <ul>
+          <li><b>Nothing is stored.</b> Photos and video frames exist only in memory during analysis and are then discarded. There is no server and no upload.</li>
+          <li><b>No face recognition.</b> Students are followed across frames by seat position (anonymous tracks). Naming a seat is manual and optional.</li>
+          <li><b>Output is labels only:</b> state + timestamp + confidence. No images, no face templates, nothing to download or leak.</li>
+        </ul>
+      </div>
+      <div class="how-card">
+        <h3>What the states mean</h3>
+        <ul>
+          <li><b>Attentive</b> — face visible and roughly frontal, eyes open.</li>
+          <li><b>Happy / engaged</b> — mouth corners raised (smile curvature).</li>
+          <li><b>Tired / sleepy</b> — eyes closed or nearly closed in that frame.</li>
+          <li><b>Distracted / away</b> — face turned away, head strongly tilted, or the student is not visible at their seat.</li>
+          <li><b>Uncertain</b> — cues are ambiguous; the system says so instead of guessing.</li>
+        </ul>
+      </div>
+      <div class="how-card">
+        <h3>Honest limits</h3>
+        <ul>
+          <li>These are <b>visual-cue estimates</b> from classic CV heuristics (validated on synthetic tests), not measurements of real emotion or attention, and never a diagnosis.</li>
+          <li>Results depend on lighting, distance, occlusion (hands, masks, other students) and camera angle. Frontal, evenly lit, medium-distance shots work best.</li>
+          <li>Use the trends as a conversation starter for teaching — not as grades or evidence about a person.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>SHAYEGAN — Engagement module · Computer Vision course project · Processing happens locally in your browser.</p>
+</footer>
+
+<script src="engagement.js?v=1"></script>
+</body>
+</html>

@@ -27,13 +27,20 @@ function fallbackSVG(seed, item, section) {
 
 function posterBlock(item, i, section) {
   const wide = section === "games" || section === "apps";
-  const cls = wide ? "poster-wrap poster-wide" : "poster-wrap poster-portrait";
+  const hasMedia = Boolean(item.poster || item.icon);
+  const cls = (wide ? "poster-wrap poster-wide" : "poster-wrap poster-portrait") +
+    (item.icon && !item.poster ? " app-icon-wrap" : "");
+  // Fallback pattern stays hidden behind real media and is only revealed
+  // if the hotlinked poster/logo fails to load.
+  const reveal = "this.parentElement.querySelector('.poster-fallback').removeAttribute('hidden');this.remove()";
   const img = item.poster
-    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
     : item.icon
-    ? `<img class="poster-img app-icon-img" src="${item.icon}" alt="${item.title} logo" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+    ? `<img class="poster-img app-icon-img" src="${item.icon}" alt="${item.title} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
     : "";
-  return `<div class="${cls}">${fallbackSVG(i + 1, item, section)}${img}</div>`;
+  const fallback = fallbackSVG(i + 1, item, section)
+    .replace('class="poster-fallback"', `class="poster-fallback"${hasMedia ? " hidden" : ""}`);
+  return `<div class="${cls}">${fallback}${img}</div>`;
 }
 
 const WL_KEY = "shayegan-watchlist-v1";
@@ -74,6 +81,8 @@ function card(item, i, section) {
     chip.addEventListener("click", () => {
       const input = document.getElementById("catalog-search");
       input.value = chip.dataset.genre;
+      activeGenre = "";
+      document.querySelectorAll("[data-genre-filter]").forEach((b) => b.classList.remove("active"));
       applyCatalogFilter();
       document.getElementById("start").scrollIntoView({ behavior: "smooth" });
     }));
@@ -126,46 +135,105 @@ function renderWatchlist() {
   });
 }
 
+const PAGE_SIZE = 8;
+const SECTION_DEFS = [
+  { name: "movies", gridId: "movie-grid", offset: 0, label: "Movies" },
+  { name: "series", gridId: "series-grid", offset: 2, label: "Series & Anime" },
+  { name: "games", gridId: "game-grid", offset: 4, label: "Games" },
+  { name: "apps", gridId: "app-grid", offset: 6, label: "Apps & Tools" },
+];
+// Full catalog stays in memory (scalable to ~10k entries); only one
+// page per section is rendered into the DOM at a time.
+let catalogEntries = { movies: [], series: [], games: [], apps: [] };
+let visibleCounts = { movies: PAGE_SIZE, series: PAGE_SIZE, games: PAGE_SIZE, apps: PAGE_SIZE };
 let activeFilter = "all";
 let activeSort = "featured";
 let activeGenre = "";
-function applyCatalogFilter() {
-  const q = (document.getElementById("catalog-search").value || "").trim().toLowerCase();
-  let shown = 0, total = 0;
-  document.querySelectorAll(".catalog-card").forEach((c) => {
-    total++;
-    const match = (!q || c.dataset.search.includes(q)) &&
-      (!activeGenre || c.dataset.search.includes(activeGenre.toLowerCase())) &&
-      (activeFilter === "all" || c.dataset.section === activeFilter);
-    c.hidden = !match;
-    if (match) shown++;
+
+function entrySearchText(item) {
+  return (item.title + " " + (item.year || "") + " " + (item.genres || []).join(" ") +
+    " " + (item.description || "") + " " + (item.pick || "")).toLowerCase();
+}
+function matchingEntries(sectionName) {
+  if (activeFilter !== "all" && activeFilter !== sectionName) return [];
+  const input = document.getElementById("catalog-search");
+  const q = ((input && input.value) || "").trim().toLowerCase();
+  const genre = activeGenre.toLowerCase();
+  const matches = (catalogEntries[sectionName] || []).filter((entry) =>
+    (!q || entry.search.includes(q)) && (!genre || entry.search.includes(genre)));
+  if (activeSort === "title") matches.sort((a, b) => a.item.title.localeCompare(b.item.title));
+  else if (activeSort === "year-desc") matches.sort((a, b) => (Number(b.item.year) || 0) - (Number(a.item.year) || 0));
+  else if (activeSort === "year-asc") matches.sort((a, b) => (Number(a.item.year) || 9999) - (Number(b.item.year) || 9999));
+  else matches.sort((a, b) => a.order - b.order);
+  return matches;
+}
+function ensureShowMoreControls(def) {
+  const grid = document.getElementById(def.gridId);
+  if (!grid) return null;
+  let row = document.querySelector(`[data-show-more-for="${def.gridId}"]`);
+  if (row) return row;
+  row = document.createElement("div");
+  row.className = "show-more-row";
+  row.dataset.showMoreFor = def.gridId;
+  row.innerHTML = `<button type="button" class="btn show-more-btn" data-show-more="${def.name}"></button>` +
+    `<button type="button" class="btn show-less-btn" data-show-less="${def.name}" hidden>Show less</button>`;
+  grid.after(row);
+  row.querySelector("[data-show-more]").addEventListener("click", () => {
+    visibleCounts[def.name] += PAGE_SIZE;
+    renderCatalog(false);
+  });
+  row.querySelector("[data-show-less]").addEventListener("click", () => {
+    visibleCounts[def.name] = PAGE_SIZE;
+    renderCatalog(false);
+    const section = document.getElementById(def.name);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+  });
+  return row;
+}
+function renderCatalog(resetPagination) {
+  if (resetPagination) {
+    SECTION_DEFS.forEach((def) => { visibleCounts[def.name] = PAGE_SIZE; });
+  }
+  let rendered = 0;
+  let matchingTotal = 0;
+  SECTION_DEFS.forEach((def) => {
+    const grid = document.getElementById(def.gridId);
+    if (!grid) return;
+    const matches = matchingEntries(def.name);
+    matchingTotal += matches.length;
+    const slice = matches.slice(0, visibleCounts[def.name]);
+    rendered += slice.length;
+    grid.innerHTML = "";
+    slice.forEach((entry) => grid.appendChild(card(entry.item, entry.order + def.offset, def.name)));
+    const note = document.querySelector(`.no-matches[data-for="${def.gridId}"]`);
+    if (note) note.hidden = matches.length > 0;
+    const row = ensureShowMoreControls(def);
+    if (row) {
+      const remaining = matches.length - slice.length;
+      const moreBtn = row.querySelector("[data-show-more]");
+      const lessBtn = row.querySelector("[data-show-less]");
+      moreBtn.hidden = remaining <= 0;
+      moreBtn.textContent = `Show more (${remaining} remaining)`;
+      moreBtn.setAttribute("aria-label", `Show more ${def.label} picks, ${remaining} remaining`);
+      lessBtn.hidden = visibleCounts[def.name] <= PAGE_SIZE;
+      row.hidden = remaining <= 0 && visibleCounts[def.name] <= PAGE_SIZE;
+    }
   });
   document.querySelectorAll(".catalog-section").forEach((sec) => {
     sec.hidden = activeFilter !== "all" && sec.dataset.section !== activeFilter;
   });
-  document.querySelectorAll(".no-matches").forEach((note) => {
-    const grid = document.getElementById(note.dataset.for);
-    const anyVisible = grid && [...grid.children].some((c) => !c.hidden);
-    note.hidden = anyVisible;
-  });
+  const input = document.getElementById("catalog-search");
+  const q = ((input && input.value) || "").trim();
+  const filtered = Boolean(q || activeFilter !== "all" || activeGenre);
   const status = document.getElementById("search-status");
-  if (status) status.textContent = (q || activeFilter !== "all" || activeGenre)
-    ? `Showing ${shown} of ${total} picks.` : `Showing all ${total} picks.`;
+  if (status) {
+    status.textContent = rendered >= matchingTotal
+      ? (filtered ? `Showing ${rendered} of ${matchingTotal} matching picks.` : `Showing all ${matchingTotal} picks.`)
+      : `Showing ${rendered} of ${matchingTotal} ${filtered ? "matching " : ""}picks — use Show more to load the rest.`;
+  }
 }
-
-
-function applyCatalogSort() {
-  document.querySelectorAll(".catalog-section .grid").forEach((grid) => {
-    const cards = [...grid.querySelectorAll(".catalog-card")];
-    cards.sort((a, b) => {
-      if (activeSort === "title") return a.dataset.title.localeCompare(b.dataset.title);
-      if (activeSort === "year-desc") return (Number(b.dataset.year) || 0) - (Number(a.dataset.year) || 0);
-      if (activeSort === "year-asc") return (Number(a.dataset.year) || 9999) - (Number(b.dataset.year) || 9999);
-      return Number(a.dataset.order) - Number(b.dataset.order);
-    });
-    cards.forEach((c) => grid.appendChild(c));
-  });
-}
+function applyCatalogFilter() { renderCatalog(true); }
+function applyCatalogSort() { renderCatalog(true); }
 
 function renderFeatured(all) {
   const box = document.getElementById("featured-pick");
@@ -180,23 +248,17 @@ function renderFeatured(all) {
 }
 
 async function load() {
-  let catalogCount = 0;
   try {
-    const res = await fetch("data/catalog.json?v=20261209c", {cache:"no-cache"});
+    const res = await fetch("data/catalog.json?v=20261209d", {cache:"no-cache"});
     const data = await res.json();
-    const sections = [
-      ["movies", data.movies || [], "movie-grid", 0, "Movies"],
-      ["series", data.series || [], "series-grid", 2, "Series & Anime"],
-      ["games", data.games || [], "game-grid", 4, "Games"],
-      ["apps", data.apps || [], "app-grid", 6, "Apps & Tools"],
-    ];
     const all = [];
-    sections.forEach(([name, items, gridId, offset, label]) => {
-      const grid = document.getElementById(gridId);
-      items.forEach((item, i) => {
-        grid.appendChild(card(item, i + offset, name));
-        all.push({ ...item, sectionLabel: label });
-      });
+    let catalogCount = 0;
+    SECTION_DEFS.forEach((def) => {
+      const items = data[def.name] || [];
+      catalogEntries[def.name] = items.map((item, i) => ({
+        item, order: i, search: entrySearchText(item),
+      }));
+      items.forEach((item) => all.push({ ...item, sectionLabel: def.label }));
       catalogCount += items.length;
     });
     const ag = document.getElementById("ai-film-grid");
@@ -255,7 +317,6 @@ const sortSelect = document.getElementById("catalog-sort");
 if (sortSelect) sortSelect.addEventListener("change", () => {
   activeSort = sortSelect.value;
   applyCatalogSort();
-  applyCatalogFilter();
 });
 document.querySelectorAll("[data-genre-filter]").forEach((btn) =>
   btn.addEventListener("click", () => {

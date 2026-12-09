@@ -273,3 +273,15 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
   .hero-scanline{display:none}
   .tagline{animation:none}
 }
+
+/* ===== Real hotlinked posters (2026-12-09) ===== */
+.poster-wrap{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);background:#120826;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.poster-portrait{aspect-ratio:2/3;max-height:460px}
+.poster-wide{aspect-ratio:16/9}
+.poster-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .45s ease}
+.card:hover .poster-img{transform:scale(1.035)}
+.poster-wrap::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--sunset);pointer-events:none}
+.poster-note{color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.poster-portrait{max-height:420px}}
+@media (prefers-reduced-motion:reduce){.poster-img{transition:none}.card:hover .poster-img{transform:none}}

@@ -2,45 +2,36 @@
 // Entries are metadata plus official-source notes; no media files
 // are served by this page.
 
-function posterSVG(seed, label) {
-  const skies = [["#ff7e5f", "#8c1eff"], ["#ff2e88", "#5a1fb8"], ["#fcee0a", "#ff2975"], ["#00e5ff", "#8b3dff"], ["#ffc46b", "#ff2e88"]];
-  const [c1, c2] = skies[seed % skies.length];
-  const gid = "pg" + seed;
-  const sunX = 130 + (seed * 53) % 140;
-  const win = (x, y) => `<rect x="${x}" y="${y}" width="5" height="5"/>`;
-  return `<svg class="poster" viewBox="0 0 400 150" role="img" aria-label="${label} artwork">
-    <defs>
-      <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0a0618"/><stop offset="0.6" stop-color="#1d0b3d"/><stop offset="1" stop-color="#3b0f4f"/>
-      </linearGradient>
-      <linearGradient id="${gid}s" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff6a5"/><stop offset="0.35" stop-color="#ffc46b"/><stop offset="0.65" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
-      </linearGradient>
-      <mask id="${gid}m">
-        <circle cx="${sunX}" cy="70" r="38" fill="#ffffff"/>
-        <g fill="#000000">
-          <rect x="${sunX - 43}" y="82" width="86" height="3"/>
-          <rect x="${sunX - 43}" y="91" width="86" height="4"/>
-          <rect x="${sunX - 43}" y="101" width="86" height="6"/>
-        </g>
-      </mask>
-    </defs>
-    <rect width="400" height="150" fill="url(#${gid})"/>
-    <g fill="#ffffff"><circle cx="${30 + seed * 17 % 60}" cy="16" r="1.4"/><circle cx="${300 + seed * 13 % 70}" cy="12" r="1.2"/><circle cx="${180 + seed * 29 % 90}" cy="22" r="1"/></g>
-    <path d="M${sunX - 58} 70 A58 10 0 0 1 ${sunX + 58} 70" fill="none" stroke="${c1}" stroke-width="1.4" opacity=".35" transform="rotate(-10 ${sunX} 70)"/>
-    <circle cx="${sunX}" cy="70" r="38" fill="url(#${gid}s)" mask="url(#${gid}m)"/>
-    <path d="M${sunX - 58} 70 A58 10 0 0 0 ${sunX + 58} 70" fill="none" stroke="${c1}" stroke-width="1.5" opacity=".8" transform="rotate(-10 ${sunX} 70)"/>
-    <g fill="#120826">
-      <rect x="0" y="104" width="38" height="20"/><rect x="46" y="86" width="24" height="38"/><rect x="78" y="110" width="34" height="14"/>
-      <rect x="288" y="92" width="28" height="32"/><rect x="324" y="108" width="22" height="16"/><rect x="354" y="82" width="46" height="42"/>
+function fallbackSVG(seed, item, section) {
+  const palettes = [["#fcee0a", "#ff2e88"], ["#00e5ff", "#8b3dff"], ["#ff7e5f", "#ff2e88"], ["#ffc46b", "#5a1fb8"]];
+  const [c1, c2] = palettes[seed % palettes.length];
+  const gid = "fb" + seed + section.replace(/[^a-z]/gi, "");
+  const initial = (item.title || "?").trim().charAt(0).toUpperCase();
+  const label = (item.title || "").toUpperCase();
+  return `<svg class="poster-fallback" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d0b3d"/><stop offset="1" stop-color="#0a0618"/>
+    </linearGradient></defs>
+    <rect width="400" height="300" fill="url(#${gid})"/>
+    <g stroke="${c1}" stroke-width="2" opacity=".5">
+      <path d="M-40 300 L180 0 M20 300 L240 0 M80 300 L300 0 M140 300 L360 0 M200 300 L420 0"/>
     </g>
-    <g fill="${c1}">${win(54, 96)}${win(54, 108)}${win(296, 102)}${win(362, 92)}${win(362, 106)}</g>
-    <g fill="#fcee0a">${win(16, 112)}${win(332, 114)}</g>
-    <path d="M368 124 C366 104 370 90 380 78 L384 81 C376 94 374 108 376 124 Z M382 79 C370 66 356 62 344 67 C356 57 374 62 383 74 Z M383 78 C388 64 398 55 400 52 L400 66 C394 69 388 74 385 80 Z" fill="#0a0618"/>
-    <rect x="0" y="124" width="400" height="26" fill="#0a0618"/>
-    <line x1="0" y1="124" x2="400" y2="124" stroke="${c1}" stroke-width="1.2" opacity=".7"/>
-    <text x="14" y="142" fill="#f3eaff" font-family="monospace" font-size="13" letter-spacing="3">${label}</text>
+    <g stroke="${c2}" stroke-width="1" opacity=".45">
+      <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/>
+    </g>
+    <polygon points="200,52 262,88 262,160 200,196 138,160 138,88" fill="rgba(10,6,24,.72)" stroke="${c1}" stroke-width="3" stroke-linejoin="round"/>
+    <text x="200" y="152" text-anchor="middle" fill="${c1}" font-family="Anton, sans-serif" font-size="72">${initial}</text>
+    <text x="200" y="272" text-anchor="middle" fill="#f3eaff" font-family="monospace" font-size="14" letter-spacing="3">${label}</text>
   </svg>`;
+}
+
+function posterBlock(item, i, section) {
+  const wide = section === "games" || section === "apps";
+  const cls = wide ? "poster-wrap poster-wide" : "poster-wrap poster-portrait";
+  const img = item.poster
+    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+    : "";
+  return `<div class="${cls}">${fallbackSVG(i + 1, item, section)}${img}</div>`;
 }
 
 const WL_KEY = "shayegan-watchlist-v1";
@@ -70,7 +61,7 @@ function card(item, i, section) {
     `<button type="button" class="genre-chip" data-genre="${g}">${g}</button>`).join("");
   const pick = item.pick ? `<p class="card-pick">${item.pick}</p>` : "";
   const imdb = item.imdb ? `<a class="btn imdb-btn" href="${item.imdb}" target="_blank" rel="noopener" aria-label="${item.title} on IMDb (opens in a new tab)">IMDb ↗</a>` : "";
-  el.innerHTML = `${posterSVG(i + 1, item.title.toUpperCase())}
+  el.innerHTML = `${posterBlock(item, i, section)}
     <h3>${item.title}${year}</h3>
     <p>${item.description}</p>${pick}
     <div class="chip-row">${chips}</div>

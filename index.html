@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHAYEGAN</title>
-<meta name="description" content="SHAYEGAN: movies, series, games, apps, projects and daily AI & gaming news.">
+<meta name="description" content="SHAYEGAN: your cinematic archive for movies, series, anime, games, apps, projects and daily AI & gaming news. Bronze is free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -124,9 +124,9 @@
     </svg>
     <p class="hero-eyebrow">// EST. 2026 · ARCHIVE ONLINE</p>
     <h1>SHAYEGAN<span class="dot">.</span></h1>
-    <p class="tagline">Film, series, games, apps — and the projects &amp; news behind them.</p>
-    <p class="hero-note">Catalog entries are generated from a folder-per-item library: drop a folder with an <code>info.json</code> in Drive, and it appears here. No code edits.</p>
-    <div class="hero-actions"><a class="btn primary" href="#movies">Browse the archive</a><a class="btn" href="#tiers">Access tiers</a></div>
+    <p class="tagline">Your cinematic archive for what to watch, play, follow and collect next.</p>
+    <p class="hero-note">Catalog &amp; metadata only — watch via official licensed services. Original AI films by Shayegan arrive as member drops for Gold &amp; Diamond when published. Entries come from a folder-per-item Drive library (<code>info.json</code>) — no code edits.</p>
+    <div class="hero-actions"><a class="btn primary" href="#tiers">Join Bronze Free</a><a class="btn" href="#movies">Browse the archive</a></div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track">
@@ -244,25 +244,28 @@
 
   <section id="tiers" class="block">
     <h2><span class="kicker">07</span> Access Tiers</h2>
+    <p class="section-note">No third-party accounts. No shared passwords. Your Shayegan login is yours.</p>
     <div class="grid tiers">
-      <article class="card tier bronze">
+      <article class="card tier bronze" id="bronze">
         <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
           <polygon points="22,14 58,14 70,32 40,72 10,32" fill="rgba(205,127,50,.12)" stroke="#cd7f32" stroke-width="3" stroke-linejoin="round"/>
           <path d="M10 32 H70 M22 14 L28 32 L40 72 L52 32 L58 14 M28 32 L40 14 L52 32" fill="none" stroke="#cd7f32" stroke-width="1.4" stroke-linejoin="round" opacity=".8"/>
         </svg>
         <h3>Bronze</h3><p class="price">Free</p>
         <ul><li>Browse the full catalog &amp; descriptions</li><li>Daily AI &amp; gaming news</li><li>Project write-ups</li></ul>
+        <p><a class="btn primary" href="#store">Join Bronze Free</a></p>
       </article>
-      <article class="card tier gold">
+      <article class="card tier gold" id="gold">
         <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
           <polygon points="22,14 58,14 70,32 40,72 10,32" fill="rgba(255,215,0,.12)" stroke="#ffd700" stroke-width="3" stroke-linejoin="round"/>
           <path d="M10 32 H70 M22 14 L28 32 L40 72 L52 32 L58 14 M28 32 L40 14 L52 32" fill="none" stroke="#ffd700" stroke-width="1.4" stroke-linejoin="round" opacity=".8"/>
           <circle cx="40" cy="42" r="6" fill="#ffd700"/>
         </svg>
         <h3>Gold</h3><p class="price">Member</p>
-        <ul><li>Everything in Bronze</li><li>Download access to original AI films</li><li>Personal watchlists &amp; collections</li><li>Early project betas &amp; changelogs</li><li>Weekly deep-dive digest</li></ul>
+        <ul><li>Everything in Bronze</li><li>Original AI film drops when published (early access)</li><li>Personal watchlists &amp; collections</li><li>Early project betas &amp; changelogs</li><li>Weekly deep-dive digest</li></ul>
+        <p><a class="btn primary" href="#store">Go Gold</a></p>
       </article>
-      <article class="card tier diamond">
+      <article class="card tier diamond" id="diamond">
         <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
           <defs><linearGradient id="dia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs>
           <polygon points="22,14 58,14 70,32 40,72 10,32" fill="rgba(255,79,216,.12)" stroke="url(#dia)" stroke-width="3" stroke-linejoin="round"/>
@@ -270,6 +273,7 @@
         </svg>
         <h3>Diamond</h3><p class="price">Inner circle</p>
         <ul><li>Everything in Gold</li><li>Early access to new AI films</li><li>Request queue for new catalog entries</li><li>Private community &amp; polls</li><li>First access to new tools &amp; drops</li></ul>
+        <p><a class="btn primary" href="#store">Join the Inner Circle</a></p>
       </article>
     </div>
   </section>

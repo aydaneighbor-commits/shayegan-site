@@ -45,6 +45,7 @@ h2{letter-spacing:.1em;text-transform:uppercase;font-size:1.5rem;border-bottom:1
 .news-item{background:linear-gradient(90deg,rgba(255,46,136,.10),var(--panel) 30%);border-left:3px solid var(--pink);padding:.85rem 1rem}
 .news-item a{color:var(--magenta)}
 .tier ul{padding-left:1.1rem;color:var(--muted)}
+.tier .btn{margin-top:.6rem}
 .price{color:var(--yellow);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .account-box{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:1.3rem;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .mock-form{display:grid;gap:.8rem;max-width:420px}

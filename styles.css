@@ -285,3 +285,5 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
 .poster-note{color:var(--muted);font-size:.92rem}
 @media (max-width:640px){.poster-portrait{max-height:420px}}
 @media (prefers-reduced-motion:reduce){.poster-img{transition:none}.card:hover .poster-img{transform:none}}
+
+.catalog-card h3{overflow-wrap:anywhere;line-height:1.3}

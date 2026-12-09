@@ -21,7 +21,7 @@ function fallbackSVG(seed, item, section) {
     </g>
     <polygon points="200,52 262,88 262,160 200,196 138,160 138,88" fill="rgba(10,6,24,.72)" stroke="${c1}" stroke-width="3" stroke-linejoin="round"/>
     <text x="200" y="152" text-anchor="middle" fill="${c1}" font-family="Anton, sans-serif" font-size="72">${initial}</text>
-    <text x="200" y="272" text-anchor="middle" fill="#f3eaff" font-family="monospace" font-size="14" letter-spacing="3">${label}</text>
+    <text x="200" y="272" text-anchor="middle" fill="#f3eaff" font-family="monospace" font-size="13" letter-spacing="2" textLength="340" lengthAdjust="spacingAndGlyphs">${label}</text>
   </svg>`;
 }
 
@@ -29,7 +29,7 @@ function posterBlock(item, i, section) {
   const wide = section === "games" || section === "apps";
   const cls = wide ? "poster-wrap poster-wide" : "poster-wrap poster-portrait";
   const img = item.poster
-    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
     : "";
   return `<div class="${cls}">${fallbackSVG(i + 1, item, section)}${img}</div>`;
 }
@@ -180,7 +180,7 @@ function renderFeatured(all) {
 async function load() {
   let catalogCount = 0;
   try {
-    const res = await fetch("data/catalog.json");
+    const res = await fetch("data/catalog.json?v=20261209b", {cache:"no-cache"});
     const data = await res.json();
     const sections = [
       ["movies", data.movies || [], "movie-grid", 0, "Movies"],
@@ -207,7 +207,7 @@ async function load() {
     console.warn("catalog load failed", e);
   }
   try {
-    const res = await fetch("data/news.json");
+    const res = await fetch("data/news.json?v=20261209b", {cache:"no-cache"});
     const news = await res.json();
     const list = document.getElementById("news-list");
     if (!news.items.length) {

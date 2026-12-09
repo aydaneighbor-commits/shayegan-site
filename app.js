@@ -3,7 +3,7 @@
 // are served by this page.
 
 function posterSVG(seed, label) {
-  const skies = [["#ff2975", "#8c1eff"], ["#ff4fd8", "#5a1fb8"], ["#ffd319", "#ff2975"], ["#8b3dff", "#ff2e88"]];
+  const skies = [["#ff7e5f", "#8c1eff"], ["#ff2e88", "#5a1fb8"], ["#fcee0a", "#ff2975"], ["#00e5ff", "#8b3dff"], ["#ffc46b", "#ff2e88"]];
   const [c1, c2] = skies[seed % skies.length];
   const gid = "pg" + seed;
   const sunX = 130 + (seed * 53) % 140;
@@ -14,7 +14,7 @@ function posterSVG(seed, label) {
         <stop offset="0" stop-color="#0a0618"/><stop offset="0.6" stop-color="#1d0b3d"/><stop offset="1" stop-color="#3b0f4f"/>
       </linearGradient>
       <linearGradient id="${gid}s" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffd319"/><stop offset="0.5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+        <stop offset="0" stop-color="#fff6a5"/><stop offset="0.35" stop-color="#ffc46b"/><stop offset="0.65" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
       </linearGradient>
       <mask id="${gid}m">
         <circle cx="${sunX}" cy="70" r="38" fill="#ffffff"/>
@@ -35,7 +35,8 @@ function posterSVG(seed, label) {
       <rect x="288" y="92" width="28" height="32"/><rect x="324" y="108" width="22" height="16"/><rect x="354" y="82" width="46" height="42"/>
     </g>
     <g fill="${c1}">${win(54, 96)}${win(54, 108)}${win(296, 102)}${win(362, 92)}${win(362, 106)}</g>
-    <g fill="#ffd319">${win(16, 112)}${win(332, 114)}</g>
+    <g fill="#fcee0a">${win(16, 112)}${win(332, 114)}</g>
+    <path d="M368 124 C366 104 370 90 380 78 L384 81 C376 94 374 108 376 124 Z M382 79 C370 66 356 62 344 67 C356 57 374 62 383 74 Z M383 78 C388 64 398 55 400 52 L400 66 C394 69 388 74 385 80 Z" fill="#0a0618"/>
     <rect x="0" y="124" width="400" height="26" fill="#0a0618"/>
     <line x1="0" y1="124" x2="400" y2="124" stroke="${c1}" stroke-width="1.2" opacity=".7"/>
     <text x="14" y="142" fill="#f3eaff" font-family="monospace" font-size="13" letter-spacing="3">${label}</text>

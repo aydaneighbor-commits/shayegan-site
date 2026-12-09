@@ -4,11 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHAYEGAN</title>
-<meta name="description" content="SHAYEGAN: your cinematic archive for movies, series, anime, games, apps, projects and daily AI & gaming news. Bronze is free.">
+<meta name="description" content="SHAYEGAN: your cinematic archive — 44 hand-picked movies, series, anime, games and apps with IMDb links, plus daily AI & gaming news. Bronze is free.">
+<link rel="canonical" href="https://kirtooshayegan.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<meta name="theme-color" content="#0a0618">
+<meta property="og:title" content="SHAYEGAN — Your cinematic archive">
+<meta property="og:description" content="Movies, series, anime, games and apps worth your time, plus daily AI &amp; gaming news. Catalog &amp; metadata only. Bronze is free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kirtooshayegan.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SHAYEGAN — Your cinematic archive">
+<meta name="twitter:description" content="What to watch, play, follow and collect next. Bronze is free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%23120826' stroke='%23ff4fd8' stroke-width='4'/%3E%3Cpolygon points='32,22 41,27 41,37 32,42 23,37 23,27' fill='%238b3dff'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SHAYEGAN","url":"https://kirtooshayegan.com/","description":"Catalog and metadata archive for movies, series, anime, games and apps, with daily AI and gaming news. No media files hosted."}</script>
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -30,7 +41,7 @@
   <nav>
     <a href="#movies">Movies</a><a href="#series">Series</a><a href="#games">Games</a>
     <a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#news">News</a>
-    <a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a><a href="#account" class="cta">Sign in</a>
+    <a href="#watchlist">Watchlist <span id="nav-watchlist-count" class="count-pill">0</span></a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a><a href="#tiers" class="cta">Join Bronze</a>
   </nav>
 </header>
 
@@ -125,60 +136,102 @@
     <p class="hero-eyebrow">// EST. 2026 · ARCHIVE ONLINE</p>
     <h1>SHAYEGAN<span class="dot">.</span></h1>
     <p class="tagline">Your cinematic archive for what to watch, play, follow and collect next.</p>
-    <p class="hero-note">Catalog &amp; metadata only — watch via official licensed services. Original AI films by Shayegan arrive as member drops for Gold &amp; Diamond when published. Entries come from a folder-per-item Drive library (<code>info.json</code>) — no code edits.</p>
+    <p class="hero-note">Catalog &amp; metadata only — watch via official licensed services. Original AI films by Shayegan arrive as member drops for Gold &amp; Diamond when published.</p>
     <div class="hero-actions"><a class="btn primary" href="#tiers">Join Bronze Free</a><a class="btn" href="#movies">Browse the archive</a></div>
+    <div class="hero-stats" aria-label="Archive at a glance">
+      <span><strong id="stat-catalog">44</strong> catalog picks</span>
+      <span><strong id="stat-news">10</strong> news stories today</span>
+      <span><strong id="stat-watchlist">0</strong> on your watchlist</span>
+      <span><strong>Free</strong> Bronze browsing</span>
+    </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track">
     <span>SHAYEGAN // ARCHIVE ONLINE // MOVIES · SERIES · GAMES · APPS · PROJECTS · NEWS //&nbsp;</span><span>SHAYEGAN // ARCHIVE ONLINE // MOVIES · SERIES · GAMES · APPS · PROJECTS · NEWS //&nbsp;</span>
   </div></div>
 
-  <section id="movies" class="block">
+  <section id="start" class="block start-here">
+    <h2><span class="kicker">00</span> Start Here</h2>
+    <p class="section-note">Shayegan is a curated archive, not a streaming service. Find something worth your time, save it to your watchlist, then watch or play it through its official licensed source.</p>
+    <div class="grid steps">
+      <article class="card"><h3>1 · Discover</h3><p>Browse hand-picked movies, series, anime, games and tools — search by title, genre or mood.</p></article>
+      <article class="card"><h3>2 · Save</h3><p>Add picks to your watchlist. It works right now, with no account, and stays on this device.</p></article>
+      <article class="card"><h3>3 · Watch &amp; play officially</h3><p>Every entry points you to licensed services and official stores. Nothing is hosted or distributed here.</p></article>
+    </div>
+    <div id="featured-pick" class="featured" aria-live="polite"></div>
+    <div class="catalog-tools" role="search">
+      <label class="search-label" for="catalog-search">Search the catalog</label>
+      <input id="catalog-search" type="search" placeholder="Try &quot;space&quot;, &quot;fantasy&quot;, &quot;cozy&quot;…" autocomplete="off">
+      <div class="filter-row" role="group" aria-label="Filter catalog by section">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="movies">Movies</button>
+        <button type="button" class="filter-btn" data-filter="series">Series</button>
+        <button type="button" class="filter-btn" data-filter="games">Games</button>
+        <button type="button" class="filter-btn" data-filter="apps">Apps</button>
+      </div>
+      <div class="sort-row">
+        <label class="search-label" for="catalog-sort">Sort picks</label>
+        <select id="catalog-sort" aria-label="Sort catalog picks">
+          <option value="featured">Featured</option>
+          <option value="title">Title A–Z</option>
+          <option value="year-desc">Year: newest first</option>
+          <option value="year-asc">Year: oldest first</option>
+        </select>
+      </div>
+      <div class="filter-row genre-row" role="group" aria-label="Filter catalog by genre">
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Animation">Animation</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Drama">Drama</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Sci-Fi">Sci-Fi</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Action">Action</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Fantasy">Fantasy</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Thriller">Thriller</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="RPG">RPG</button>
+        <button type="button" class="filter-btn genre-filter" data-genre-filter="Open Source">Open Source</button>
+      </div>
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="movies" class="block catalog-section" data-section="movies">
     <h2><span class="kicker">01</span> Movies</h2>
     <p class="license-tag">LICENSED SOURCES ONLY — catalog &amp; metadata. No media files are hosted or distributed here; watch via official licensed services.</p>
-    <div id="movie-grid" class="grid"></div>
+    <p class="section-note">Twelve films that reward a full evening — animation, science fiction, crime and pure momentum. Each card links to IMDb for cast and details.</p><div id="movie-grid" class="grid"></div><p class="no-matches" data-for="movie-grid" hidden>No matches in Movies. Try another search.</p>
     <h3 style="margin-top:1.6rem">Original AI Films by Shayegan</h3>
-    <p class="section-note">Cinematic films created by Shayegan with AI tools. These are original works owned by the creator, so downloads are enabled for this collection only — and only for entries marked <code>license: "own-work"</code> in their <code>info.json</code>.</p>
+    <p class="section-note">Cinematic films created by Shayegan with AI tools — original works owned by the creator. When published, member drops will appear here for Gold &amp; Diamond.</p>
     <div id="ai-film-grid" class="grid"></div>
-    <div id="ai-film-empty" class="empty"><p>No AI films published yet. Add a folder under <code>Shayegan/Movies/</code> with <code>"license": "own-work"</code> and a <code>download_url</code> in its <code>info.json</code>.</p></div>
+    <div id="ai-film-empty" class="empty"><p>No original AI films published yet — first member drops will appear here for Gold &amp; Diamond.</p></div>
   </section>
 
-  <section id="series" class="block">
+  <section id="series" class="block catalog-section" data-section="series">
     <h2><span class="kicker">02</span> Series &amp; Anime</h2>
     <p class="license-tag">LICENSED SOURCES ONLY — catalog &amp; metadata. No media files are hosted or distributed here; watch via official licensed services.</p>
-    <div id="series-grid" class="grid"></div>
+    <p class="section-note">Twelve long-form stories worth committing to, from space westerns and quiet fantasy to crime epics. Each card links to IMDb for cast and details.</p><div id="series-grid" class="grid"></div><p class="no-matches" data-for="series-grid" hidden>No matches in Series &amp; Anime. Try another search.</p>
   </section>
 
-  <section id="games" class="block">
+  <section id="games" class="block catalog-section" data-section="games">
     <h2><span class="kicker">03</span> Games</h2>
-    <div class="empty">
-      <svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true">
-        <defs><linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs>
-        <path d="M45 30 H155 Q178 30 184 58 L190 82 Q192 96 178 96 Q166 96 158 84 L150 72 H50 L42 84 Q34 96 22 96 Q8 96 10 82 L16 58 Q22 30 45 30 Z" fill="rgba(139,61,255,.10)" stroke="url(#pad)" stroke-width="3"/>
-        <path d="M54 42 v18 M45 51 h18" stroke="#ff4fd8" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="146" cy="40" r="4.5" fill="#ffd319"/><circle cx="157" cy="51" r="4.5" fill="#ff2e88"/>
-        <circle cx="135" cy="51" r="4.5" fill="#8b3dff"/><circle cx="146" cy="62" r="4.5" fill="#00e5ff"/>
-        <rect x="88" y="48" width="24" height="6" rx="3" fill="#5a3fa8"/>
-      </svg>
-      <p>No game entries yet. Add a folder under <code>Shayegan/Games/</code> with an <code>info.json</code> and it will show up here.</p>
-    </div>
+    <p class="section-note">Ten games that respect your time — some demand a hundred hours, others a perfect weekend.</p>
+    <p class="license-tag">METADATA ONLY — no game files here. Play via official stores and platforms.</p>
+    <div id="game-grid" class="grid"></div><p class="no-matches" data-for="game-grid" hidden>No matches in Games. Try another search.</p>
   </section>
 
-  <section id="apps" class="block">
+  <section id="apps" class="block catalog-section" data-section="apps">
     <h2><span class="kicker">04</span> Apps &amp; Tools</h2>
-    <div class="empty">
-      <svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true">
-        <defs><linearGradient id="appg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs>
-        <g fill="rgba(139,61,255,.10)" stroke="url(#appg)" stroke-width="3">
-          <rect x="22" y="13" width="46" height="46" rx="10"/><rect x="77" y="13" width="46" height="46" rx="10"/><rect x="132" y="13" width="46" height="46" rx="10"/>
-          <rect x="22" y="67" width="46" height="30" rx="10"/><rect x="77" y="67" width="46" height="30" rx="10"/><rect x="132" y="67" width="46" height="30" rx="10"/>
-        </g>
-        <circle cx="45" cy="36" r="8" fill="#ff4fd8"/><polygon points="100,27 110,44 90,44" fill="#ffd319"/>
-        <path d="M144 44 L155 28 L166 44" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="34" y="79" width="22" height="6" rx="3" fill="#8b3dff"/><rect x="89" y="79" width="22" height="6" rx="3" fill="#ff2e88"/><rect x="144" y="79" width="22" height="6" rx="3" fill="#ff4fd8"/>
-      </svg>
-      <p>No app entries yet. Add a folder under <code>Shayegan/Apps/</code> with an <code>info.json</code> and it will show up here.</p>
+    <p class="section-note">Ten free tools for notes, code, art, study, music and everyday computing.</p>
+    <p class="license-tag">FREE &amp; OFFICIAL SOURCES ONLY — get each tool from its official site or store.</p>
+    <div id="app-grid" class="grid"></div><p class="no-matches" data-for="app-grid" hidden>No matches in Apps &amp; Tools. Try another search.</p>
+  </section>
+
+  <section id="watchlist" class="block">
+    <h2><span class="kicker">04B</span> Your Watchlist <span id="watchlist-count" class="count-pill">0</span></h2>
+    <p class="section-note">Saved on this device only — no account needed, and nothing leaves your browser.</p>
+    <div class="watchlist-actions">
+      <button type="button" class="btn" id="watchlist-copy">Copy watchlist as text</button>
+      <button type="button" class="btn" id="watchlist-clear">Clear watchlist</button>
+      <span id="watchlist-status" class="search-status" aria-live="polite"></span>
     </div>
+    <div id="watchlist-list" class="watchlist-list"></div>
+    <p id="watchlist-empty" class="empty">Nothing saved yet. Tap “Add to watchlist” on any movie, series, game or app above.</p>
   </section>
 
   <section id="projects" class="block">
@@ -238,7 +291,12 @@
 
   <section id="news" class="block">
     <h2><span class="kicker">06</span> AI &amp; Gaming News</h2>
-    <p class="section-note">Ten curated stories a day across AI and gaming. First curated drop: 27 November 2026. Each story links to its source.</p>
+    <p class="section-note">Ten curated stories a day across AI and gaming. Last updated 9 December 2026. Each story links to its source.</p>
+    <div class="filter-row" role="group" aria-label="Filter news by category">
+      <button type="button" class="filter-btn news-filter active" data-news-filter="all">All</button>
+      <button type="button" class="filter-btn news-filter" data-news-filter="AI">AI</button>
+      <button type="button" class="filter-btn news-filter" data-news-filter="Gaming">Gaming</button>
+    </div>
     <div id="news-list" class="news-list"></div>
   </section>
 
@@ -282,10 +340,11 @@
     <h2><span class="kicker">07B</span> Shayegan Store</h2>
     <p class="section-note">Subscriptions for the Shayegan app (coming soon) and this site. How it works: you register with <strong>your own email</strong> and choose your own password, pick Bronze / Gold / Diamond, and payment activates the subscription on <strong>your own account</strong>. We never sell or hand out pre-made Gmail accounts or passwords — your login is yours alone.</p>
     <div class="grid">
-      <article class="card"><h3>1 · Register</h3><p>Create your Shayegan account with your own email and a unique username.</p></article>
-      <article class="card"><h3>2 · Choose a tier</h3><p>Bronze is free. Gold and Diamond unlock AI-film downloads, early access and member perks.</p></article>
-      <article class="card"><h3>3 · Activation</h3><p>After payment, your tier is activated on your account and you can download your personal <code>license.txt</code> — a text file with your own Shayegan activation key for the app. It never contains a password or any third-party login.</p><p><a class="btn" href="downloads/license.sample.txt" download>Download sample license.txt</a></p></article>
+      <article class="card"><h3>1 · Register</h3><p>When registration opens, create your Shayegan account with your own email and a unique username. Bronze browsing is free right now, no account needed.</p></article>
+      <article class="card"><h3>2 · Choose a tier</h3><p>Bronze is free. Gold and Diamond will unlock original AI-film downloads when published, plus early access and member perks.</p></article>
+      <article class="card"><h3>3 · Activation</h3><p>When checkout opens and after payment, your tier is activated on your account and you can download your personal <code>license.txt</code> — a text file with your own Shayegan activation key for the app. It never contains a password or any third-party login.</p><p><a class="btn" href="downloads/license.sample.txt" download>Download sample license.txt</a></p></article>
     </div>
+    <p class="section-note"><strong>Gold and Diamond pricing will be announced at launch — no checkout yet.</strong></p>
   </section>
 
   <section id="free" class="block">
@@ -295,16 +354,19 @@
       <article class="card">
         <h3>Muse</h3>
         <p>Your personal AI agent from Meta. Get the Muse app or open Muse on the web and sign up with your own account — free to start.</p>
+        <p><a class="btn primary" href="https://muse.ai" target="_blank" rel="noopener">Open Muse</a></p>
         <span class="badge">Official signup · Free to start</span>
       </article>
       <article class="card">
         <h3>Google Gemini</h3>
         <p>Google's AI assistant. Sign in with your own Google account on the official Gemini site or app.</p>
+        <p><a class="btn primary" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini</a></p>
         <span class="badge">Official signup · Free tier</span>
       </article>
       <article class="card">
         <h3>Google AI Studio</h3>
         <p>Google's developer playground for Gemini models. Sign in with your own Google account on the official AI Studio site.</p>
+        <p><a class="btn primary" href="https://aistudio.google.com" target="_blank" rel="noopener">Open AI Studio</a></p>
         <span class="badge">Official signup · Free tier</span>
       </article>
     </div>
@@ -313,19 +375,31 @@
   <section id="account" class="block">
     <h2><span class="kicker">09</span> Account</h2>
     <div class="account-box">
-      <p>Sign-in and registration run on the production backend (Google sign-in, unique username, tier assignment). This prototype shows the interface only — no passwords are collected or stored here. Shayegan app subscriptions activate on the account you register yourself; no pre-made accounts or passwords are ever handed out.</p>
-      <form class="mock-form" onsubmit="return false">
-        <label>Email <input type="email" placeholder="you@gmail.com" disabled></label>
-        <label>Username <input type="text" placeholder="unique-username" disabled></label>
-        <button class="btn primary" disabled>Continue with Google — coming with backend</button>
-      </form>
+      <h3>Registration opening soon</h3>
+      <p>Bronze browsing is free now — explore the catalog and news, and use your watchlist on this device, no account needed.</p>
+      <p>When accounts open, you will register with your own email and your own password. No pre-made accounts are ever sold or handed out, and your login will be yours alone.</p>
+      <p><a class="btn primary" href="#tiers">See access tiers</a> <a class="btn" href="#watchlist">Open your watchlist</a></p>
+    </div>
+  </section>
+  <section id="faq" class="block">
+    <h2><span class="kicker">10</span> FAQ</h2>
+    <div class="faq-list">
+      <details><summary>Is Shayegan a streaming service?</summary><p>No. Shayegan is a catalog and metadata archive. We help you choose what to watch or play; the films, series and games themselves live on official licensed services and stores.</p></details>
+      <details><summary>Are accounts sold or given away?</summary><p>No. We never sell or hand out pre-made accounts or passwords — for Shayegan or for any third-party service. When registration opens, your account will use your own email and password.</p></details>
+      <details><summary>When do the original AI films arrive?</summary><p>When they are published. The first original AI films by Shayegan will appear here as member drops for Gold and Diamond; nothing is available to download yet.</p></details>
+      <details><summary>Is Bronze really free?</summary><p>Yes. Browse the full catalog and daily news now, with no account needed. Your watchlist works on this device today.</p></details>
+      <details><summary>What do Gold and Diamond cost?</summary><p>Pricing will be announced at launch. There is no checkout yet, and nothing to pay today.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>SHAYEGAN · kirtooshayegan.com · Catalog generated from Drive folders.</p>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="#movies">Movies</a><a href="#series">Series</a><a href="#games">Games</a><a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a>
+  </nav>
+  <p>SHAYEGAN · kirtooshayegan.com · Catalog &amp; metadata only — no media files hosted.</p>
 </footer>
-<script src="app.js?v=3"></script>
+<button id="back-to-top" type="button" aria-label="Back to top" hidden>↑ Top</button>
+<script src="app.js?v=5"></script>
 </body>
 </html>

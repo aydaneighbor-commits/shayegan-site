@@ -1,1 +1,85 @@
-{"items":[{"category":"AI","date":"2026-11-27","source":"The Neuron","summary":"Tencent released DFly2, a speculative-decoding tool that predicts several tokens ahead for the main model to verify. Tencent reports up to 81% higher throughput for DeepSeek-V4.1-Flash at a 64k-token context and up to 4.2x faster results on some agent tasks — a useful trick when compute is tight.","title":"Tencent open-sources DFly2, reporting up to 81% higher DeepSeek throughput","url":"https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-27-2026/"},{"category":"AI","date":"2026-11-27","source":"KIMKJ Daily Briefing","summary":"OpenAI added nine mathematics manuscripts to GitHub on 24 November, the same day Anthropic published a 70-page Claude-authored proof attempt for VP ≠ VNP. Both claims are striking, but neither has completed peer review yet, so treat them as preprints to scrutinise, not settled results.","title":"OpenAI posts nine maths papers as Anthropic shares a VP vs VNP proof — peer review pending","url":"https://kimkj.com/en/daily-briefing-en/?mod=document&uid=23211"},{"category":"AI","date":"2026-11-27","source":"KIMKJ Daily Briefing","summary":"DeepL announced Aure v2 at its first Tokyo event on 26 November and made it available immediately. Instead of transcribing then translating then synthesising, it maps spoken input directly to speech in another language — watch latency and dialect handling in real tests.","title":"DeepL launches Aure v2 for direct speech-to-speech translation","url":"https://kimkj.com/en/daily-briefing-en/?mod=document&uid=23211"},{"category":"AI","date":"2026-11-27","source":"join.dev — Today in AI","summary":"Kioxia's 26 November proof of concept pairs NVIDIA SCADA software with SSDs to stretch effective GPU memory beyond on-card VRAM. If the latency holds up, consumer and workstation cards could run models that currently do not fit — relevant for local ML work on modest hardware.","title":"Kioxia and NVIDIA test SSD-backed GPU memory expansion","url":"https://join.dev/"},{"category":"AI","date":"2026-11-27","source":"The Neuron","summary":"Canada added C$700 million to its AI Compute Access Fund, taking the total to C$1 billion, with support covering up to 80% of eligible compute costs for businesses using qualifying sovereign cloud providers. Another sign that subsidised compute is becoming industrial policy, not just cloud pricing.","title":"Canada tops up AI Compute Access Fund to C$1 billion","url":"https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-27-2026/"},{"category":"Gaming","date":"2026-11-27","source":"Tech4Gamers","summary":"GTA 6 generated about £32 million in UK physical sales in three days, the biggest physical release there since 2019 — even though boxed editions contain download codes rather than discs. Physical retail is not dead; it has become a code-delivery channel for mega-launches.","title":"GTA 6 posts the UK's biggest physical game launch since 2019","url":"https://tech4gamers.com/?s=GTA"},{"category":"Gaming","date":"2026-11-27","source":"GTA Forum","summary":"Until the 2 December reset, GTA Online adds four Kortz Center Heist primary targets with a GTA$400,000 no-death bonus, 4x payouts on Freemode Events, 3x on stunt/community races, and the Vapid Caracara 6x6 on the casino podium. The LS Car Meet prize ride needs race wins on four consecutive days, so start early.","title":"GTA Online weekly update (26 Nov–2 Dec): new Kortz Center targets, up to 4x payouts","url":"https://gtaforum.org/articles.html/3_gaming-news/gta-online-weekly-update-nov-26dec-2-new-heist-targets-triple-payout-races-and-a-six-wheeled-podium-prize-r898/?&do=getLastComment&d=1&id=898"},{"category":"Gaming","date":"2026-11-27","source":"vgbuzz — Video Game News 11/27/2026","summary":"In a vote held during GTA 6's launch week, about 75% of Rockstar workers voted against formal union recognition, so the studio will not recognise union members as a bargaining unit. Organisers say the result is not a retreat — expect this labour story to continue alongside the sales records.","title":"Rockstar staff vote 75% against union recognition","url":"https://vgbuzz.net/posts/video-game-news-2026-11-27-000041/"},{"category":"Gaming","date":"2026-11-27","source":"Erudite Gaming News","summary":"Rockstar brought in a former Gran Turismo professional to help master GTA 6's car handling, according to Push Square reporting on 27 November. A nice Shayegan-style fact: the most arcade-famous driving series borrowed a sim racer's feel for Leonida's roads.","title":"GTA fact: car handling was tuned with help from a Gran Turismo pro","url":"https://erudite.news/en/gaming/?trending=ps5,xbox&isB0t=1"},{"category":"Gaming","date":"2026-11-27","source":"Erudite Gaming News","summary":"Rockstar North co-studio head Rob Nelson argues the new Criminal Profile system does not limit player freedom, responding to mixed reactions since launch. The design question for players: do consequences for crime deepen role-play, or just add friction? Leonida will decide.","title":"Rockstar defends GTA 6's Criminal Profile system as more freeing, not less","url":"https://erudite.news/en/gaming/?trending=ps5,xbox&isB0t=1"}],"updated":"2026-11-27T06:32:00Z"}
+{
+  "updated": "2026-12-09",
+  "items": [
+    {
+      "category": "AI",
+      "date": "2026-12-09",
+      "title": "Claude helped find a potential new dwarf planet",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
+      "summary": "A Toronto PhD student used Claude Fable 5.2 to search telescope observations gathered in the hunt for Planet Nine, and surfaced a dwarf planet candidate beyond Neptune. A neat example of AI doing patient, large-scale pattern work alongside a researcher."
+    },
+    {
+      "category": "AI",
+      "date": "2026-12-09",
+      "title": "Google's Nano Banana 3 is built for real design work",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
+      "summary": "Google's latest image model focuses on layered designs with editable text, aiming at work you can actually revise rather than one-shot pictures. That moves image generation closer to a design tool than a slot machine."
+    },
+    {
+      "category": "AI",
+      "date": "2026-12-09",
+      "title": "Meta released Muse Ember 1.1",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
+      "summary": "Meta has released Muse Ember 1.1, an updated, more affordable AI model. Smaller, cheaper models matter because they are the ones that end up running everyday features at scale."
+    },
+    {
+      "category": "AI",
+      "date": "2026-12-09",
+      "title": "Microsoft's Brad Smith asks Congress for AI safety legislation",
+      "source": "KIMKJ AI Daily Briefing",
+      "url": "https://kimkj.com/en/daily-briefing-en/?mod=document&uid=24649",
+      "summary": "Microsoft president Brad Smith is asking Congress for bipartisan, comprehensive AI safety legislation by the first half of 2027. When a major lab's own leadership requests rules, the policy conversation shifts."
+    },
+    {
+      "category": "AI",
+      "date": "2026-12-09",
+      "title": "Roblox rolls out AI game creation to eligible US players",
+      "source": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
+      "summary": "Roblox is rolling out AI game creation to eligible, age-verified US players aged nine and older. Creation tools reaching that audience could change what a first game looks like."
+    },
+    {
+      "category": "Gaming",
+      "date": "2026-12-09",
+      "title": "Xbox Game Pass adds The Precinct and The Grinch 2",
+      "source": "Windows Forum",
+      "url": "https://windowsforum.com/news/xbox-game-pass-adds-the-precinct-and-the-grinch-2-on-december-8-2026-megathread.455980/",
+      "summary": "The Precinct and The Grinch 2 joined Xbox Game Pass on 8 December 2026 across Ultimate, Premium and PC tiers. A police sandbox and a holiday oddity make for an eclectic December drop."
+    },
+    {
+      "category": "Gaming",
+      "date": "2026-12-09",
+      "title": "Marvel Rivals' new Vanguard is Dracula, arriving December 11",
+      "source": "Ultragamerz",
+      "url": "https://www.ultragamerz.com/category/pcgames/",
+      "summary": "Marvel Rivals adds Dracula as its new Vanguard on December 11 in Season 11.5, with an ultimate that resurrects fallen teammates. A tank who undoes deaths will warp team fights immediately."
+    },
+    {
+      "category": "Gaming",
+      "date": "2026-12-09",
+      "title": "Minecraft 26.4 Deep Freeze is out now",
+      "source": "Ultragamerz",
+      "url": "https://www.ultragamerz.com/category/pcgames/",
+      "summary": "Minecraft's 26.4 Deep Freeze update is out now on Java and Bedrock, adding ice caves and a Frostbite zombie. A cold-weather drop right on schedule for December."
+    },
+    {
+      "category": "Gaming",
+      "date": "2026-12-09",
+      "title": "Sega Universe lets fans vote on classic games for 2027",
+      "source": "Retro Game Wire",
+      "url": "https://retrogamewire.com/2026/12/09/",
+      "summary": "Sega Universe is letting fans vote publicly on which classic games make its 2027 lineup. Putting the shortlist to a vote is a smart way to test nostalgia against demand."
+    },
+    {
+      "category": "Gaming",
+      "date": "2026-12-09",
+      "title": "Teamball 3 brings multiplayer football to the browser",
+      "source": "GamerShorts",
+      "url": "https://gamershorts.com/story/teamball-3-brings-multiplayer-football-action-to-browser-with-player-17514",
+      "summary": "Teamball 3 has launched in Early Access, bringing multiplayer football to desktop browsers with no install. Browser games keep quietly getting more ambitious."
+    }
+  ]
+}

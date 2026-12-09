@@ -1,6 +1,6 @@
 :root{
   --bg:#0a0618;--bg2:#120826;--panel:#150b2e;--panel2:#1d0b3d;
-  --ink:#f3eaff;--muted:#b39ddb;
+  --ink:#f3eaff;--muted:#c9b3ec;
   --pink:#ff2e88;--magenta:#ff4fd8;--violet:#8b3dff;--deep:#5a1fb8;
   --yellow:#ffd319;--cyan:#00e5ff;
   --line:#3a1c6e;
@@ -51,7 +51,7 @@ h2{letter-spacing:.1em;text-transform:uppercase;font-size:1.5rem;border-bottom:1
 .mock-form{display:grid;gap:.8rem;max-width:420px}
 .mock-form input{width:100%;padding:.55rem;border:1px solid var(--line);background:#0d0620;color:var(--ink)}
 footer{text-align:center;color:var(--muted);padding:2.2rem 1rem;border-top:1px solid var(--line);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
-@media (max-width:640px){nav{display:none}.hero h1{letter-spacing:.14em}}
+@media (max-width:640px){.hero h1{letter-spacing:.14em}.hero{padding:3rem .8rem 2.4rem}}
 
 /* ===== Typography upgrade ===== */
 body{font-family:"Rajdhani",ui-sans-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.06rem;font-weight:500}
@@ -106,3 +106,69 @@ nav a{font-size:.78rem;font-weight:700}
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== Catalog tools, watchlist, featured, FAQ (2026-12-09) ===== */
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+nav a.active{color:var(--magenta);border-bottom:2px solid var(--pink)}
+.count-pill{display:inline-block;min-width:1.4em;text-align:center;padding:.05em .4em;border:1px solid var(--violet);border-radius:999px;color:#fff;background:rgba(139,61,255,.35);font-size:.78em}
+.hero-stats{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;margin-top:1.4rem;color:#e6d9ff}
+.hero-stats strong{color:var(--yellow);font-family:"Orbitron",sans-serif}
+.start-here .steps{margin-bottom:1.2rem}
+.featured{border:1px solid var(--magenta);background:linear-gradient(120deg,rgba(255,46,136,.14),var(--panel) 55%);padding:1.1rem 1.3rem;margin-bottom:1.2rem;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.featured-kicker{margin:0;color:var(--yellow);letter-spacing:.25em;text-transform:uppercase;font-size:.78rem;font-family:"Orbitron",sans-serif}
+.featured h3{margin:.35rem 0;font-size:1.3rem}
+.catalog-tools{border:1px solid var(--line);background:rgba(21,11,46,.6);padding:1rem 1.2rem}
+.search-label{display:block;font-family:"Orbitron",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--muted);margin-bottom:.5rem}
+#catalog-search{width:100%;padding:.7rem .9rem;border:1px solid var(--violet);background:#0d0620;color:var(--ink);font:inherit;font-size:1.05rem}
+#catalog-search::placeholder{color:#8f7fd6}
+.filter-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.filter-btn{cursor:pointer;padding:.45rem 1rem;border:1px solid var(--violet);background:rgba(139,61,255,.08);color:var(--muted);font-family:"Orbitron",sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.filter-btn:hover{color:#fff;border-color:var(--magenta)}
+.filter-btn.active{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border-color:transparent;font-weight:700}
+.search-status{color:var(--muted);margin:.2rem 0 0;min-height:1.2em}
+.card-year{color:#cdb4ff;font-size:.85em}
+.card-note{color:#c9b3ec;font-size:.92rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.genre-chip{cursor:pointer;padding:.15rem .6rem;border:1px solid var(--violet);border-radius:999px;background:transparent;color:#d9c2ff;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-family:"Orbitron",sans-serif}
+.genre-chip:hover{border-color:var(--magenta);color:#fff}
+.watchlist-btn{cursor:pointer;background:rgba(255,79,216,.06)}
+.watchlist-btn[aria-pressed="true"]{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:700}
+.no-matches{color:var(--muted);border:1px dashed var(--line);padding:1rem;text-align:center}
+.watchlist-list{display:grid;gap:.6rem;margin-bottom:.8rem}
+.watchlist-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:linear-gradient(90deg,rgba(139,61,255,.16),var(--panel) 40%);border-left:3px solid var(--violet);padding:.7rem 1rem}
+.remove-btn{cursor:pointer}
+.news-meta{color:#b39ddb}
+.faq-list{display:grid;gap:.6rem}
+.faq-list details{border:1px solid var(--line);background:rgba(21,11,46,.6);padding:.9rem 1.1rem}
+.faq-list summary{cursor:pointer;font-family:"Orbitron",sans-serif;letter-spacing:.05em;color:var(--ink)}
+.faq-list details p{color:var(--muted);margin:.6rem 0 0}
+.footer-nav{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:center;margin-bottom:1rem}
+.footer-nav a{color:var(--muted);text-decoration:none}
+.footer-nav a:hover{color:var(--magenta)}
+#back-to-top{position:fixed;right:1rem;bottom:1rem;z-index:50;cursor:pointer;padding:.6rem 1rem;border:1px solid var(--magenta);background:rgba(10,6,24,.92);color:var(--magenta);font-family:"Orbitron",sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+#back-to-top:hover{color:#fff;background:rgba(255,46,136,.25)}
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap}
+  nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.3rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  nav a{white-space:nowrap}
+}
+@media print{
+  .topbar,.ticker,#back-to-top,.catalog-tools,.filter-row,.watchlist-btn{display:none !important}
+  body{background:#fff;color:#111}
+  .card,.news-item,.featured{border:1px solid #999;background:#fff;color:#111;box-shadow:none}
+}
+
+/* ===== Round 2: sort, genre filters, IMDb, watchlist actions (2026-12-09) ===== */
+.sort-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.8rem 0 .4rem}
+.sort-row .search-label{margin:0}
+#catalog-sort{padding:.5rem .8rem;border:1px solid var(--violet);background:#0d0620;color:var(--ink);font-family:"Rajdhani",sans-serif;font-size:1rem}
+#catalog-sort:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.genre-row{margin-top:.4rem}
+.card-pick{color:#ffd9f2;border-left:3px solid var(--pink);padding-left:.7rem;margin:.6rem 0}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.imdb-btn{border-color:var(--yellow);color:var(--yellow);background:rgba(255,211,25,.07);font-weight:700}
+.imdb-btn:hover{background:rgba(255,211,25,.18);color:#fff}
+.watchlist-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.watchlist-actions .btn{cursor:pointer}
+.featured a{color:var(--yellow)}

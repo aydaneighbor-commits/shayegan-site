@@ -1,1 +1,553 @@
-{"ai_films":[],"movies":[],"series":[{"description":"A drifting crew of bounty hunters chases fugitives across a colonized solar system, each job reopening old wounds. Jazz-soaked, melancholic, and effortlessly cool — a landmark of adult animation.","genres":["Sci-Fi","Neo-Noir","Space Western"],"note":"Catalog entry (metadata only). Watch via official streaming services in your region.","title":"Cowboy Bebop","year":1998},{"description":"After the hero's party defeats the Demon King, an elven mage outlives her companions and journeys to understand the brief human lives she once took for granted. Quiet, beautiful, and quietly devastating.","genres":["Fantasy","Adventure","Drama"],"note":"Catalog entry (metadata only). Watch via official streaming services in your region.","title":"Frieren: Beyond Journey's End","year":2023}]}
+{
+  "movies": [
+    {
+      "title": "Spirited Away",
+      "year": 2001,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Family"
+      ],
+      "description": "A girl wanders into a bathhouse for spirits and must work, remember her name, and earn her way home. Warm, strange and endlessly rewatchable.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: the rare family film that gets stranger and kinder the longer it goes.",
+      "imdb": "https://www.imdb.com/title/tt0245429"
+    },
+    {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "genres": [
+        "Animation",
+        "Action",
+        "Superhero"
+      ],
+      "description": "A Brooklyn teenager learns the mask can belong to anyone when several Spider-heroes collide in his city. Every frame looks like a comic page come alive.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: superhero origin story told with genuine visual invention.",
+      "imdb": "https://www.imdb.com/title/tt4633694"
+    },
+    {
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "description": "Paul Atreides joins the Fremen of Arrakis as revenge, faith and power pull him toward a dangerous destiny. Vast desert spectacle with real weight.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: blockbuster scale with a warning about hero worship at its core.",
+      "imdb": "https://www.imdb.com/title/tt15239678"
+    },
+    {
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "description": "A driver and a rebel commander flee a tyrant across the wasteland in one long, thunderous chase. Minimal dialogue, maximum momentum.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: a masterclass in telling a story through motion.",
+      "imdb": "https://www.imdb.com/title/tt1392190"
+    },
+    {
+      "title": "Arrival",
+      "year": 2016,
+      "genres": [
+        "Sci-Fi",
+        "Drama",
+        "Mystery"
+      ],
+      "description": "A linguist is asked to communicate with visitors whose language bends how she experiences time. Quiet, intelligent and quietly heartbreaking.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: first contact as a language puzzle, not an invasion.",
+      "imdb": "https://www.imdb.com/title/tt2543164"
+    },
+    {
+      "title": "Your Name",
+      "year": 2016,
+      "genres": [
+        "Animation",
+        "Romance",
+        "Fantasy"
+      ],
+      "description": "Two teenagers who have never met begin waking up in each other's lives. A luminous story about distance, memory and reaching for someone.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: a romance built like a mystery, best entered knowing little.",
+      "imdb": "https://www.imdb.com/title/tt5311514"
+    },
+    {
+      "title": "The Shawshank Redemption",
+      "year": 1994,
+      "genres": [
+        "Drama",
+        "Hope",
+        "Friendship"
+      ],
+      "description": "A banker sentenced to life in prison builds an unlikely friendship and refuses to let hope die. Patient, humane and quietly triumphant.",
+      "pick": "Why watch: a prison story that is really about holding on to yourself.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt0111161"
+    },
+    {
+      "title": "The Dark Knight",
+      "year": 2008,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "description": "Batman, a police commissioner and a district attorney try to hold a city together as the Joker turns every rule into a trap. A crime epic in a cape.",
+      "pick": "Why watch: the superhero film that plays like a city-wide thriller.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt0468569"
+    },
+    {
+      "title": "Interstellar",
+      "year": 2014,
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "description": "With Earth failing, a pilot leaves his children to search other worlds for a future for humanity. Enormous in scale, intimate at heart.",
+      "pick": "Why watch: space travel measured in years lost at home.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt0816692"
+    },
+    {
+      "title": "Parasite",
+      "year": 2019,
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Dark Comedy"
+      ],
+      "description": "A poor family gradually insinuates itself into a wealthy household, one job at a time. Every scene tightens the trap for everyone.",
+      "pick": "Why watch: a thriller where the house itself tells the story.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt6751668"
+    },
+    {
+      "title": "Whiplash",
+      "year": 2014,
+      "genres": [
+        "Drama",
+        "Music",
+        "Obsession"
+      ],
+      "description": "A young jazz drummer and a ruthless instructor push each other toward greatness or destruction. Practice scenes cut like action sequences.",
+      "pick": "Why watch: ambition at a tempo that leaves bruises.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt2582802"
+    },
+    {
+      "title": "Coco",
+      "year": 2017,
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy"
+      ],
+      "description": "A boy who dreams of music crosses into the Land of the Dead to find the truth about his family's past. Colourful, musical and deeply moving.",
+      "pick": "Why watch: a family film about remembering the people who made you.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt2953058"
+    }
+  ],
+  "series": [
+    {
+      "title": "Cowboy Bebop",
+      "year": 1998,
+      "genres": [
+        "Sci-Fi",
+        "Neo-Noir",
+        "Space Western"
+      ],
+      "description": "A drifting crew of bounty hunters chases fugitives across a colonized solar system, each job reopening old wounds. Jazz-soaked, melancholic, and effortlessly cool.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: episodic bounty hunts hiding one long goodbye.",
+      "imdb": "https://www.imdb.com/title/tt0213338/"
+    },
+    {
+      "title": "Frieren: Beyond Journey's End",
+      "year": 2023,
+      "genres": [
+        "Fantasy",
+        "Adventure",
+        "Drama"
+      ],
+      "description": "After the hero's party defeats the Demon King, an elven mage outlives her companions and journeys to understand the brief human lives she once took for granted.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: fantasy about what remains after the adventure ends.",
+      "imdb": "https://www.imdb.com/title/tt22248376"
+    },
+    {
+      "title": "Steins;Gate",
+      "year": 2011,
+      "genres": [
+        "Sci-Fi",
+        "Thriller",
+        "Drama"
+      ],
+      "description": "A self-styled mad scientist discovers his microwave can send messages into the past, and every fix makes the timeline worse. A slow burn that detonates.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: every small choice compounds until the bill comes due.",
+      "imdb": "https://www.imdb.com/title/tt1910272"
+    },
+    {
+      "title": "Attack on Titan",
+      "year": 2013,
+      "genres": [
+        "Action",
+        "Dark Fantasy",
+        "Drama"
+      ],
+      "description": "Humanity hides behind enormous walls from man-eating giants, until the wall is breached and a young soldier swears revenge. Relentless, with revelations that reframe everything.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: the mystery behind the walls keeps rewriting the war.",
+      "imdb": "https://www.imdb.com/title/tt2560140"
+    },
+    {
+      "title": "Vinland Saga",
+      "year": 2019,
+      "genres": [
+        "Historical",
+        "Action",
+        "Drama"
+      ],
+      "description": "A young Viking raised on revenge grows into a man questioning what a life beyond violence could look like. Brutal battles, then something deeper.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: a revenge story that slowly argues against revenge.",
+      "imdb": "https://www.imdb.com/title/tt10233448"
+    },
+    {
+      "title": "Arcane",
+      "year": 2021,
+      "genres": [
+        "Animation",
+        "Action",
+        "Drama"
+      ],
+      "description": "Two sisters end up on opposite sides of a city splitting between invention and desperation. Painted, punchy and emotionally ruthless.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "pick": "Why watch: two sisters, one divided city, no easy villains.",
+      "imdb": "https://www.imdb.com/title/tt11126994"
+    },
+    {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "year": 2009,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "description": "Two brothers who paid a terrible price for forbidden alchemy search for a way to restore what they lost. A complete story with a real ending.",
+      "pick": "Why watch: adventure with consequences that never reset.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt1355642"
+    },
+    {
+      "title": "Death Note",
+      "year": 2006,
+      "genres": [
+        "Thriller",
+        "Supernatural",
+        "Crime"
+      ],
+      "description": "A student finds a notebook that can kill anyone whose name is written in it, and a detective begins hunting him. A cat-and-mouse game of pure logic.",
+      "pick": "Why watch: two geniuses, one notebook, zero wasted moves.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt0877057"
+    },
+    {
+      "title": "Hunter x Hunter",
+      "year": 2011,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "description": "A boy leaves home to become a Hunter and find his father, joining friends whose goals pull them into darker and darker trials. It keeps reinventing itself.",
+      "pick": "Why watch: a bright adventure that grows teeth.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt2098220"
+    },
+    {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "year": 2019,
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Drama"
+      ],
+      "description": "A kind-hearted boy joins the Demon Slayer Corps to avenge his family and cure his sister. Sword fights rendered like moving paintings.",
+      "pick": "Why watch: simple heart, spectacular craft.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt9335498"
+    },
+    {
+      "title": "Breaking Bad",
+      "year": 2008,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "description": "A chemistry teacher with a terminal diagnosis turns to cooking meth to provide for his family, and discovers he is very good at being bad. A slow, perfect descent.",
+      "pick": "Why watch: watch a good man talk himself into everything.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt0903747"
+    },
+    {
+      "title": "True Detective",
+      "year": 2014,
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Drama"
+      ],
+      "description": "Two detectives revisit a ritualistic murder case across seventeen years of obsession and regret. Southern gothic dread in every frame.",
+      "pick": "Why watch: a murder mystery that is really about the detectives.",
+      "note": "Catalog entry (metadata only). Watch via official licensed services in your region.",
+      "imdb": "https://www.imdb.com/title/tt2356779"
+    }
+  ],
+  "games": [
+    {
+      "title": "Baldur's Gate 3",
+      "year": 2023,
+      "genres": [
+        "RPG",
+        "Turn-Based",
+        "Story-Rich"
+      ],
+      "description": "A party of strangers infected with mind-flayer parasites fights for a cure across a richly reactive fantasy world. Your choices genuinely bend the story.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: a role-playing game that says yes to your strangest plan."
+    },
+    {
+      "title": "Elden Ring",
+      "year": 2022,
+      "genres": [
+        "Action RPG",
+        "Open World",
+        "Dark Fantasy"
+      ],
+      "description": "An exile crosses a shattered, beautiful realm of demigods and ruins, free to wander into danger in any direction. Hard, strange and unforgettable.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: exploration that trusts you to get lost and learn."
+    },
+    {
+      "title": "Hades",
+      "year": 2020,
+      "genres": [
+        "Roguelike",
+        "Action",
+        "Mythology"
+      ],
+      "description": "The prince of the dead fights his way out of the underworld, dying often and learning more about his family each run. Fast, stylish and generous.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: dying is the story, not a failure state."
+    },
+    {
+      "title": "Hollow Knight",
+      "year": 2017,
+      "genres": [
+        "Metroidvania",
+        "Platformer",
+        "Atmospheric"
+      ],
+      "description": "A small knight explores a fallen insect kingdom of caverns, shrines and sorrow. Precise combat and a world that keeps opening up.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: a hand-drawn kingdom that rewards curiosity."
+    },
+    {
+      "title": "Stardew Valley",
+      "year": 2016,
+      "genres": [
+        "Farming",
+        "Life Sim",
+        "Cozy"
+      ],
+      "description": "You inherit a rundown farm and rebuild it season by season, befriending a small town along the way. The coziest possible use of an evening.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: gentle routines that quietly become a life you built."
+    },
+    {
+      "title": "Portal 2",
+      "year": 2011,
+      "genres": [
+        "Puzzle",
+        "First-Person",
+        "Comedy"
+      ],
+      "description": "Solve physics puzzles with a portal gun while a sarcastic AI watches your every move. Short, sharp and still one of the funniest games ever made.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms.",
+      "pick": "Why play: perfect puzzles, perfect comic timing."
+    },
+    {
+      "title": "The Witcher 3: Wild Hunt",
+      "year": 2015,
+      "genres": [
+        "RPG",
+        "Open World",
+        "Story-Rich"
+      ],
+      "description": "Monster hunter Geralt searches for his adopted daughter across war-torn lands full of hard choices. Even its smallest side quests have a story.",
+      "pick": "Why play: an open world where every village has a problem worth hearing.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms."
+    },
+    {
+      "title": "Red Dead Redemption 2",
+      "year": 2018,
+      "genres": [
+        "Action-Adventure",
+        "Open World",
+        "Western"
+      ],
+      "description": "An outlaw gang's last days unfold across a fading American frontier. Slow, detailed and devastating by the end.",
+      "pick": "Why play: a western you live in, not just ride through.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms."
+    },
+    {
+      "title": "Celeste",
+      "year": 2018,
+      "genres": [
+        "Platformer",
+        "Indie",
+        "Story-Rich"
+      ],
+      "description": "A young woman climbs a mountain that mirrors her anxiety, one precise jump at a time. Tough, fair and quietly uplifting.",
+      "pick": "Why play: hard platforming with a gentle heart.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms."
+    },
+    {
+      "title": "Minecraft",
+      "year": 2011,
+      "genres": [
+        "Sandbox",
+        "Survival",
+        "Building"
+      ],
+      "description": "Mine, build and survive in a blocky world limited mostly by your imagination, alone or with friends. The modern Lego box.",
+      "pick": "Why play: there is no wrong way to spend an evening in it.",
+      "note": "Catalog entry (metadata only). Play via official stores and platforms."
+    }
+  ],
+  "apps": [
+    {
+      "title": "Obsidian",
+      "genres": [
+        "Notes",
+        "Knowledge Base",
+        "Markdown"
+      ],
+      "description": "A local-first notebook that links your notes into a personal knowledge base, stored as plain Markdown files you own.",
+      "note": "Free for personal use — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: your notes stay as files you own, linked your way."
+    },
+    {
+      "title": "Visual Studio Code",
+      "genres": [
+        "Code Editor",
+        "Development",
+        "Tools"
+      ],
+      "description": "A fast, extensible code editor with debugging, Git support and extensions for almost every language.",
+      "note": "Free — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: one editor that adapts to almost any project."
+    },
+    {
+      "title": "Blender",
+      "genres": [
+        "3D",
+        "Animation",
+        "Open Source"
+      ],
+      "description": "A complete open-source 3D suite for modelling, sculpting, animation, simulation and video editing.",
+      "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: a full 3D studio without a subscription."
+    },
+    {
+      "title": "Anki",
+      "genres": [
+        "Study",
+        "Flashcards",
+        "Spaced Repetition"
+      ],
+      "description": "Flashcards with spaced repetition that schedule reviews right before you would forget. Ideal for languages and exam prep.",
+      "note": "Free on desktop — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: review less, remember more, on a schedule that adapts."
+    },
+    {
+      "title": "Bitwarden",
+      "genres": [
+        "Passwords",
+        "Security",
+        "Open Source"
+      ],
+      "description": "An open-source password manager that keeps unique passwords for every account, synced across your devices.",
+      "note": "Free tier available — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: unique passwords everywhere without memorizing them."
+    },
+    {
+      "title": "VLC",
+      "genres": [
+        "Media Player",
+        "Video",
+        "Open Source"
+      ],
+      "description": "The media player that plays almost any audio or video file you throw at it, with no fuss and no ads.",
+      "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
+      "pick": "Why use: it simply plays the file."
+    },
+    {
+      "title": "Firefox",
+      "genres": [
+        "Browser",
+        "Privacy",
+        "Open Source"
+      ],
+      "description": "A fast, independent web browser with strong tracking protection and no ad empire behind it.",
+      "pick": "Why use: a browser that answers to its users.",
+      "note": "Free and open source — get it only from its official source. Catalog entry (metadata only)."
+    },
+    {
+      "title": "Telegram",
+      "genres": [
+        "Messaging",
+        "Chat",
+        "Channels"
+      ],
+      "description": "Fast cloud messaging with large groups, channels and bots, synced across phone and desktop.",
+      "pick": "Why use: chats that follow you across every device.",
+      "note": "Free — get it only from its official source or official app stores. Catalog entry (metadata only)."
+    },
+    {
+      "title": "Notion",
+      "genres": [
+        "Notes",
+        "Workspace",
+        "Organisation"
+      ],
+      "description": "Docs, wikis and project boards in one flexible workspace built from blocks.",
+      "pick": "Why use: one place for notes, plans and lists.",
+      "note": "Free tier available — get it only from its official source. Catalog entry (metadata only)."
+    },
+    {
+      "title": "Spotify",
+      "genres": [
+        "Music",
+        "Streaming",
+        "Podcasts"
+      ],
+      "description": "Music and podcasts with playlists for every mood, free with ads or by subscription from Spotify itself.",
+      "pick": "Why use: your library and discovery in one app.",
+      "note": "Free tier available — sign up only through Spotify's official site or app. Catalog entry (metadata only)."
+    }
+  ],
+  "ai_films": []
+}

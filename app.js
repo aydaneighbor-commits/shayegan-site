@@ -30,6 +30,8 @@ function posterBlock(item, i, section) {
   const cls = wide ? "poster-wrap poster-wide" : "poster-wrap poster-portrait";
   const img = item.poster
     ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+    : item.icon
+    ? `<img class="poster-img app-icon-img" src="${item.icon}" alt="${item.title} logo" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
     : "";
   return `<div class="${cls}">${fallbackSVG(i + 1, item, section)}${img}</div>`;
 }
@@ -180,7 +182,7 @@ function renderFeatured(all) {
 async function load() {
   let catalogCount = 0;
   try {
-    const res = await fetch("data/catalog.json?v=20261209b", {cache:"no-cache"});
+    const res = await fetch("data/catalog.json?v=20261209c", {cache:"no-cache"});
     const data = await res.json();
     const sections = [
       ["movies", data.movies || [], "movie-grid", 0, "Movies"],

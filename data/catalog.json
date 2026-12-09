@@ -481,7 +481,8 @@
       ],
       "description": "A local-first notebook that links your notes into a personal knowledge base, stored as plain Markdown files you own.",
       "note": "Free for personal use — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: your notes stay as files you own, linked your way."
+      "pick": "Why use: your notes stay as files you own, linked your way.",
+      "icon": "https://cdn.simpleicons.org/obsidian"
     },
     {
       "title": "Visual Studio Code",
@@ -492,7 +493,8 @@
       ],
       "description": "A fast, extensible code editor with debugging, Git support and extensions for almost every language.",
       "note": "Free — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: one editor that adapts to almost any project."
+      "pick": "Why use: one editor that adapts to almost any project.",
+      "icon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/250px-Visual_Studio_Code_1.35_icon.svg.png"
     },
     {
       "title": "Blender",
@@ -503,7 +505,8 @@
       ],
       "description": "A complete open-source 3D suite for modelling, sculpting, animation, simulation and video editing.",
       "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: a full 3D studio without a subscription."
+      "pick": "Why use: a full 3D studio without a subscription.",
+      "icon": "https://cdn.simpleicons.org/blender"
     },
     {
       "title": "Anki",
@@ -514,7 +517,8 @@
       ],
       "description": "Flashcards with spaced repetition that schedule reviews right before you would forget. Ideal for languages and exam prep.",
       "note": "Free on desktop — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: review less, remember more, on a schedule that adapts."
+      "pick": "Why use: review less, remember more, on a schedule that adapts.",
+      "icon": "https://cdn.simpleicons.org/anki"
     },
     {
       "title": "Bitwarden",
@@ -525,7 +529,8 @@
       ],
       "description": "An open-source password manager that keeps unique passwords for every account, synced across your devices.",
       "note": "Free tier available — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: unique passwords everywhere without memorizing them."
+      "pick": "Why use: unique passwords everywhere without memorizing them.",
+      "icon": "https://cdn.simpleicons.org/bitwarden"
     },
     {
       "title": "VLC",
@@ -536,7 +541,8 @@
       ],
       "description": "The media player that plays almost any audio or video file you throw at it, with no fuss and no ads.",
       "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
-      "pick": "Why use: it simply plays the file."
+      "pick": "Why use: it simply plays the file.",
+      "icon": "https://cdn.simpleicons.org/vlcmediaplayer"
     },
     {
       "title": "Firefox",
@@ -547,7 +553,8 @@
       ],
       "description": "A fast, independent web browser with strong tracking protection and no ad empire behind it.",
       "pick": "Why use: a browser that answers to its users.",
-      "note": "Free and open source — get it only from its official source. Catalog entry (metadata only)."
+      "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
+      "icon": "https://cdn.simpleicons.org/firefoxbrowser"
     },
     {
       "title": "Telegram",
@@ -558,7 +565,8 @@
       ],
       "description": "Fast cloud messaging with large groups, channels and bots, synced across phone and desktop.",
       "pick": "Why use: chats that follow you across every device.",
-      "note": "Free — get it only from its official source or official app stores. Catalog entry (metadata only)."
+      "note": "Free — get it only from its official source or official app stores. Catalog entry (metadata only).",
+      "icon": "https://cdn.simpleicons.org/telegram"
     },
     {
       "title": "Notion",
@@ -569,7 +577,8 @@
       ],
       "description": "Docs, wikis and project boards in one flexible workspace built from blocks.",
       "pick": "Why use: one place for notes, plans and lists.",
-      "note": "Free tier available — get it only from its official source. Catalog entry (metadata only)."
+      "note": "Free tier available — get it only from its official source. Catalog entry (metadata only).",
+      "icon": "https://cdn.simpleicons.org/notion/ffffff"
     },
     {
       "title": "Spotify",
@@ -580,7 +589,8 @@
       ],
       "description": "Music and podcasts with playlists for every mood, free with ads or by subscription from Spotify itself.",
       "pick": "Why use: your library and discovery in one app.",
-      "note": "Free tier available — sign up only through Spotify's official site or app. Catalog entry (metadata only)."
+      "note": "Free tier available — sign up only through Spotify's official site or app. Catalog entry (metadata only).",
+      "icon": "https://cdn.simpleicons.org/spotify"
     }
   ],
   "ai_films": []

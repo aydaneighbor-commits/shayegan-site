@@ -436,3 +436,44 @@ load();
     top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 })();
+
+// ===== Side rail dots + cursor glow (2026-12-19) =====
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const dots = [...document.querySelectorAll(".rail-dots a[href^='#']")];
+  if (dots.length && "IntersectionObserver" in window) {
+    const byId = {};
+    dots.forEach((a) => { byId[a.getAttribute("href").slice(1)] = a; });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && byId[e.target.id]) {
+          dots.forEach((a) => a.classList.toggle("active", a === byId[e.target.id]));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section[id]").forEach((s) => io.observe(s));
+  }
+
+  const glow = document.getElementById("cursor-glow");
+  if (glow && !reduce && window.matchMedia("(pointer: fine)").matches) {
+    let tx = -600, ty = -600, x = tx, y = ty, raf = null;
+    function step() {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      glow.style.left = x + "px";
+      glow.style.top = y + "px";
+      if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+        raf = requestAnimationFrame(step);
+      } else {
+        raf = null;
+      }
+    }
+    window.addEventListener("mousemove", (ev) => {
+      tx = ev.clientX; ty = ev.clientY;
+      glow.style.opacity = "1";
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => { glow.style.opacity = "0"; });
+  }
+})();

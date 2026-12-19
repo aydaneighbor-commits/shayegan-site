@@ -19,10 +19,36 @@
 <meta name="twitter:description" content="What to watch, play, follow and collect next. Bronze is free.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%23120826' stroke='%23ff4fd8' stroke-width='4'/%3E%3Cpolygon points='32,22 41,27 41,37 32,42 23,37 23,27' fill='%238b3dff'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SHAYEGAN","url":"https://kirtooshayegan.com/","description":"Catalog and metadata archive for movies, series, anime, games and apps, with daily AI and gaming news. No media files hosted."}</script>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+<aside class="rail rail-left" aria-hidden="false">
+  <span class="rail-text">Shayegan — Archive Online</span>
+  <nav class="rail-dots" aria-label="Section index">
+    <a href="#start" title="Start here" aria-label="Start here"></a>
+    <a href="#movies" title="Movies" aria-label="Movies"></a>
+    <a href="#series" title="Series &amp; Anime" aria-label="Series and Anime"></a>
+    <a href="#games" title="Games" aria-label="Games"></a>
+    <a href="#apps" title="Apps &amp; Tools" aria-label="Apps and Tools"></a>
+    <a href="#projects" title="Projects" aria-label="Projects"></a>
+    <a href="#news" title="News" aria-label="News"></a>
+    <a href="#tiers" title="Access" aria-label="Access"></a>
+    <a href="#store" title="Store" aria-label="Store"></a>
+    <a href="#free" title="Free &amp; Official" aria-label="Free and Official"></a>
+    <a href="#faq" title="FAQ" aria-label="FAQ"></a>
+  </nav>
+  <span class="rail-text">Est. 2026</span>
+</aside>
+<aside class="rail rail-right" aria-hidden="true">
+  <span class="rail-text">Catalog &amp; Metadata Only</span>
+  <div class="rail-ticker"><div class="rail-ticker-track">
+    <span>Movies · Series · Games · Apps · Projects · News · Lab ·&nbsp;</span>
+    <span>Movies · Series · Games · Apps · Projects · News · Lab ·&nbsp;</span>
+  </div></div>
+  <span class="rail-text">Bronze Is Free</span>
+</aside>
 <header class="topbar">
   <a class="logo" href="#top" aria-label="SHAYEGAN home">
     <svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Shayegan mark">
@@ -41,7 +67,7 @@
   <nav>
     <a href="#movies">Movies</a><a href="#series">Series</a><a href="#games">Games</a>
     <a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#news">News</a>
-    <a href="#watchlist">Watchlist <span id="nav-watchlist-count" class="count-pill">0</span></a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a><a href="#tiers" class="cta">Join Bronze</a>
+    <a href="#watchlist">Watchlist <span id="nav-watchlist-count" class="count-pill">0</span></a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a><a href="lab.html">Lab</a><a href="#tiers" class="cta">Join Bronze</a>
   </nav>
 </header>
 
@@ -217,7 +243,7 @@
     <div id="ai-film-empty" class="empty"><p>No original AI films published yet — first member drops will appear here for Gold &amp; Diamond.</p></div>
   </section>
 
-  <section id="series" class="block catalog-section" data-section="series">
+  <section id="series" class="block band catalog-section" data-section="series">
     <h2><span class="kicker">02</span> Series &amp; Anime</h2>
     <p class="license-tag">LICENSED SOURCES ONLY — catalog &amp; metadata. No media files are hosted or distributed here; watch via official licensed services.</p>
     <p class="section-note">Twelve long-form stories worth committing to, from space westerns and quiet fantasy to crime epics. Each card links to IMDb for cast and details.</p><div id="series-grid" class="grid"></div><p class="no-matches" data-for="series-grid" hidden>No matches in Series &amp; Anime. Try another search.</p>
@@ -230,7 +256,7 @@
     <div id="game-grid" class="grid"></div><p class="no-matches" data-for="game-grid" hidden>No matches in Games. Try another search.</p>
   </section>
 
-  <section id="apps" class="block catalog-section" data-section="apps">
+  <section id="apps" class="block band catalog-section" data-section="apps">
     <h2><span class="kicker">04</span> Apps &amp; Tools</h2>
     <p class="section-note">Ten free tools for notes, code, art, study, music and everyday computing.</p>
     <p class="license-tag">FREE &amp; OFFICIAL SOURCES ONLY — get each tool from its official site or store.</p>
@@ -304,7 +330,7 @@
     </div>
   </section>
 
-  <section id="news" class="block">
+  <section id="news" class="block band">
     <h2><span class="kicker">06</span> AI &amp; Gaming News</h2>
     <p class="section-note">Ten curated stories a day across AI and gaming. Last updated 9 December 2026. Each story links to its source.</p>
     <div class="filter-row" role="group" aria-label="Filter news by category">
@@ -357,7 +383,7 @@
     <p class="section-note tier-disclaimer">No original AI films are published yet — Gold and Diamond access applies when they are published.</p>
   </section>
 
-  <section id="store" class="block">
+  <section id="store" class="block band">
     <h2><span class="kicker">07B</span> Shayegan Store</h2>
     <p class="section-note">Subscriptions for the Shayegan app (coming soon) and this site. How it works: you register with <strong>your own email</strong> and choose your own password, pick Bronze / Gold / Diamond, and payment activates the subscription on <strong>your own account</strong>. We never sell or hand out pre-made Gmail accounts or passwords — your login is yours alone.</p>
     <div class="grid">
@@ -402,7 +428,7 @@
       <p><a class="btn primary" href="#tiers">See access tiers</a> <a class="btn" href="#watchlist">Open your watchlist</a></p>
     </div>
   </section>
-  <section id="faq" class="block">
+  <section id="faq" class="block band">
     <h2><span class="kicker">10</span> FAQ</h2>
     <div class="faq-list">
       <details><summary>Is Shayegan a streaming service?</summary><p>No. Shayegan is a catalog and metadata archive. We help you choose what to watch or play; the films, series and games themselves live on official licensed services and stores.</p></details>
@@ -416,12 +442,12 @@
 
 <footer>
   <nav class="footer-nav" aria-label="Footer">
-    <a href="#movies">Movies</a><a href="#series">Series</a><a href="#games">Games</a><a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a>
+    <a href="#movies">Movies</a><a href="#series">Series</a><a href="#games">Games</a><a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#tiers">Access</a><a href="#store">Store</a><a href="#free">Free &amp; Official</a><a href="attendance.html">Attendance</a><a href="engagement.html">Engagement</a><a href="lab.html">Lab</a>
   </nav>
   <p>SHAYEGAN · kirtooshayegan.com · Catalog &amp; metadata only — no media files hosted.</p>
   <p class="poster-note">Poster and cover images are linked from their source and remain hosted by their respective owners; no image or media files are stored here.</p>
 </footer>
 <button id="back-to-top" type="button" aria-label="Back to top" hidden>↑ Top</button>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

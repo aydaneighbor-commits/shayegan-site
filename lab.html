@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayegan Lab — Attendance Versions</title>
+<meta name="description" content="Four versions of privacy-preserving student attendance: photo signature, dynamic signature, passkey QR, and a fuzzy-commitment vault. No image is ever stored.">
+<style>
+:root{--bg:#0d0618;--panel:#1a0f2e;--panel2:#221440;--ink:#f3eaff;--muted:#c9b8ec;--pink:#ff4fd8;--violet:#8b5cf6;--line:rgba(255,79,216,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(255,79,216,.16),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(139,92,246,.18),transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:var(--pink)}
+.wrap{max-width:1080px;margin:0 auto;padding:2.2rem 1.2rem 3.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.18em}
+.brand a{color:var(--ink);text-decoration:none}
+nav a{margin-left:1rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--pink)}
+h1{font-size:2.1rem;margin:1.6rem 0 .4rem;letter-spacing:.02em}
+.sub{color:var(--muted);max-width:760px;margin:0 0 1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem}
+.card .tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.card h2{margin:0;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem;flex:1}
+.card .metric{font-size:.9rem;color:var(--ink)}
+.card .metric b{color:var(--pink)}
+.card a.open{align-self:flex-start;margin-top:.4rem;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;text-decoration:none;font-weight:700;padding:.5rem 1rem;border-radius:999px}
+table{width:100%;border-collapse:collapse;margin:2rem 0 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--ink)}
+td{color:var(--muted)}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.note{margin-top:1.6rem;color:var(--muted);font-size:.92rem;max-width:820px}
+footer{margin-top:2.6rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:640px){h1{font-size:1.6rem}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><a href="index.html">SHAYEGAN</a></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="engagement.html">Engagement</a>
+    </nav>
+  </div>
+
+  <h1>Attendance Lab</h1>
+  <p class="sub">Four versions of the same idea: take attendance without any signature image ever existing in storage. Each version changes <em>what is matched</em> — because template encryption alone preserves accuracy, it cannot create it. All versions run fully in the browser on static hosting; no app, no server, no stored photos.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">v1 · Photo signature</span>
+      <h2>Signature Attendance</h2>
+      <p>Photo of a pen signature + random challenge shape. Only a seeded 256-bit SimHash template is stored; the photo is processed in memory and discarded.</p>
+      <p class="metric">Measured on CEDAR: <b>EER ≈ 29%</b> vs skilled forgery — too forgeable. This is the baseline the other versions fix.</p>
+      <a class="open" href="attendance.html">Open v1</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">v2 · Dynamic signature</span>
+      <h2>Draw, Don't Photograph</h2>
+      <p>Sign on the web canvas. Stroke order, velocity and rhythm are matched with DTW; the stored template is dynamics-only, randomly projected and quantized — no coordinates, nothing renderable. Includes a secret-gesture mode and a random digit challenge.</p>
+      <p class="metric">Literature: online <b>EER 2.85%</b> vs offline 9.15% (ICDAR 2009). Synthetic test here: genuine 120/120 accepted, traced forgery 0/120.</p>
+      <a class="open" href="attendance-dynamic.html">Open v2</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">v3 · Passkey + QR</span>
+      <h2>Cryptographic Check-in</h2>
+      <p>The professor's browser is the whole verifier. Students sign a rotating challenge with a passkey (fingerprint / face / PIN on their own phone) and return the assertion as a QR code. Only public keys are stored.</p>
+      <p class="metric">Forgery: <b>effectively zero</b> without the student's phone and unlock. No biometric ever leaves the phone.</p>
+      <a class="open" href="attendance-passkey.html">Open v3</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">v4 · Fuzzy-commitment vault</span>
+      <h2>The Signature Is the Key</h2>
+      <p>Stable bits from the dynamic signature lock a random codeword (Reed–Solomon fuzzy commitment). Stored data is an offset plus a hash — useless alone, and the teacher cannot even compute a similarity score. A close-enough signature unlocks an attendance proof token.</p>
+      <p class="metric">Binary unlock, no review band. Unlock cliff at <b>~5–6% bit flips</b> in simulation — the cryptographic showcase, not the reliable matcher.</p>
+      <a class="open" href="attendance-vault.html">Open v4</a>
+    </div>
+  </div>
+
+  <table>
+    <tr><th></th><th>v1 Photo</th><th>v2 Dynamic</th><th>v3 Passkey</th><th>v4 Vault</th></tr>
+    <tr><td>What is stored</td><td>256-bit SimHash</td><td>Projected, quantized dynamics</td><td>Public keys only</td><td>Offset + hash</td></tr>
+    <tr><td>Image exists?</td><td>Never stored</td><td>Never created</td><td>Never created</td><td>Never created</td></tr>
+    <tr><td>Teacher can see</td><td>Scores only</td><td>Scores only</td><td>Names, times, UV ✓</td><td>Unlocked or not</td></tr>
+    <tr><td>Forgery resistance</td><td>Weak (shape copy)</td><td>Strong (motor program)</td><td>Cryptographic</td><td>Binary, cliff-edge</td></tr>
+    <tr><td>Reliability evidence</td><td>CEDAR EER ≈29%</td><td>Lit. EER ~3–9% stylus</td><td>No threshold to tune</td><td>Simulated flip cliff</td></tr>
+    <tr><td>Main weakness</td><td>Forgeable shape</td><td>Finger &lt; stylus; mouse weakest</td><td>Relay inside QR window; needs smartphone</td><td>False rejects; unmeasured entropy</td></tr>
+  </table>
+
+  <p class="note">Honest positioning: v2 is the reliable signature version, v3 is the strongest attendance proof, v4 is the purest form of the encryption idea. Signature biometrics alone is never bank-grade — the challenge, the review band, and supervised enrollment are what make any of these trustworthy in a classroom. The companion project, <a href="engagement.html">student engagement estimation</a>, is separate and unchanged.</p>
+
+  <footer>Shayegan Lab · static hosting, everything runs in your browser · templates are revocable by re-enrollment (seed version bump)</footer>
+</div>
+</body>
+</html>

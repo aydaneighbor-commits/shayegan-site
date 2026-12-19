@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance v3 — Passkey QR Check-in · Shayegan</title>
+<meta name="description" content="WebAuthn passkey attendance: no photos, no biometric templates, no backend. The professor's browser verifies ECDSA signatures from students' phones.">
+<link rel="stylesheet" href="attendance-passkey.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">SHAYEGAN<span class="dot">.</span></a>
+  <nav>
+    <a href="attendance.html">Attendance v1</a>
+    <a href="engagement.html">Engagement</a>
+    <a class="cta" href="attendance-passkey.html">Attendance v3 · Passkey</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">COMPUTER VISION BONUS · ATTENDANCE v3</p>
+    <h1>Passkey QR Check-in</h1>
+    <p class="tagline">No photos. No signature images. No biometric templates stored anywhere.</p>
+    <p class="hero-note">
+      Each student holds a <strong>passkey</strong> (WebAuthn) on their own phone, unlocked by Face&nbsp;ID,
+      fingerprint or PIN. The private key never leaves the phone. This page — running entirely in the
+      professor's browser, with <strong>no backend server</strong> — stores only public keys, issues a
+      rotating random challenge as a QR code, and verifies the ECDSA signature the student's phone
+      returns. A forged signature is no longer a drawing problem; it would require breaking P-256.
+    </p>
+    <p id="rpInfo" class="rp-info"></p>
+    <div class="mode-switch" role="tablist" aria-label="Mode">
+      <button id="modeProfessorBtn" class="mode-btn active" type="button">Professor mode</button>
+      <button id="modeStudentBtn" class="mode-btn" type="button">Student mode</button>
+    </div>
+    <p class="muted small">Students normally never touch this switch — scanning the professor's QR code opens this page already in student mode.</p>
+  </section>
+
+  <!-- ======================= PROFESSOR ======================= -->
+  <section id="professorSection">
+    <div class="card">
+      <h2><span class="kicker">01</span> Enroll a student (in person, once)</h2>
+      <p>Pick the student, show them the QR code, and let them create a passkey on their phone.
+         Their phone then displays a result QR containing only the credential ID and public key —
+         scan it with the camera below or paste its text. Enrollment must be supervised:
+         whoever enrolls for a roster slot owns that slot.</p>
+      <div class="row">
+        <label>Student
+          <select id="enrollSelect"></select>
+        </label>
+        <button id="startEnrollBtn" class="btn primary" type="button">Show enrollment QR</button>
+      </div>
+      <p id="enrollHint" class="muted"></p>
+      <div id="enrollQr" class="qr-box"></div>
+      <label class="stack">Enrollment link (copy/paste fallback if the QR cannot be scanned)
+        <textarea id="enrollUrlText" rows="2" readonly placeholder="The enrollment link will appear here."></textarea>
+      </label>
+      <button id="copyEnrollUrlBtn" class="btn" type="button">Copy link</button>
+
+      <div id="enrollResultBox" style="display:none">
+        <h3>Receive the enrollment result</h3>
+        <div class="row">
+          <button id="scanEnrollBtn" class="btn" type="button">Scan result QR with camera</button>
+        </div>
+        <label class="stack">…or paste the result payload text
+          <textarea id="enrollPaste" rows="3" placeholder="PK1.…"></textarea>
+        </label>
+        <button id="acceptEnrollBtn" class="btn primary" type="button">Accept enrollment</button>
+        <div id="enrollResult" class="result" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="kicker">02</span> Run a check-in session</h2>
+      <p>Start a session and project the QR code. It carries a fresh 32-byte random challenge and
+         rotates every 40 seconds; assertions signed for the current or previous window are accepted,
+         anything older is rejected as a replay. Students scan, unlock with biometrics/PIN, and show
+         back their signed assertion QR.</p>
+      <div class="row">
+        <label>Session label (optional)
+          <input id="sessionLabel" type="text" placeholder="e.g. 2026-12-20 lecture">
+        </label>
+        <button id="startSessionBtn" class="btn primary" type="button">Start session</button>
+        <button id="endSessionBtn" class="btn" type="button" disabled>End session</button>
+      </div>
+      <p id="sessionSummary" class="muted">No active session</p>
+      <div id="sessionBox" style="display:none">
+        <div id="sessionQr" class="qr-box big"></div>
+        <p id="challengeCountdown" class="muted"></p>
+        <label class="stack">Check-in link (copy/paste fallback)
+          <textarea id="sessionUrlText" rows="2" readonly></textarea>
+        </label>
+        <button id="copySessionUrlBtn" class="btn" type="button">Copy link</button>
+      </div>
+
+      <h3>Verify a student's assertion</h3>
+      <div class="row">
+        <button id="scanStartBtn" class="btn" type="button">Scan assertion QR with camera</button>
+        <button id="scanStopBtn" class="btn" type="button" disabled>Stop camera</button>
+      </div>
+      <p id="scanStatus" class="muted"></p>
+      <video id="scanVideo" class="scan-video" style="display:none" muted></video>
+      <label class="stack">…or paste the assertion payload text
+        <textarea id="assertPaste" rows="3" placeholder="PK1.…"></textarea>
+      </label>
+      <button id="acceptAssertionBtn" class="btn primary" type="button">Verify assertion</button>
+      <div id="verifyResult" class="result" style="display:none"></div>
+
+      <h3>Professor override (no passkey proof)</h3>
+      <p class="muted">For a student whose phone/browser cannot do WebAuthn today (old browser, no screen lock, dead battery).
+         The mark is logged explicitly as an override, never disguised as a verified check-in.</p>
+      <div class="row">
+        <label>Student
+          <select id="overrideSelect"></select>
+        </label>
+        <button id="overrideBtn" class="btn" type="button">Mark present (override)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="kicker">03</span> Roster &amp; enrolled passkeys</h2>
+      <p class="muted"><span id="enrolledCount"></span>. Only credential IDs and public keys are stored, in this browser's localStorage.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Passkey</th><th>Session</th><th></th></tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="kicker">04</span> Check-in log, export &amp; backup</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Student</th><th>Session</th><th>Timestamp (UTC)</th><th>UV</th><th>Method</th><th>Assertion hash</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+      <div class="row wrap-row">
+        <button id="exportCsvBtn" class="btn" type="button">Export log CSV</button>
+        <button id="exportJsonBtn" class="btn" type="button">Export log JSON</button>
+        <button id="clearLogBtn" class="btn danger" type="button">Clear log</button>
+      </div>
+      <h3>Public-key roster backup</h3>
+      <p class="muted">This browser is the only copy of the enrolled public keys. Export a backup after enrollment
+         day and keep it somewhere safe; import it to restore on another machine. The backup contains no secrets —
+         public keys only — but treat it as the class register it is.</p>
+      <div class="row wrap-row">
+        <button id="exportBackupBtn" class="btn primary" type="button">Export backup JSON</button>
+        <label class="btn file-btn">Import backup JSON
+          <input id="importBackupInput" type="file" accept="application/json" hidden>
+        </label>
+      </div>
+      <div id="backupResult" class="result" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ======================= STUDENT ======================= -->
+  <section id="studentSection" style="display:none">
+    <div class="card">
+      <h2><span class="kicker">S</span> Student</h2>
+      <p id="studentIntro">Scan the professor's QR code with your phone camera — it opens this page with
+         everything filled in. For a manual/demo flow, confirm your name and enter the session ID and
+         challenge shown on the professor's screen.</p>
+      <p id="studentKnown" class="muted"></p>
+      <label class="stack">Your name
+        <select id="studentSelect"></select>
+      </label>
+      <button id="studentActionBtn" class="btn primary big-btn" type="button" style="display:none">Continue</button>
+
+      <h3>Manual check-in (no camera)</h3>
+      <div class="row">
+        <label>Session ID
+          <input id="manualSid" type="text" placeholder="from professor's screen">
+        </label>
+        <label>Challenge
+          <input id="manualChallenge" type="text" placeholder="base64url challenge text">
+        </label>
+        <button id="studentManualCheckinBtn" class="btn" type="button">Sign check-in</button>
+      </div>
+
+      <div id="studentResult" class="result" style="display:none"></div>
+      <div id="studentPayloadBox" style="display:none">
+        <h3>Show this to the professor</h3>
+        <div id="studentQr" class="qr-box big"></div>
+        <label class="stack">…or send / paste this payload text
+          <textarea id="studentPayloadText" rows="4" readonly></textarea>
+        </label>
+        <button id="copyStudentPayloadBtn" class="btn" type="button">Copy payload</button>
+      </div>
+      <p class="muted small">Your passkey's private key stays in your phone's iCloud Keychain / Google Password Manager.
+         This page never sees your fingerprint, face, PIN, or any photo — the phone only produces a signature.</p>
+    </div>
+  </section>
+
+  <!-- ======================= LIMITATIONS ======================= -->
+  <section class="card limitations">
+    <h2><span class="kicker">!</span> Honest limitations</h2>
+    <ul>
+      <li><strong>Relay within the challenge window is mitigated, not eliminated.</strong> The challenge rotates
+        every 40 s (current + previous window accepted, so an assertion lives at most ~80 s) and the professor
+        sees the verified name on screen — but a present student could still forward the QR link to an absent
+        friend who signs remotely and sends the assertion back inside the window. In-person scanning of the
+        returned QR and eyeballing the name are part of the protocol, not decoration.</li>
+      <li><strong>Synced passkeys can be shared.</strong> Passkeys sync through iCloud Keychain / Google Password
+        Manager, so a student could deliberately share their account or passkey with a friend. This proves
+        "the enrolled credential signed", not "this exact human was in the room".</li>
+      <li><strong>Supervised enrollment is the trust root.</strong> There is no server and no identity proofing:
+        if someone enrolls their phone under another student's roster slot, every later check-in verifies
+        perfectly. Enroll in person, one slot at a time, and revoke duplicates immediately.</li>
+      <li><strong>The professor's browser is a single point of failure.</strong> Enrolled public keys and the log
+        live in this browser's localStorage. Clearing site data or losing the machine loses the register —
+        export the backup JSON after enrollment and after each session.</li>
+      <li><strong>Domain lock-in.</strong> Passkeys are bound to the exact domain they were created on
+        (<code>kirtooshayegan.com</code>). Moving the site to another domain invalidates every enrolled
+        passkey; everyone would have to re-enroll. The backup import refuses cross-domain restores for this reason.</li>
+      <li><strong>Device prerequisites.</strong> Students need a phone with a screen lock (Face ID / fingerprint /
+        PIN), a current Safari/Chrome/Edge, and HTTPS. Anyone who cannot meet that gets a professor-override
+        mark, logged as such — the system degrades honestly instead of pretending.</li>
+      <li><strong>No attestation.</strong> Enrollment uses <code>attestation: "none"</code>, so the professor cannot
+        verify what kind of authenticator created the key. That is the right privacy trade-off here, but it means
+        a software authenticator is indistinguishable from phone hardware.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>SHAYEGAN · Attendance v3 — passkeys, not pictures</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="attendance-passkey.js"></script>
+</body>
+</html>

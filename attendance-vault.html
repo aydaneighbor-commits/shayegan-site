@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance v4 — Fuzzy-Commitment Vault · Shayegan</title>
+<meta name="description" content="Signature-unlocked attendance vault: stored data is useless without a close-enough signature. Reed-Solomon fuzzy commitment, no image ever stored.">
+<link rel="stylesheet" href="attendance-vault.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">SHAYEGAN<span class="dot">.</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="engagement.html">Engagement</a>
+    <a href="attendance-vault.html" class="active">Vault v4</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">COMPUTER VISION BONUS · VERSION 4</p>
+    <h1>The signature <span class="grad">is the key</span></h1>
+    <p class="tagline">A fuzzy-commitment vault: the stored record is mathematically
+    useless without a close-enough signature. There is no template to steal,
+    no score to inspect, and no image anywhere — the vault either unlocks or it doesn't.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Sign 5 times.</strong> Only the <em>dynamics</em> are read — direction,
+        speed, curvature, pen up/down. No absolute position, and the raw points are
+        wiped from memory the moment the bits are extracted. The canvas is cleared.
+        No image is ever stored.</li>
+      <li><strong>Stable bits.</strong> The dynamics are projected through a seeded random
+        matrix to 1024 sign bits. The 512 bits that were most consistent across your
+        5 samples are selected; their indices are the only helper data.</li>
+      <li><strong>Commit.</strong> A random Reed–Solomon codeword (n=64, k=16 over GF(256))
+        is generated. The vault stores <code>offset = your bits XOR codeword</code> and
+        <code>SHA-256(codeword)</code>. That is all. The codeword itself is discarded.</li>
+      <li><strong>Unlock.</strong> At check-in, your fresh bits XOR the offset give a noisy
+        codeword. Reed–Solomon decoding repairs up to 24 corrupted bytes; if the result
+        hashes to the stored value, the vault has unlocked — proof you signed closely
+        enough, without anyone ever computing a similarity score.</li>
+      <li><strong>Proof token.</strong> The recovered codeword HMACs the session ID into a
+        short attendance token. A different session produces an unlinkable token, and
+        the codeword is wiped again immediately.</li>
+    </ol>
+    <p class="muted">Re-enrolling generates a fresh codeword and offset — that is revocation:
+    the old record becomes useless. This is the cryptographic showcase version; as a
+    matcher it is deliberately weaker than the score-based versions (see limitations).</p>
+  </section>
+
+  <section class="card">
+    <h2>1 · Enroll</h2>
+    <label>Student
+      <select id="enrollName"></select>
+    </label>
+    <p class="muted" id="enrollProgress">Sample 1 of 5</p>
+    <canvas id="enrollCanvas" class="pad" aria-label="Enrollment signature pad"></canvas>
+    <div class="row">
+      <button id="enrollUse" class="btn primary">Use this sample</button>
+      <button id="enrollClear" class="btn">Clear</button>
+    </div>
+    <div id="enrollResult" class="result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Check in</h2>
+    <label>Session ID
+      <input id="sessionId" type="text" autocomplete="off">
+    </label>
+    <label>Student
+      <select id="checkinName"></select>
+    </label>
+    <canvas id="checkinCanvas" class="pad" aria-label="Check-in signature pad"></canvas>
+    <div class="row">
+      <button id="checkinUse" class="btn primary">Sign &amp; unlock</button>
+      <button id="checkinClear" class="btn">Clear</button>
+      <label class="toggle"><input type="checkbox" id="diagToggle"> Demo diagnostics</label>
+    </div>
+    <div id="checkinResult" class="result" hidden></div>
+    <p class="muted">Diagnostics (bit flips corrected vs. capacity) exist only to make the
+    demo legible. A production deployment must return a generic reject — anything more
+    detailed turns the response into an oracle for hill-climbing forgeries.</p>
+  </section>
+
+  <section class="card">
+    <h2>3 · Professor view</h2>
+    <p class="muted" id="attSummary"></p>
+    <ul id="unlockList" class="unlocks"></ul>
+    <div class="row">
+      <button id="exportCsv" class="btn">Export CSV</button>
+      <button id="wipeAll" class="btn danger">Wipe all vault data on this device</button>
+    </div>
+    <p class="muted">The professor sees only who unlocked and their proof token. There is no
+    score, no margin, no "close call" list — by construction, that information does not exist.</p>
+  </section>
+
+  <section class="card">
+    <h2>What is actually stored?</h2>
+    <label>Student
+      <select id="inspectName"></select>
+    </label>
+    <pre id="recordBox" class="record"></pre>
+    <p class="muted">That is the entire record: helper indices, an XOR offset, and a hash.
+    Nothing in it can be opened, viewed, or downloaded as an image, and without a
+    close-enough signature the offset reveals nothing about the codeword.</p>
+  </section>
+
+  <section class="card warn">
+    <h2>Honest limitations</h2>
+    <ul>
+      <li><strong>Binary outcome, no review band.</strong> Score-based versions can flag
+        borderline cases for a human; the vault cannot. A genuine student whose signature
+        drifts is simply rejected — there is no "probably present".</li>
+      <li><strong>Sharp false-reject cliff.</strong> Unlock succeeds reliably only while the
+        selected-bit flip rate stays under roughly 3–5%. If real signature bits are less
+        stable than that, false rejects explode. This has not been measured on real
+        signatures yet; the numbers here are synthetic.</li>
+      <li><strong>Signature entropy is unmeasured.</strong> The 128-bit codeword space stops
+        brute force against the hash, but the real security ceiling is how unpredictable
+        a person's stable bits are — unknown, and certainly far below 128 bits. Security
+        claims are therefore modest.</li>
+      <li><strong>Helper data leaks something.</strong> The stable-bit indices reveal which
+        projection bits are consistent for a student. That is information an attacker can
+        use, even though it is not an image or a template.</li>
+      <li><strong>Linkage and statistical attacks.</strong> If offsets from multiple
+        enrollments of the same person leak, cross-matching and statistical attacks on
+        fuzzy commitments become possible. Re-enrollment revokes one record; it does not
+        erase leaked copies.</li>
+      <li><strong>Best as a second factor or showcase.</strong> Pair it with something else
+        (a PIN, a device, a roster check) rather than using it as the sole attendance proof.
+        Its strength is data protection, not matching accuracy.</li>
+    </ul>
+  </section>
+
+  <footer class="muted">
+    Attendance v4 · fuzzy commitment (Juels–Wattenberg style) · RS(64,16) over GF(256) ·
+    fully client-side · no image stored, ever.
+  </footer>
+</main>
+
+<script src="attendance-vault.js"></script>
+</body>
+</html>

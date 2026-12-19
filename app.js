@@ -248,9 +248,16 @@ function renderFeatured(all) {
 }
 
 async function load() {
-  try {
-    const res = await fetch("data/catalog.json?v=20261209d", {cache:"no-cache"});
-    const data = await res.json();
+  // Fetch catalog + news in parallel; versioned URLs, normal HTTP cache
+  const catalogPromise = fetch("data/catalog.json?v=20261209e")
+    .then((r) => r.json())
+    .catch((e) => { console.warn("catalog load failed", e); return null; });
+  const newsPromise = fetch("data/news.json?v=20261209b")
+    .then((r) => r.json())
+    .catch((e) => { console.warn("news load failed", e); return null; });
+
+  const data = await catalogPromise;
+  if (data) {
     const all = [];
     let catalogCount = 0;
     SECTION_DEFS.forEach((def) => {
@@ -267,12 +274,10 @@ async function load() {
     const stat = document.getElementById("stat-catalog");
     if (stat) stat.textContent = String(catalogCount);
     renderFeatured(all);
-  } catch (e) {
-    console.warn("catalog load failed", e);
   }
-  try {
-    const res = await fetch("data/news.json?v=20261209b", {cache:"no-cache"});
-    const news = await res.json();
+
+  const news = await newsPromise;
+  if (news) {
     const list = document.getElementById("news-list");
     if (!news.items.length) {
       list.innerHTML = `<div class="news-item">No stories in today's drop yet — check back soon for 10 stories across AI and gaming.</div>`;
@@ -288,8 +293,6 @@ async function load() {
     }
     const stat = document.getElementById("stat-news");
     if (stat) stat.textContent = String(news.items.length);
-  } catch (e) {
-    console.warn("news load failed", e);
   }
   renderWatchlist();
   applyCatalogFilter();
@@ -389,7 +392,7 @@ load();
       }
       if (bar) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+        bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
       }
       ticking = false;
     });
@@ -461,8 +464,7 @@ load();
     function step() {
       x += (tx - x) * 0.12;
       y += (ty - y) * 0.12;
-      glow.style.left = x + "px";
-      glow.style.top = y + "px";
+      glow.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%)";
       if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
         raf = requestAnimationFrame(step);
       } else {
@@ -476,4 +478,15 @@ load();
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", () => { glow.style.opacity = "0"; });
   }
+})();
+
+// ===== Pause animations while off-screen (2026-12-19 perf) =====
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      e.target.classList.toggle("anim-paused", !e.isIntersecting);
+    });
+  }, { rootMargin: "80px 0px" });
+  document.querySelectorAll(".hero, .ticker, .rail-right").forEach((el) => io.observe(el));
 })();

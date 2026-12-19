@@ -347,3 +347,24 @@ main{counter-reset:sec}
 #cursor-glow{position:fixed;left:0;top:0;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,79,216,.10),rgba(139,61,255,.06) 42%,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .45s;mix-blend-mode:screen}
 @media (pointer:coarse){#cursor-glow{display:none}}
 @media (prefers-reduced-motion:reduce){.rail-ticker-track{animation:none}#cursor-glow{display:none}}
+
+/* ===== Performance layer (2026-12-19): kill expensive paint ===== */
+/* Fixed full-screen blend overlay repainted on every scroll frame — plain scanlines only */
+body::after{mix-blend-mode:normal;background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
+/* Sticky bar blur repaints while scrolling — near-opaque solid instead */
+.topbar{backdrop-filter:none;background:rgba(10,6,24,.95)}
+.hero-note{backdrop-filter:none}
+/* Triple drop-shadow on huge gradient text + parallax = repaint per frame; one soft glow */
+.hero h1{filter:drop-shadow(0 6px 22px rgba(255,46,136,.35))}
+.block>h1{filter:drop-shadow(0 6px 20px rgba(255,46,136,.3))}
+/* Cursor glow: composited transform only, no blend */
+#cursor-glow{mix-blend-mode:normal;will-change:transform;transform:translate3d(-600px,-600px,0) translate(-50%,-50%)}
+/* Progress bar via transform, not width */
+#progress{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+/* Marquees on the compositor */
+.ticker-track,.rail-ticker-track{will-change:transform}
+/* Skip rendering off-screen cards/news until near the viewport */
+.card,.news-item{content-visibility:auto;contain-intrinsic-size:auto 460px}
+.news-item{contain-intrinsic-size:auto 120px}
+/* Animations paused while their region is off-screen (JS toggles .anim-paused) */
+.anim-paused,.anim-paused *{animation-play-state:paused !important}

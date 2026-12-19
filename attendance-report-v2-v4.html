@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliable Attendance Without a Stored Image — Report (v2–v4)</title>
+<meta name="description" content="Bonus project report: dynamic signature, passkey check-in, and a fuzzy-commitment vault. No signature image is ever stored.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0618;--panel:#150b2e;--panel2:#1d0b3d;--ink:#f3eaff;--muted:#c9b3ec;--pink:#ff2e88;--magenta:#ff4fd8;--violet:#8b3dff;--acid:#fcee0a;--sunset-2:#ff7e5f;--line:#3a1c6e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Rajdhani",system-ui,"Segoe UI",Roboto,sans-serif;font-size:1.08rem;font-weight:500;line-height:1.65;
+background:linear-gradient(90deg,rgba(139,61,255,.14),transparent 11%,transparent 89%,rgba(255,46,136,.12)) fixed,
+radial-gradient(1100px 520px at 50% -8%,rgba(255,126,95,.24) 0%,rgba(142,42,110,.28) 34%,transparent 62%) fixed,
+radial-gradient(1200px 600px at 50% -10%,#2a1152 0%,var(--bg) 55%) fixed,var(--bg)}
+::selection{background:var(--acid);color:#0a0618}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--acid),var(--sunset-2),var(--pink),var(--magenta))}
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.4rem;background:rgba(10,6,24,.95);border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);text-decoration:none;font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.22em}
+.logo span{background:linear-gradient(90deg,#fff,#ffc46b,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-family:"Orbitron",sans-serif;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+nav a:hover{color:var(--acid)}
+.wrap{max-width:880px;width:min(880px,94vw);margin:0 auto;padding:2.6rem 0 4rem}
+.kicker{font-family:"Orbitron",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.35em;color:var(--acid);text-transform:uppercase;margin:0 0 .8rem}
+h1{font-family:"Anton","Orbitron",sans-serif;font-weight:400;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.12;letter-spacing:.03em;margin:0 0 1.2rem;
+background:linear-gradient(180deg,#fff6d8 0%,#ffc46b 32%,#ff7e5f 54%,#ff2e88 76%,#8b3dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 6px 20px rgba(255,46,136,.3))}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;margin-bottom:1.6rem}
+.meta b{color:var(--ink)}
+.live-links{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 2rem}
+.live-links a{font-family:"Orbitron",sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--magenta);border:1px solid var(--magenta);padding:.45rem .9rem;background:rgba(255,79,216,.06);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.live-links a:hover{color:var(--acid);border-color:var(--acid)}
+.live-links a.primary{background:linear-gradient(92deg,#ffc46b,#ff7e5f 38%,#ff2e88 68%,var(--violet));color:#1a0b2e;border:none}
+.abstract{background:linear-gradient(150deg,rgba(255,126,95,.12),rgba(255,46,136,.08) 45%,var(--panel) 78%);border:1px solid rgba(255,196,107,.45);padding:1.3rem 1.5rem;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.abstract h2,.toc h2{margin-top:0}
+.keywords{color:var(--muted);font-size:.98rem;margin:1rem 0 0}
+.keywords b{color:var(--acid);font-family:"Orbitron",sans-serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.toc{border:1px solid var(--line);background:rgba(21,11,46,.6);padding:1.1rem 1.4rem;margin:1.6rem 0 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.3rem;color:var(--muted)}
+.toc a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--acid)}
+h2{font-family:"Anton","Orbitron",sans-serif;font-weight:400;font-size:1.55rem;letter-spacing:.05em;margin:2.6rem 0 .8rem;padding-bottom:.45rem;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--acid),var(--pink),transparent 78%) 1}
+h2::before{content:"◆ ";color:var(--acid);font-size:.6em;vertical-align:.3em}
+h3{font-family:"Orbitron",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;color:#ffd9f2;margin:1.7rem 0 .5rem}
+p{margin:.7rem 0;color:#e9defc}
+strong{color:#fff}
+em{color:#ffd9f2}
+a{color:var(--magenta)}
+.table-scroll{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:640px}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:linear-gradient(90deg,rgba(252,238,10,.14),rgba(255,46,136,.16));font-family:"Orbitron",sans-serif;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+tbody th{color:var(--ink);font-weight:700;white-space:nowrap;background:rgba(29,11,61,.55)}
+td{color:var(--muted)}
+tbody tr:hover td{background:rgba(139,61,255,.08)}
+.refs{color:var(--muted);font-size:.98rem;padding-left:1.4rem}
+.refs li{margin:.45rem 0}
+footer{margin-top:3rem;border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,var(--pink),var(--acid),transparent) 1;padding-top:1.1rem;color:var(--muted);font-size:.94rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:640px){.topbar{flex-wrap:wrap}h1{font-size:1.9rem}}
+@media print{.topbar,#progress,.live-links,.toc{display:none}body{background:#fff;color:#111}p,td,.keywords,.refs{color:#222}h1{color:#111;-webkit-text-fill-color:#111;filter:none}h2,h3,strong{color:#111}.abstract{background:#fff;border-color:#999}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="logo" href="index.html"><span>SHAYEGAN</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="lab.html">Lab</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="engagement.html">Engagement</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="kicker">// Bonus Project Report · Versions 2–4</p>
+  <h1>Reliable Attendance Without a Stored Image: Dynamic Signature, Passkey Check-in, and a Fuzzy-Commitment Vault</h1>
+
+  <div class="meta">
+    <span><b>Parham Amiri</b></span>
+    <span>Supervisor: <b>Mahdi Seyfipoor</b></span>
+    <span>Fundamentals of Computer Vision — Bonus Project</span>
+    <span>Department of Electrical and Computer Engineering, University of Tehran</span>
+    <span>December 2026</span>
+  </div>
+
+  <div class="live-links">
+    <a class="primary" href="lab.html">Live hub — Lab</a>
+    <a href="attendance-dynamic.html">v2 Dynamic</a>
+    <a href="attendance-passkey.html">v3 Passkey</a>
+    <a href="attendance-vault.html">v4 Vault</a>
+    <a href="attendance.html">v1 Original</a>
+  </div>
+
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>The first version of this attendance system verified a photograph of a pen signature against a protected 256-bit SimHash template, so that no signature image was ever stored. Measured on the CEDAR corpus, however, it reached an equal-error rate (EER) of about 29% against skilled forgery: a static shape can be traced, and no amount of template encryption fixes that, because template protection is designed to <em>preserve</em> a matcher's accuracy, not create it (the "performance preservation" requirement of ISO/IEC 24745). This report presents three new versions, live alongside the untouched original, that keep the same privacy rule — no image is stored, and in v2–v4 no image is ever created — while changing <em>what is matched</em>. Version 2 matches signing dynamics (stroke order, velocity, rhythm) captured on a web canvas, compared with dynamic time warping (DTW) against a randomly projected, quantized, dynamics-only template. Version 3 replaces the biometric altogether with a WebAuthn passkey on the student's own phone: the professor's browser stores only public keys and verifies an ECDSA signature over a rotating QR challenge. Version 4 is a fuzzy-commitment vault in which stable bits from the dynamic signature lock a Reed–Solomon codeword; the stored record is an XOR offset plus a hash, from which not even a similarity score can be computed. All three run fully in the browser on static hosting — no app, no server, no accounts. Synthetic and cryptographic test suites pass 29/29 (v2), 26/26 (v3), and 29/29 (v4). The honest positioning is: v2 is the reliable signature version, v3 is the strongest attendance proof, and v4 is the purest form of the encryption idea but the weakest matcher, because of its binary unlock cliff.</p>
+    <p class="keywords"><b>Keywords</b> &nbsp;online signature verification · dynamic time warping · cancelable biometrics · WebAuthn · passkey · fuzzy commitment · Reed–Solomon · template protection · ISO/IEC 24745</p>
+  </section>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Why version 1 was not enough</a></li>
+      <li><a href="#s2">Version 2 — Dynamic signature</a></li>
+      <li><a href="#s3">Version 3 — Passkey + QR cryptographic check-in</a></li>
+      <li><a href="#s4">Version 4 — Fuzzy-commitment vault</a></li>
+      <li><a href="#s5">Comparison</a></li>
+      <li><a href="#s6">Deployment and privacy model</a></li>
+      <li><a href="#s7">Conclusion</a></li>
+      <li><a href="#refs">References</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1">1. Why version 1 was not enough</h2>
+  <p>Version 1 answered the privacy question correctly — the photograph existed only in memory, and the stored template could not be opened as an image — but it matched the wrong thing. On CEDAR (55 signers, two enrollment samples), genuine signatures scored 0.669 on average against 0.597 for skilled forgeries, an EER of about 29%. The overlap is intrinsic to offline shape matching with few enrollment samples: the forger and the verifier see exactly the same information, the final ink shape.</p>
+  <p>The research conclusion behind v2–v4 is that this cannot be repaired at the protection layer. BioHashing, Bloom-filter templates, fuzzy vaults/commitments, and homomorphic-encryption matching all aim to make the stored template irreversible and revocable while keeping the underlying accuracy unchanged. Version 1's seeded SimHash already was, in effect, a BioHash. Reliability therefore had to come from changing the matched signal — to movement (v2), to a cryptographic key the student holds (v3), or to an exact-recovery construction whose limits are themselves instructive (v4) — with the no-image, irreversible-template rule kept as the protection layer on top.</p>
+
+  <h2 id="s2">2. Version 2 — Dynamic signature ("draw, don't photograph")</h2>
+  <h3>2.1 Capture and features</h3>
+  <p>The student signs on a web canvas. Pointer Events record position, time, pressure, and tilt in memory only; after feature extraction the raw points are wiped and the pad is cleared. Features are dynamics only — direction (sin/cos), log-speed, speed change, curvature, pen up/down, and pressure change — resampled to a fixed 128-step sequence. No absolute coordinates enter the template, so the stored record contains nothing that could be rendered back into a signature shape. If the input device reports constant pressure (finger or mouse), the pressure channel is detected and dropped rather than treated as signal.</p>
+  <h3>2.2 Protected template and matching</h3>
+  <p>Each enrolled reference (5 samples) is stored as a per-student seeded random projection (2:1 dimension reduction) with int8 quantization: cancelable by re-enrollment under a new seed, many-to-one, and small (about 1.4 KB of JSON per template in tests). Matching is banded DTW against the five references, with per-student accept / review / reject thresholds learned at enrollment and shrunk toward a global prior. Borderline cases land in "review" by design, for a human decision. Additional layers: an optional secret-gesture mode (an invented doodle used only here, hence revocable — unlike a real signature), an optional random 4-digit session challenge written digit by digit, a replay guard, one accepted check-in per student per session, and an attempt log storing score and decision only.</p>
+  <h3>2.3 Evidence and limitations</h3>
+  <p>In the synthetic suite (29/29 tests, re-run 19 December 2026), six synthetic signers enrolled with 5 samples each: genuine probes scored mean 0.151 (range 0.109–0.240) and were accepted 120/120, while traced forgeries — correct shape, wrong rhythm — scored mean 0.446 (range 0.387–0.503), with 0/120 accepted (113 rejected, 7 sent to review). Finger input without a pressure channel also separated (genuine mean 0.139 vs forgery mean 0.387). These numbers validate the mechanism, not real-world accuracy: synthetic variance is smaller than a real hand's, and thresholds must be calibrated on real enrollment data. The literature expectation is what justifies the design — online signature systems report skilled-forgery EERs in the low single digits with a stylus, and a template-protected online system on MCYT reported about 3% EER normally and 4.51% even when the attacker steals the hash keys. Expected ordering here is stylus &gt; finger &gt; mouse; mouse attempts are flagged for review unless enrollment was also by mouse, and mixing input types goes to professor review.</p>
+
+  <h2 id="s3">3. Version 3 — Passkey + QR cryptographic check-in</h2>
+  <p>Version 3 removes the biometric template entirely. Each student creates a WebAuthn passkey on their own phone, unlocked by Face ID, fingerprint, or PIN; the private key never leaves the phone, and no biometric ever reaches the professor. The professor's browser — the whole verifier, on static hosting with no backend — stores only credential IDs and public keys for the 84-person roster. A session issues a fresh 32-byte random challenge as a QR code, rotating every 40 seconds; the student's phone signs it and returns the assertion as a QR code (586 characters in tests, fitting one QR), which the professor's browser verifies: challenge window (current or previous rotation only, older is a replay), origin, rpIdHash, user-presence and user-verification flags, and the ECDSA P-256 signature. A professor override exists for a dead battery or old browser, and is logged explicitly as an override, never disguised as a verified check-in.</p>
+  <p>The cryptographic test suite passes 26/26 with real keys: wrong challenge, wrong origin, missing UV/UP flags, wrong rpIdHash, tampered signature, tampered authenticator data, and assertions checked against the wrong enrolled key are all rejected. There is no threshold to tune and no score to argue about; forgery would require the student's phone plus its unlock. The honest limitations are operational, not cryptographic: relaying a challenge inside its 40-second window is mitigated, not eliminated; a smartphone with a screen lock is required; enrollment must be supervised, because whoever enrolls for a roster slot owns that slot; and the real-phone ceremony (platform prompts, camera scanning of the dense assertion QR, rpId binding on the live domain) still has to be exercised on a physical phone — it cannot be tested in a Node suite.</p>
+
+  <h2 id="s4">4. Version 4 — Fuzzy-commitment vault ("the signature is the key")</h2>
+  <p>Version 4 takes the encryption idea to its limit. From five enrollment signatures, dynamics-only features are projected through a seeded random matrix to 1024 sign bits; the 512 most consistent bits are selected, and their indices are the only helper data. A random Reed–Solomon codeword (n = 64, k = 16 over GF(256), correcting up to 24 corrupted bytes) is generated, and the vault stores only offset = bits XOR codeword and SHA-256(codeword). At check-in, fresh bits XOR the offset give a noisy codeword; if Reed–Solomon decoding repairs it and the hash matches, the vault unlocks and the recovered codeword HMACs the session ID into a short, unlinkable attendance token. The professor sees only who unlocked — no score, no margin, no "close call" list exists, by construction. Re-enrollment generates a fresh codeword and offset: that is revocation.</p>
+  <p>The suite passes 29/29, including a from-scratch Reed–Solomon implementation verified up to exactly 24 byte errors (25 or more never recover the original in 200 trials each). In controlled bit-flip simulation, unlock is 100% at 1–3% flips, 97.5% at 4%, 77.5% at 5%, 45.1% at 6%, and effectively zero at forgery-like flip rates (35–50% never unlock; a different synthetic signer flips about 45% of bits and unlocked 0/20). That is also the weakness: the outcome is binary with a sharp false-reject cliff around 5–6% bit flips, there is no review band, real-signature bit stability and entropy are unmeasured (the security ceiling is the unpredictability of a person's stable bits, far below the 128-bit codeword space), and the stable-bit indices leak some helper information. Version 4 is therefore presented as the cryptographic showcase and a possible second factor — not the reliable matcher.</p>
+
+  <h2 id="s5">5. Comparison</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th></th><th>v1 Photo</th><th>v2 Dynamic</th><th>v3 Passkey</th><th>v4 Vault</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>What is stored</th><td>256-bit SimHash</td><td>Projected, quantized dynamics</td><td>Public keys only</td><td>Offset + hash</td></tr>
+        <tr><th>Image exists?</th><td>Never stored</td><td>Never created</td><td>Never created</td><td>Never created</td></tr>
+        <tr><th>Professor can see</th><td>Scores only</td><td>Scores only</td><td>Names, times, UV ✓</td><td>Unlocked or not</td></tr>
+        <tr><th>Forgery resistance</th><td>Weak (shape copy)</td><td>Strong (motor program)</td><td>Cryptographic</td><td>Binary, cliff-edge</td></tr>
+        <tr><th>Reliability evidence</th><td>CEDAR EER ≈ 29%</td><td>Lit. EER ~3–9% stylus; synthetic 120/120 vs 0/120</td><td>No threshold to tune; crypto tests 26/26</td><td>Simulated flip cliff ~5–6%</td></tr>
+        <tr><th>Main weakness</th><td>Forgeable shape</td><td>Finger &lt; stylus; mouse weakest</td><td>Relay inside QR window; needs smartphone</td><td>False rejects; unmeasured entropy</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s6">6. Deployment and privacy model</h2>
+  <p>All versions are static pages on GitHub Pages under a custom domain; everything executes in the browser, data lives in that browser's local storage, and CSV/JSON export provides backup. There are no accounts and no server authentication — the professor password is a local gate, and anyone with the unlocked device and browser profile could tamper with local data. That is stated plainly on each page. Within that model, the privacy guarantees are structural rather than promised: in v2–v4 there is no image to leak because none is created; templates are dynamics-only, projected, and revocable; v3 stores public keys, which are not secrets; and v4's stored record is useless without a close-enough signature.</p>
+
+  <h2 id="s7">7. Conclusion</h2>
+  <p>Template encryption preserves accuracy; it cannot create it. Keeping the original no-image rule and changing what is matched gives three honest points on the design space: v2 makes signature forgery a motor-program problem instead of a tracing problem, v3 makes attendance a cryptographic proof with no biometric template at all, and v4 shows both the elegance and the cliff edge of exact-recovery biometric cryptosystems. Signature biometrics alone is never bank-grade — the challenge, the review band, and supervised enrollment are what make any of these trustworthy in a classroom. The natural next measurements are real enrollment data for v2 threshold calibration and v4 bit stability, and a real-phone end-to-end test of v3 on the live domain.</p>
+
+  <h2 id="refs">References</h2>
+  <ol class="refs">
+    <li>ISO/IEC 24745, Biometric information protection — renewability, unlinkability, irreversibility, performance preservation.</li>
+    <li>L. Nanni et al., template-protected online signature verification (BioHashing/BioConvolving) on MCYT: EER ≈ 3% unprotected, 4.51% stolen-key.</li>
+    <li>Online vs offline signature verification benchmarks (ICDAR 2009; MCYT DTW systems, skilled-forgery EER ≈ 2–5%).</li>
+    <li>A. Juels and M. Wattenberg, A fuzzy commitment scheme, ACM CCS 1999.</li>
+    <li>W3C, Web Authentication (WebAuthn) Level 2/3.</li>
+    <li>CEDAR signature corpus, University at Buffalo (evaluation of version 1).</li>
+  </ol>
+
+  <footer>
+    <span>Shayegan Lab · static hosting, everything runs in your browser</span>
+    <span><a href="lab.html">Back to the Lab</a></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var bar = document.getElementById("progress");
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

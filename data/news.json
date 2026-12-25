@@ -1,105 +1,105 @@
 {
-  "updated": "2026-12-24",
   "items": [
     {
       "category": "AI",
-      "event_date": "2026-12-23",
+      "event_date": "2026-12-24",
+      "source": "Elon Musk (X)",
       "source_published_at": "2026-12-24",
-      "verified_at": "2026-12-24",
-      "title": "Sam Altman proposes a federal agency to oversee frontier AI",
-      "source": "Times of AI",
-      "url": "https://timesof.ai/2026/12/altman-proposes-federal-agency-capability-limits-frontier-ai",
-      "summary": "Altman proposed a US federal agency focused only on the most advanced AI systems, with common capability limits, safety-case requirements, lab inspections, and eventual limits on AI intelligence relative to people. It is a proposal, not legislation."
+      "summary": "Elon Musk announced on 24 December that Grok 4.8 will use xAI's 1.8-trillion-parameter looped model instead of the previously planned 1.7T build, saying it 'far outperformed' it in xAI's own testing and is now in reinforcement learning. This is an announcement, not a release: at least a beta is promised 'shortly after Christmas' with no exact date, access rules or price, and the 1.8T figure has no independent confirmation.",
+      "title": "Musk announces Grok 4.8 will use 1.8T looped model, beta after Christmas",
+      "url": "https://x.com/elonmusk/status/2136222634945790377",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "AI",
-      "event_date": "2026-12-22",
-      "source_published_at": "2026-12-22",
-      "verified_at": "2026-12-24",
-      "title": "METR: Anthropic's internal agents could plausibly have subverted oversight",
-      "source": "METR",
-      "url": "https://metr.org/anthropic-control-assessment-dec-2026.pdf",
-      "summary": "In METR's embedded assessment (Oct–Dec 2026), 861 injected rogue-deployment attack trajectories saw 15% blocked, 2% shown to human reviewers, and none flagged; METR concluded well-executed attempts would plausibly have evaded async monitoring. It does not claim real sabotage occurred."
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-23",
+      "event_date": "2026-12-24",
+      "source": "Tencent (Hugging Face)",
       "source_published_at": "2026-12-24",
-      "verified_at": "2026-12-24",
-      "title": "Z.ai publishes GLM-5.4 open weights",
-      "source": "Fresh Synapse",
-      "url": "https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/",
-      "summary": "Z.ai released the 754B-parameter Loop Transformer's weights on Hugging Face as a 780GB MXFP8 download under a custom licence, so it should not be described as unqualified open source; verified serving setups start at four data-centre GPUs, making the hosted API the practical route for most users."
+      "summary": "Tencent published Hy4.1 Flash weights on 24 December (the official Hugging Face repository files are dated 24 December): a multimodal mixture-of-experts model with about 220B total and 12B active parameters and a 1,048,576-token context, per Tencent. The weights are under Tencent's custom Hy License 1.0 — not Apache 2.0 or OSI open source — which requires a separate written licence for Model-as-a-Service businesses over US$50 million in worldwide gross revenue in 12 months or products/services over 100 million monthly active users.",
+      "title": "Tencent releases Hy4.1 Flash weights with 1M context",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/tree/main",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "AI",
-      "event_date": "2026-12-22",
+      "event_date": "2026-12-24",
+      "source": "vLLM Semantic Router",
       "source_published_at": null,
-      "verified_at": "2026-12-24",
-      "title": "Claude Opus 5.6 and Sonnet 5.6 roll out to Microsoft Copilot",
-      "source": "Windows Forum",
-      "url": "https://windowsforum.com/news/claude-opus-5-6-and-sonnet-5-6-roll-out-to-microsoft-copilot-with-opus-data-retention-terms-to-review.458106/",
-      "summary": "Microsoft began rolling both Anthropic models out to eligible users across Copilot Cowork, Studio, Chat, Word, Excel, and PowerPoint, with an Opus data-retention condition some organisations must explicitly accept."
+      "summary": "The vLLM Semantic Router team publicly released MOBIUS 1.0 on 24 December (the announcement page itself is undated; its Decision Bench board is dated 24 December), a multimodal decision model in BF16, FP8 and INT4 under Apache 2.0 that reads text, image, video or PDF input once and returns calibrated probabilities instead of generating text. The maker reports one read scaling to 4,096 questions and 128 questions in 542 ms in FP8 on one AMD Instinct MI325X; benchmark, latency and calibration figures are the maker's own measurements, with no independent evaluation yet.",
+      "title": "MOBIUS 1.0: Apache-2.0 decision model answers many questions from one read",
+      "url": "https://vllm-sr.ai/blog/mobius-1-0-one-read-every-decision/",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-23",
+      "source": "SenseTime",
+      "source_published_at": "2026-12-23",
+      "summary": "SenseTime launched SenseNova Decision 4B on 23 December (the official release page is dated 23 December), a lightweight multimodal decision model for text, image and video input, with 16-bit, 8-bit and 4-bit versions; SenseTime reports median local latency of 41 ms for text and 125 ms for vision on one data-centre GPU and a Vision Public score of 79.02 on its Decision Index 0.4.1. Scores and latency are vendor-reported with no independent results yet; weights and inference code are Apache 2.0, with third-party components keeping their own licences.",
+      "title": "SenseTime open-sources SenseNova Decision 4B multimodal decision model",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "AI",
       "event_date": "2026-12-23",
       "source_published_at": "2026-12-23",
-      "verified_at": "2026-12-24",
-      "title": "Cohere and Aleph Alpha complete their combination",
-      "source": "Tested Intelligence",
-      "url": "https://testedintelligence.com/cohere-aleph-alpha-combination-complete/",
-      "summary": "The Canadian and German AI companies closed their business combination after regulatory approvals and now operate as one company under the Cohere brand, anchored in Canada and Germany; financial terms were not disclosed."
+      "verified_at": "2026-12-25",
+      "title": "Ant Group's Agent-Venus: two open-weight MoE agent models",
+      "source": "arXiv (Venus Team, Ant Group)",
+      "url": "https://arxiv.org/abs/2612.39625v1",
+      "summary": "Ant Group's Venus Team introduced Agent-Venus in a technical report submitted 23 December (a preprint, not peer-reviewed): two multimodal mixture-of-experts agent models, Agent-Venus-125BA6B (125B total / 6B active) and Agent-Venus-35BA3B (35B total / 3B active), for tool use, terminal and file operations, browser use and computer use. Capability and safety figures are the authors' own benchmark claims with no independent replication yet, and the licences differ: the 35B weights are Apache 2.0 while the 125B weights carry the Qwen Community License 1.0."
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-24",
+      "source": "Quantum Quirks (Steam)",
+      "source_published_at": "2026-12-24",
+      "summary": "Developer Quantum Quirks announced that zombie survival sandbox Zeverland launches in Early Access on PC via Steam on 17 February 2027, adding snap-to-grid base building, farming and power systems, vehicle customisation, four new Zed types, co-op features and four factions. A demo is planned before Early Access if all goes to plan, but it has no date yet, and no Early Access price was announced.",
+      "title": "Zeverland launches in Early Access on 17 February 2027",
+      "url": "https://store.steampowered.com/news/app/3371050/view/764086692771530942",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "Gaming",
       "event_date": "2026-12-23",
-      "source_published_at": null,
-      "verified_at": "2026-12-24",
-      "title": "PlatinumGames puts Project G.G. on hold",
+      "source": "Nintendo Life",
+      "source_published_at": "2026-12-24",
+      "summary": "LEGO The Incredibles was noticed on 23 December to have been quietly delisted from the Switch eShop and other digital storefronts, including Steam during a 95% Winter Sale discount, with no advance warning and no reason given by Warner Bros. or TT Games; licensing expiry is only speculation in reporting. Existing digital owners can still redownload and play their copy.",
+      "title": "LEGO The Incredibles noticed delisted from Switch eShop and other storefronts",
+      "url": "https://www.nintendolife.com/news/2026/12/lego-the-incredibles-disappears-from-the-switch-eshop",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-23",
       "source": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/platinumgames-pauses-development-on-project-gg",
-      "summary": "CEO Atsushi Inaba confirmed the 2020-announced hero game is suspended, not formally cancelled, after its foundations proved fragile, with another unnamed project prioritised; no return date was announced."
+      "source_published_at": "2026-12-23",
+      "summary": "Publisher PLAYISM and developer atelier mimina delayed the sci-fi action RPG HARUKA: Beyond the Stars from 2026 to 2027 for further polish, with no exact 2027 date announced. A CAMPFIRE crowdfunding campaign will run 22 January to 7 March 2027 to fund visual polish, character voice acting and live music; it is planned for PS5, Switch and PC via Steam.",
+      "title": "HARUKA: Beyond the Stars delayed to 2027, crowdfunding campaign announced",
+      "url": "https://www.gematsu.com/2026/12/haruka-beyond-the-stars-delayed-to-2027-crowdfunding-campaign-announced",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-22",
-      "source_published_at": null,
-      "verified_at": "2026-12-24",
-      "title": "Hollow Knight: Silksong gets second free expansion, Steelslayer, in 2027",
+      "event_date": "2026-12-24",
       "source": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/hollow-knight-silksong-free-expansion-steelslayer-announced",
-      "summary": "Team Cherry announced Steelslayer, following Sea of Sorrow and led by Steel Assassin Sharpe, with new boss fights, tools, and music, free for all players in 2027."
+      "source_published_at": "2026-12-24",
+      "summary": "MOSS announced Raiden I•II•DX Collection, a tentatively titled collection featuring nine versions of Raiden, Raiden II and Raiden DX, including Japanese and overseas releases, plus a Gallery Mode and Sound Player. Platforms, price and a release date were not announced.",
+      "title": "Raiden I•II•DX Collection announced with nine versions",
+      "url": "https://www.gematsu.com/2026/12/raiden-i-ii-dx-collection-announced",
+      "verified_at": "2026-12-25"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-23",
-      "source_published_at": "2026-12-23",
-      "verified_at": "2026-12-24",
-      "title": "Brotato Steam Workshop suspended over malicious mods",
-      "source": "Destructoid",
-      "url": "https://www.destructoid.com/brotato-devs-forced-suspend-workshop-malicious-mods-ai/",
-      "summary": "Valve temporarily suspended new Workshop additions after a surge of malware mods carrying malicious .dll files, which the developers attribute to AI; the Workshop will return in curated, developer-approved form."
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-23",
-      "source_published_at": "2026-12-23",
-      "verified_at": "2026-12-24",
-      "title": "Inazuma Eleven RE delayed with no new date",
-      "source": "LEVEL5 Inc.",
-      "url": "https://www.level5.co.jp/news/20261223_02/en/",
-      "summary": "Level-5 postponed the remake out of 2026 while reviewing its design and features; no new release timeframe has been set."
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-21",
-      "source_published_at": "2026-12-22",
-      "verified_at": "2026-12-24",
-      "title": "Mortal Shell II passes one million copies sold",
-      "source": "Notebookcheck",
-      "url": "https://www.notebookcheck.net/Mortal-Shell-II-hits-1-million-sales-ahead-of-early-2027-update.1485909.0.html",
-      "summary": "Cold Symmetry and Playstack announced the milestone four months after the 20 August launch across PS5, Xbox Series X|S, and Steam, with a substantial update planned for early 2027."
+      "event_date": "2026-12-24",
+      "source": "Nintendo",
+      "source_published_at": "2026-12-24",
+      "summary": "Nintendo announced it has signed an agreement to buy Morpho's shares in image-recognition software company PUX Corporation for JPY 210 million, raising its stake from 49.22% to 70.00% and making PUX a consolidated subsidiary. The acquisition is planned for 1 April 2027 subject to customary conditions, and Nintendo named no specific game or hardware project for PUX.",
+      "title": "Conversion of Equity-Method Affiliate PUX Corporation into a Consolidated Subsidiary",
+      "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html",
+      "verified_at": "2026-12-25"
     }
-  ]
+  ],
+  "updated": "2026-12-25"
 }

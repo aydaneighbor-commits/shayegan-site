@@ -250,7 +250,7 @@ function renderFeatured(all) {
 
 async function load() {
   // Fetch catalog + news in parallel; versioned URLs, normal HTTP cache
-  const catalogPromise = fetch("data/catalog.json?v=20261224a")
+  const catalogPromise = fetch("data/catalog.json?v=20261225a")
     .then((r) => r.json())
     .catch((e) => { console.warn("catalog load failed", e); return null; });
   const newsPromise = fetch("data/news.json?v=20261224a")

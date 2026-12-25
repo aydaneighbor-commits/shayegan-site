@@ -9,7 +9,7 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 let pass = 0, fail = 0;
 const check = (name, ok) => { if (ok) { pass++; } else { fail++; console.log('FAIL', name); } };
 const allowed = new Set(['baldursgate3.game','www.bandainamcoent.com','www.supergiantgames.com','www.hollowknight.com','www.stardewvalley.net','store.steampowered.com','www.thewitcher.com','www.rockstargames.com','www.celestegame.com','www.minecraft.net','obsidian.md','code.visualstudio.com','www.blender.org','apps.ankiweb.net','bitwarden.com','www.videolan.org','www.firefox.com','telegram.org','www.notion.com','www.spotify.com']);
-check('catalog counts 12/12/10/10', catalog.movies.length===12 && catalog.series.length===12 && catalog.games.length===10 && catalog.apps.length===10);
+check('catalog counts 24/24/20/10', catalog.movies.length===24 && catalog.series.length===24 && catalog.games.length===20 && catalog.apps.length===10);
 check('movies+series IMDb links', [...catalog.movies,...catalog.series].every(x=>/^https:\/\/www\.imdb\.com\/title\/tt\d+/.test(x.imdb||'')));
 for (const sec of ['games','apps']) for (const x of catalog[sec]) {
   let u; try { u = new URL(x.official_url); } catch { u = null; }
@@ -29,5 +29,7 @@ check('index planned price TBA x2', (index.match(/Planned · Price TBA/g)||[]).l
 check('app renders official_url', app.includes('item.official_url'));
 check('app renders news updated from data', app.includes('news-updated') && app.includes('news.updated'));
 check('app paginates ai_films', app.includes('ai-film-grid') && app.includes('aiVisible'));
+check('index total count 78 consistent', index.includes('78 hand-picked') && index.includes('>78</strong> catalog picks') && index.includes('78 picks, curated news') && !index.includes('44 picks'));
+check('catalog total is 78', catalog.movies.length+catalog.series.length+catalog.games.length+catalog.apps.length===78);
 console.log(`${pass}/${pass+fail} passed`);
 process.exit(fail ? 1 : 0);

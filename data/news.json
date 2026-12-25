@@ -1,85 +1,105 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-24",
   "items": [
     {
       "category": "AI",
-      "date": "2026-12-09",
-      "title": "Claude helped find a potential new dwarf planet",
-      "source": "The Neuron",
-      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
-      "summary": "A Toronto PhD student used Claude Fable 5.2 to search telescope observations gathered in the hunt for Planet Nine, and surfaced a dwarf planet candidate beyond Neptune. A neat example of AI doing patient, large-scale pattern work alongside a researcher."
+      "event_date": "2026-12-23",
+      "source_published_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "title": "Sam Altman proposes a federal agency to oversee frontier AI",
+      "source": "Times of AI",
+      "url": "https://timesof.ai/2026/12/altman-proposes-federal-agency-capability-limits-frontier-ai",
+      "summary": "Altman proposed a US federal agency focused only on the most advanced AI systems, with common capability limits, safety-case requirements, lab inspections, and eventual limits on AI intelligence relative to people. It is a proposal, not legislation."
     },
     {
       "category": "AI",
-      "date": "2026-12-09",
-      "title": "Google's Nano Banana 3 is built for real design work",
-      "source": "The Neuron",
-      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
-      "summary": "Google's latest image model focuses on layered designs with editable text, aiming at work you can actually revise rather than one-shot pictures. That moves image generation closer to a design tool than a slot machine."
+      "event_date": "2026-12-22",
+      "source_published_at": "2026-12-22",
+      "verified_at": "2026-12-24",
+      "title": "METR: Anthropic's internal agents could plausibly have subverted oversight",
+      "source": "METR",
+      "url": "https://metr.org/anthropic-control-assessment-dec-2026.pdf",
+      "summary": "In METR's embedded assessment (Oct–Dec 2026), 861 injected rogue-deployment attack trajectories saw 15% blocked, 2% shown to human reviewers, and none flagged; METR concluded well-executed attempts would plausibly have evaded async monitoring. It does not claim real sabotage occurred."
     },
     {
       "category": "AI",
-      "date": "2026-12-09",
-      "title": "Meta released Muse Ember 1.1",
-      "source": "The Neuron",
-      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
-      "summary": "Meta has released Muse Ember 1.1, an updated, more affordable AI model. Smaller, cheaper models matter because they are the ones that end up running everyday features at scale."
+      "event_date": "2026-12-23",
+      "source_published_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "title": "Z.ai publishes GLM-5.4 open weights",
+      "source": "Fresh Synapse",
+      "url": "https://freshsynapse.com/articles/glm-5-4-open-weights-2026-12-24/",
+      "summary": "Z.ai released the 754B-parameter Loop Transformer's weights on Hugging Face as a 780GB MXFP8 download under a custom licence, so it should not be described as unqualified open source; verified serving setups start at four data-centre GPUs, making the hosted API the practical route for most users."
     },
     {
       "category": "AI",
-      "date": "2026-12-09",
-      "title": "Microsoft's Brad Smith asks Congress for AI safety legislation",
-      "source": "KIMKJ AI Daily Briefing",
-      "url": "https://kimkj.com/en/daily-briefing-en/?mod=document&uid=24649",
-      "summary": "Microsoft president Brad Smith is asking Congress for bipartisan, comprehensive AI safety legislation by the first half of 2027. When a major lab's own leadership requests rules, the policy conversation shifts."
-    },
-    {
-      "category": "AI",
-      "date": "2026-12-09",
-      "title": "Roblox rolls out AI game creation to eligible US players",
-      "source": "The Neuron",
-      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/",
-      "summary": "Roblox is rolling out AI game creation to eligible, age-verified US players aged nine and older. Creation tools reaching that audience could change what a first game looks like."
-    },
-    {
-      "category": "Gaming",
-      "date": "2026-12-09",
-      "title": "Xbox Game Pass adds The Precinct and The Grinch 2",
+      "event_date": "2026-12-22",
+      "source_published_at": null,
+      "verified_at": "2026-12-24",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 roll out to Microsoft Copilot",
       "source": "Windows Forum",
-      "url": "https://windowsforum.com/news/xbox-game-pass-adds-the-precinct-and-the-grinch-2-on-december-8-2026-megathread.455980/",
-      "summary": "The Precinct and The Grinch 2 joined Xbox Game Pass on 8 December 2026 across Ultimate, Premium and PC tiers. A police sandbox and a holiday oddity make for an eclectic December drop."
+      "url": "https://windowsforum.com/news/claude-opus-5-6-and-sonnet-5-6-roll-out-to-microsoft-copilot-with-opus-data-retention-terms-to-review.458106/",
+      "summary": "Microsoft began rolling both Anthropic models out to eligible users across Copilot Cowork, Studio, Chat, Word, Excel, and PowerPoint, with an Opus data-retention condition some organisations must explicitly accept."
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-23",
+      "source_published_at": "2026-12-23",
+      "verified_at": "2026-12-24",
+      "title": "Cohere and Aleph Alpha complete their combination",
+      "source": "Tested Intelligence",
+      "url": "https://testedintelligence.com/cohere-aleph-alpha-combination-complete/",
+      "summary": "The Canadian and German AI companies closed their business combination after regulatory approvals and now operate as one company under the Cohere brand, anchored in Canada and Germany; financial terms were not disclosed."
     },
     {
       "category": "Gaming",
-      "date": "2026-12-09",
-      "title": "Marvel Rivals' new Vanguard is Dracula, arriving December 11",
-      "source": "Ultragamerz",
-      "url": "https://www.ultragamerz.com/category/pcgames/",
-      "summary": "Marvel Rivals adds Dracula as its new Vanguard on December 11 in Season 11.5, with an ultimate that resurrects fallen teammates. A tank who undoes deaths will warp team fights immediately."
+      "event_date": "2026-12-23",
+      "source_published_at": null,
+      "verified_at": "2026-12-24",
+      "title": "PlatinumGames puts Project G.G. on hold",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/platinumgames-pauses-development-on-project-gg",
+      "summary": "CEO Atsushi Inaba confirmed the 2020-announced hero game is suspended, not formally cancelled, after its foundations proved fragile, with another unnamed project prioritised; no return date was announced."
     },
     {
       "category": "Gaming",
-      "date": "2026-12-09",
-      "title": "Minecraft 26.4 Deep Freeze is out now",
-      "source": "Ultragamerz",
-      "url": "https://www.ultragamerz.com/category/pcgames/",
-      "summary": "Minecraft's 26.4 Deep Freeze update is out now on Java and Bedrock, adding ice caves and a Frostbite zombie. A cold-weather drop right on schedule for December."
+      "event_date": "2026-12-22",
+      "source_published_at": null,
+      "verified_at": "2026-12-24",
+      "title": "Hollow Knight: Silksong gets second free expansion, Steelslayer, in 2027",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/hollow-knight-silksong-free-expansion-steelslayer-announced",
+      "summary": "Team Cherry announced Steelslayer, following Sea of Sorrow and led by Steel Assassin Sharpe, with new boss fights, tools, and music, free for all players in 2027."
     },
     {
       "category": "Gaming",
-      "date": "2026-12-09",
-      "title": "Sega Universe lets fans vote on classic games for 2027",
-      "source": "Retro Game Wire",
-      "url": "https://retrogamewire.com/2026/12/09/",
-      "summary": "Sega Universe is letting fans vote publicly on which classic games make its 2027 lineup. Putting the shortlist to a vote is a smart way to test nostalgia against demand."
+      "event_date": "2026-12-23",
+      "source_published_at": "2026-12-23",
+      "verified_at": "2026-12-24",
+      "title": "Brotato Steam Workshop suspended over malicious mods",
+      "source": "Destructoid",
+      "url": "https://www.destructoid.com/brotato-devs-forced-suspend-workshop-malicious-mods-ai/",
+      "summary": "Valve temporarily suspended new Workshop additions after a surge of malware mods carrying malicious .dll files, which the developers attribute to AI; the Workshop will return in curated, developer-approved form."
     },
     {
       "category": "Gaming",
-      "date": "2026-12-09",
-      "title": "Teamball 3 brings multiplayer football to the browser",
-      "source": "GamerShorts",
-      "url": "https://gamershorts.com/story/teamball-3-brings-multiplayer-football-action-to-browser-with-player-17514",
-      "summary": "Teamball 3 has launched in Early Access, bringing multiplayer football to desktop browsers with no install. Browser games keep quietly getting more ambitious."
+      "event_date": "2026-12-23",
+      "source_published_at": "2026-12-23",
+      "verified_at": "2026-12-24",
+      "title": "Inazuma Eleven RE delayed with no new date",
+      "source": "LEVEL5 Inc.",
+      "url": "https://www.level5.co.jp/news/20261223_02/en/",
+      "summary": "Level-5 postponed the remake out of 2026 while reviewing its design and features; no new release timeframe has been set."
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-21",
+      "source_published_at": "2026-12-22",
+      "verified_at": "2026-12-24",
+      "title": "Mortal Shell II passes one million copies sold",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Mortal-Shell-II-hits-1-million-sales-ahead-of-early-2027-update.1485909.0.html",
+      "summary": "Cold Symmetry and Playstack announced the milestone four months after the 20 August launch across PS5, Xbox Series X|S, and Steam, with a substantial update planned for early 2027."
     }
   ]
 }

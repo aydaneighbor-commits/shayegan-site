@@ -34,9 +34,9 @@ function posterBlock(item, i, section) {
   // if the hotlinked poster/logo fails to load.
   const reveal = "this.parentElement.querySelector('.poster-fallback').removeAttribute('hidden');this.remove()";
   const img = item.poster
-    ? `<img class="poster-img" src="${item.poster}" alt="${item.title} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
+    ? `<img class="poster-img" width="${wide ? 640 : 400}" height="${wide ? 360 : 600}" src="${item.poster}" alt="${item.title} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
     : item.icon
-    ? `<img class="poster-img app-icon-img" src="${item.icon}" alt="${item.title} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
+    ? `<img class="poster-img app-icon-img" width="400" height="300" src="${item.icon}" alt="${item.title} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="${reveal}">`
     : "";
   const fallback = fallbackSVG(i + 1, item, section)
     .replace('class="poster-fallback"', `class="poster-fallback"${hasMedia ? " hidden" : ""}`);
@@ -70,12 +70,13 @@ function card(item, i, section) {
     `<button type="button" class="genre-chip" data-genre="${g}">${g}</button>`).join("");
   const pick = item.pick ? `<p class="card-pick">${item.pick}</p>` : "";
   const imdb = item.imdb ? `<a class="btn imdb-btn" href="${item.imdb}" target="_blank" rel="noopener" aria-label="${item.title} on IMDb (opens in a new tab)">IMDb ↗</a>` : "";
+  const official = item.official_url ? `<a class="btn official-btn" href="${item.official_url}" target="_blank" rel="noopener" aria-label="${item.title} ${item.official_label || "official site"} (opens in a new tab)">${item.official_label || "Official site"} ↗</a>` : "";
   el.innerHTML = `${posterBlock(item, i, section)}
     <h3>${item.title}${year}</h3>
     <p>${item.description}</p>${pick}
     <div class="chip-row">${chips}</div>
     <p class="card-note">${item.note}</p>
-    <p class="card-actions"><button type="button" class="btn watchlist-btn" aria-pressed="${inWatchlist(item.title)}">${inWatchlist(item.title) ? "✓ On watchlist" : "+ Add to watchlist"}</button>${imdb}</p>${dl}`;
+    <p class="card-actions"><button type="button" class="btn watchlist-btn" aria-pressed="${inWatchlist(item.title)}">${inWatchlist(item.title) ? "✓ On watchlist" : "+ Add to watchlist"}</button>${imdb}${official}</p>${dl}`;
   el.querySelector(".watchlist-btn").addEventListener("click", () => toggleWatchlist(item.title, section));
   el.querySelectorAll(".genre-chip").forEach((chip) =>
     chip.addEventListener("click", () => {
@@ -249,10 +250,10 @@ function renderFeatured(all) {
 
 async function load() {
   // Fetch catalog + news in parallel; versioned URLs, normal HTTP cache
-  const catalogPromise = fetch("data/catalog.json?v=20261209e")
+  const catalogPromise = fetch("data/catalog.json?v=20261224a")
     .then((r) => r.json())
     .catch((e) => { console.warn("catalog load failed", e); return null; });
-  const newsPromise = fetch("data/news.json?v=20261209b")
+  const newsPromise = fetch("data/news.json?v=20261224a")
     .then((r) => r.json())
     .catch((e) => { console.warn("news load failed", e); return null; });
 
@@ -269,8 +270,28 @@ async function load() {
       catalogCount += items.length;
     });
     const ag = document.getElementById("ai-film-grid");
-    (data.ai_films || []).forEach((f, i) => ag.appendChild(card(f, i + 8, "movies")));
-    if ((data.ai_films || []).length) document.getElementById("ai-film-empty").remove();
+    const aiFilms = data.ai_films || [];
+    let aiVisible = PAGE_SIZE;
+    const renderAiFilms = () => {
+      ag.innerHTML = "";
+      aiFilms.slice(0, aiVisible).forEach((f, i) => ag.appendChild(card(f, i + 8, "movies")));
+      let row = document.querySelector('[data-show-more-for="ai-film-grid"]');
+      if (aiFilms.length > PAGE_SIZE) {
+        if (!row) {
+          row = document.createElement("div");
+          row.className = "show-more-row";
+          row.dataset.showMoreFor = "ai-film-grid";
+          row.innerHTML = `<button type="button" class="btn show-more-btn"></button>`;
+          ag.after(row);
+          row.querySelector("button").addEventListener("click", () => { aiVisible += PAGE_SIZE; renderAiFilms(); });
+        }
+        const remaining = aiFilms.length - Math.min(aiVisible, aiFilms.length);
+        row.hidden = remaining <= 0;
+        row.querySelector("button").textContent = `Show more (${remaining} remaining)`;
+      } else if (row) row.hidden = true;
+    };
+    renderAiFilms();
+    if (aiFilms.length) document.getElementById("ai-film-empty").remove();
     const stat = document.getElementById("stat-catalog");
     if (stat) stat.textContent = String(catalogCount);
     renderFeatured(all);
@@ -280,19 +301,24 @@ async function load() {
   if (news) {
     const list = document.getElementById("news-list");
     if (!news.items.length) {
-      list.innerHTML = `<div class="news-item">No stories in today's drop yet — check back soon for 10 stories across AI and gaming.</div>`;
+      list.innerHTML = `<div class="news-item">No curated stories yet — check back soon for AI and gaming news.</div>`;
     } else {
       news.items.forEach((n) => {
         const d = document.createElement("article");
         d.className = "news-item";
         d.dataset.category = n.category;
         const src = n.url ? ` · <a href="${n.url}" target="_blank" rel="noopener">${n.source || "Source"}</a>` : "";
-        d.innerHTML = `<strong>${n.title}</strong><br><span class="news-meta">${n.category} · ${n.date}${src}</span><p>${n.summary}</p>`;
+        d.innerHTML = `<strong>${n.title}</strong><br><span class="news-meta">${n.category} · ${n.event_date || n.date || ""}${src}</span><p>${n.summary}</p>`;
         list.appendChild(d);
       });
     }
     const stat = document.getElementById("stat-news");
     if (stat) stat.textContent = String(news.items.length);
+    const updated = document.getElementById("news-updated");
+    if (updated && news.updated) {
+      const d = new Date(news.updated + "T00:00:00Z");
+      updated.textContent = isNaN(d) ? news.updated : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    }
   }
   renderWatchlist();
   applyCatalogFilter();

@@ -351,7 +351,9 @@
       "description": "A party of strangers infected with mind-flayer parasites fights for a cure across a richly reactive fantasy world. Your choices genuinely bend the story.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: a role-playing game that says yes to your strangest plan.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1777363040"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg?t=1777363040",
+      "official_url": "https://baldursgate3.game/",
+      "official_label": "Official site"
     },
     {
       "title": "Elden Ring",
@@ -364,7 +366,9 @@
       "description": "An exile crosses a shattered, beautiful realm of demigods and ruins, free to wander into danger in any direction. Hard, strange and unforgettable.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: exploration that trusts you to get lost and learn.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+      "official_url": "https://www.bandainamcoent.com/games/elden-ring",
+      "official_label": "Official site"
     },
     {
       "title": "Hades",
@@ -377,7 +381,9 @@
       "description": "The prince of the dead fights his way out of the underworld, dying often and learning more about his family each run. Fast, stylish and generous.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: dying is the story, not a failure state.",
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_616x353.jpg"
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_616x353.jpg",
+      "official_url": "https://www.supergiantgames.com/games/hades",
+      "official_label": "Official site"
     },
     {
       "title": "Hollow Knight",
@@ -390,7 +396,9 @@
       "description": "A small knight explores a fallen insect kingdom of caverns, shrines and sorrow. Precise combat and a world that keeps opening up.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: a hand-drawn kingdom that rewards curiosity.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/f30cc19e25cce7e46cd7dfe89f3ee7852e634232/capsule_616x353.jpg?t=1776125684"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/f30cc19e25cce7e46cd7dfe89f3ee7852e634232/capsule_616x353.jpg?t=1776125684",
+      "official_url": "https://www.hollowknight.com/",
+      "official_label": "Official site"
     },
     {
       "title": "Stardew Valley",
@@ -403,7 +411,9 @@
       "description": "You inherit a rundown farm and rebuild it season by season, befriending a small town along the way. The coziest possible use of an evening.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: gentle routines that quietly become a life you built.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+      "official_url": "https://www.stardewvalley.net",
+      "official_label": "Official site"
     },
     {
       "title": "Portal 2",
@@ -416,7 +426,9 @@
       "description": "Solve physics puzzles with a portal gun while a sarcastic AI watches your every move. Short, sharp and still one of the funniest games ever made.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
       "pick": "Why play: perfect puzzles, perfect comic timing.",
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg?t=1745363004"
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg?t=1745363004",
+      "official_url": "https://store.steampowered.com/app/620/Portal_2/",
+      "official_label": "Official store"
     },
     {
       "title": "The Witcher 3: Wild Hunt",
@@ -429,7 +441,9 @@
       "description": "Monster hunter Geralt searches for his adopted daughter across war-torn lands full of hard choices. Even its smallest side quests have a story.",
       "pick": "Why play: an open world where every village has a problem worth hearing.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
-      "poster": "https://steamcdn-a.akamaihd.net/steam/apps/292030/header.jpg"
+      "poster": "https://steamcdn-a.akamaihd.net/steam/apps/292030/header.jpg",
+      "official_url": "https://www.thewitcher.com/pl/en/witcher3",
+      "official_label": "Official site"
     },
     {
       "title": "Red Dead Redemption 2",
@@ -442,7 +456,9 @@
       "description": "An outlaw gang's last days unfold across a fading American frontier. Slow, detailed and devastating by the end.",
       "pick": "Why play: a western you live in, not just ride through.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "official_url": "https://www.rockstargames.com/reddeadredemption2",
+      "official_label": "Official site"
     },
     {
       "title": "Celeste",
@@ -455,7 +471,9 @@
       "description": "A young woman climbs a mountain that mirrors her anxiety, one precise jump at a time. Tough, fair and quietly uplifting.",
       "pick": "Why play: hard platforming with a gentle heart.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
-      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525"
+      "poster": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525",
+      "official_url": "https://www.celestegame.com/",
+      "official_label": "Official site"
     },
     {
       "title": "Minecraft",
@@ -468,7 +486,9 @@
       "description": "Mine, build and survive in a blocky world limited mostly by your imagination, alone or with friends. The modern Lego box.",
       "pick": "Why play: there is no wrong way to spend an evening in it.",
       "note": "Catalog entry (metadata only). Play via official stores and platforms.",
-      "poster": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/NewKeyArt_Header.jpg?v=1721399004773"
+      "poster": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/NewKeyArt_Header.jpg?v=1721399004773",
+      "official_url": "https://www.minecraft.net/en-us/download",
+      "official_label": "Official download"
     }
   ],
   "apps": [
@@ -482,7 +502,9 @@
       "description": "A local-first notebook that links your notes into a personal knowledge base, stored as plain Markdown files you own.",
       "note": "Free for personal use — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: your notes stay as files you own, linked your way.",
-      "icon": "https://cdn.simpleicons.org/obsidian"
+      "icon": "https://cdn.simpleicons.org/obsidian",
+      "official_url": "https://obsidian.md/download",
+      "official_label": "Official download"
     },
     {
       "title": "Visual Studio Code",
@@ -494,7 +516,9 @@
       "description": "A fast, extensible code editor with debugging, Git support and extensions for almost every language.",
       "note": "Free — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: one editor that adapts to almost any project.",
-      "icon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/250px-Visual_Studio_Code_1.35_icon.svg.png"
+      "icon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/250px-Visual_Studio_Code_1.35_icon.svg.png",
+      "official_url": "https://code.visualstudio.com/",
+      "official_label": "Official site"
     },
     {
       "title": "Blender",
@@ -506,7 +530,9 @@
       "description": "A complete open-source 3D suite for modelling, sculpting, animation, simulation and video editing.",
       "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: a full 3D studio without a subscription.",
-      "icon": "https://cdn.simpleicons.org/blender"
+      "icon": "https://cdn.simpleicons.org/blender",
+      "official_url": "https://www.blender.org/download/",
+      "official_label": "Official download"
     },
     {
       "title": "Anki",
@@ -518,7 +544,9 @@
       "description": "Flashcards with spaced repetition that schedule reviews right before you would forget. Ideal for languages and exam prep.",
       "note": "Free on desktop — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: review less, remember more, on a schedule that adapts.",
-      "icon": "https://cdn.simpleicons.org/anki"
+      "icon": "https://cdn.simpleicons.org/anki",
+      "official_url": "https://apps.ankiweb.net/",
+      "official_label": "Official site"
     },
     {
       "title": "Bitwarden",
@@ -530,7 +558,9 @@
       "description": "An open-source password manager that keeps unique passwords for every account, synced across your devices.",
       "note": "Free tier available — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: unique passwords everywhere without memorizing them.",
-      "icon": "https://cdn.simpleicons.org/bitwarden"
+      "icon": "https://cdn.simpleicons.org/bitwarden",
+      "official_url": "https://bitwarden.com/",
+      "official_label": "Official site"
     },
     {
       "title": "VLC",
@@ -542,7 +572,9 @@
       "description": "The media player that plays almost any audio or video file you throw at it, with no fuss and no ads.",
       "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
       "pick": "Why use: it simply plays the file.",
-      "icon": "https://cdn.simpleicons.org/vlcmediaplayer"
+      "icon": "https://cdn.simpleicons.org/vlcmediaplayer",
+      "official_url": "https://www.videolan.org/vlc/",
+      "official_label": "Official download"
     },
     {
       "title": "Firefox",
@@ -554,7 +586,9 @@
       "description": "A fast, independent web browser with strong tracking protection and no ad empire behind it.",
       "pick": "Why use: a browser that answers to its users.",
       "note": "Free and open source — get it only from its official source. Catalog entry (metadata only).",
-      "icon": "https://cdn.simpleicons.org/firefoxbrowser"
+      "icon": "https://cdn.simpleicons.org/firefoxbrowser",
+      "official_url": "https://www.firefox.com/",
+      "official_label": "Official download"
     },
     {
       "title": "Telegram",
@@ -566,7 +600,9 @@
       "description": "Fast cloud messaging with large groups, channels and bots, synced across phone and desktop.",
       "pick": "Why use: chats that follow you across every device.",
       "note": "Free — get it only from its official source or official app stores. Catalog entry (metadata only).",
-      "icon": "https://cdn.simpleicons.org/telegram"
+      "icon": "https://cdn.simpleicons.org/telegram",
+      "official_url": "https://telegram.org/",
+      "official_label": "Official site"
     },
     {
       "title": "Notion",
@@ -578,7 +614,9 @@
       "description": "Docs, wikis and project boards in one flexible workspace built from blocks.",
       "pick": "Why use: one place for notes, plans and lists.",
       "note": "Free tier available — get it only from its official source. Catalog entry (metadata only).",
-      "icon": "https://cdn.simpleicons.org/notion/ffffff"
+      "icon": "https://cdn.simpleicons.org/notion/ffffff",
+      "official_url": "https://www.notion.com/",
+      "official_label": "Official site"
     },
     {
       "title": "Spotify",
@@ -590,7 +628,9 @@
       "description": "Music and podcasts with playlists for every mood, free with ads or by subscription from Spotify itself.",
       "pick": "Why use: your library and discovery in one app.",
       "note": "Free tier available — sign up only through Spotify's official site or app. Catalog entry (metadata only).",
-      "icon": "https://cdn.simpleicons.org/spotify"
+      "icon": "https://cdn.simpleicons.org/spotify",
+      "official_url": "https://www.spotify.com/",
+      "official_label": "Official site"
     }
   ],
   "ai_films": []

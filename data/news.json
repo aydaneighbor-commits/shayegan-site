@@ -2,104 +2,104 @@
   "items": [
     {
       "category": "AI",
-      "event_date": "2026-12-25",
-      "source": "Alibaba (Qwen AI Platform)",
-      "source_published_at": null,
-      "summary": "Alibaba released HappyShrimp 2.0 on 25 December, upgrading its music-generation model with vocal-style imitation (including articulation and regional accents, per Alibaba), reference fusion from up to three audio clips, second-level lyric/melody editing and single generations up to 10 minutes. It is live in China on web and Android with API access via the Qwen AI Platform; the Beijing-region API list price on the model page is 0.2 yuan per song without reference audio and 0.4 yuan with it, Beijing region, with no free quota and no international availability named. Quality claims are Alibaba's; no independent benchmark was published at launch.",
-      "title": "Alibaba releases HappyShrimp 2.0 music model with 10-minute tracks",
-      "url": "https://www.qianwenai.com/models/happyshrimp-2.0",
-      "verified_at": "2026-12-26"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-25",
-      "source": "BAAI (GitHub)",
-      "source_published_at": null,
-      "summary": "The Beijing Academy of Artificial Intelligence released BrainToken on 25 December under Apache 2.0: four checkpoints (human, monkey, mouse and behaviour, about 650M-785M parameters each) that map eight kinds of neural and behavioural recordings - EEG, iEEG, MEG, fNIRS, fMRI, single-neuron spikes, calcium imaging and behaviour - from humans, macaques and mice into one discrete vocabulary. BAAI calls it a building block for its BrainMU 1.0 foundation model, which is still in training; the repository says systematic evaluation is under way and full results will come with the technical report, so compression and reconstruction figures are preliminary and vendor-reported. Example recordings carry separate licences.",
-      "title": "BAAI open-sources BrainToken tokenizer; BrainMU 1.0 still in training",
-      "url": "https://github.com/BAAI-Brain-Inspired-Group/braintoken",
-      "verified_at": "2026-12-26"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-24",
+      "event_date": "2026-12-27",
       "source": "inclusionAI (Hugging Face)",
       "source_published_at": null,
-      "summary": "Ant Group's inclusionAI published Ling-3.3-flash weights on Hugging Face on 24 December (repository created 24 December, card finalised 25 December) under the MIT licence: a native multimodal mixture-of-experts model described as 560B total / 25B active parameters (the architecture table and safetensors metadata put the total nearer 564B) with text, image and video input in a 1,048,576-token context, shipped as FP8 weights only. The maker reports 41 (maker-reported, not an independent Artificial Analysis run) on the Artificial Analysis Intelligence Index v5.1.1, up from 30 for Ling-3.2-flash; benchmark figures are largely the maker's own, and serving needs a multi-GPU node - there is no smaller build or hosted API price yet.",
-      "title": "Ant Group releases Ling-3.3-flash MIT weights, 560B MoE with 1M context",
-      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "verified_at": "2026-12-26"
+      "summary": "Ant Group's inclusionAI published Uni-Merge-Qwen4-35B-A3B-General-10in1 on Hugging Face on 27 December, with official GGUF builds the same day, under Apache 2.0. It is not a newly trained model: ten Apache-2.0 specialists built on Qwen4-35B-A3B - three full BF16 fine-tunes and seven LoRA or surgical adapters - are fused into one 256-expert sparse-MoE vision-language checkpoint by the team's CalibFlow merging method, with no retraining claimed. On inclusionAI's own evaluation the merge averaged 77.64% across 19 benchmarks versus 75.13% for the base model, but those figures are maker-reported with no independent reproduction yet, and the card does not show how much of each individual specialist's advantage survives the merge. Some individual tasks regress versus the base or specialists, and quantised GGUF builds in the companion repository may perform differently from the BF16 merge; Apache 2.0 covers the merge weights.",
+      "title": "inclusionAI merges ten Qwen4 specialists into Uni-Merge 10-in-1 model",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "verified_at": "2026-12-28"
     },
     {
       "category": "AI",
-      "event_date": "2026-12-24",
-      "source": "Vercel Labs (GitHub)",
-      "source_published_at": null,
-      "summary": "Vercel detailed vgpu on 24 December, an open-source TypeScript WebGPU library from Vercel Labs under the MIT licence, designed so coding agents can render shaders in a browser or headless in Node.js, read pixels back and assert on values, with a Linux CPU renderer for GPU-less sandboxes and version-matched docs bundled in the npm package. Vercel says it already powers shaders on vercel.com, but it is still pre-1.0 so the API can change, and the blog's agent evaluations ran only two or three times per setup - anecdotes, not benchmarks.",
-      "title": "Vercel open-sources vgpu WebGPU library built for coding agents",
-      "url": "https://github.com/vercel-labs/vgpu",
-      "verified_at": "2026-12-26"
+      "event_date": "2026-12-27",
+      "source": "CnEVPost",
+      "source_published_at": "2026-12-27",
+      "summary": "BYD began rolling out vision-based city navigation to cars with its camera-only God's Eye C driver-assistance system on 27 December, in three batches it says are intended to cover more than 3 million users, free for the life of the vehicle. The first batch covers the Fang Cheng Bao Tai 7, Han, Song Pro, Dolphin and Sealion 06, with further batches due at the end of January and February 2027; actual timing follows official OTA notices. The feature runs on a new in-car mixture-of-experts base model, MoE-B6, quantised from a 7-billion-parameter cloud teacher for God's Eye C. BYD stresses these are assisted-driving functions requiring an attentive driver, and its one-year safety guarantee for city navigation applies only to the lidar-equipped God's Eye A and B systems, not to the camera-only C cars receiving this update. The more than 3 million figure is intended coverage, not active users; the three-batch OTA runs through end-February 2027 in China only, remains Level 2 assisted driving rather than autonomy, and God's Eye C carries no city-navigation liability cover. CnEVPost is a secondary report of BYD's event.",
+      "title": "BYD rolls out free city navigation to God's Eye C cars on MoE-B6 model",
+      "url": "https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/",
+      "verified_at": "2026-12-28"
     },
     {
       "category": "AI",
-      "event_date": "2026-12-23",
-      "source": "Fermion Research",
-      "source_published_at": "2026-12-23",
-      "summary": "Fermion Research released Neutrino-2 on 23 December, a 26.4B-parameter looped reasoning model built on Thinking Machines Lab's Inkling-2-Mini, compressed 10.87x against the 52.14 GB 16-bit weights (4.07x against the 19.54 GB 4-bit official release) to 4.80 GB for NVIDIA and 4.84 GB for Apple silicon. Fermion reports 98.8% of the official release's accuracy across its own nine-benchmark battery (86.97% vs 88.01%, 11,689 prompts) and 102.1 tok/s sustained on structured output on a fanless 16 GB M5 MacBook Air with a 131 MB speculative-decoding head that drops away in prose; figures are from Fermion's release post and Hugging Face card, with no independent replication yet. Weights are under the Fermion Community License 1.1 (free for research/personal and small companies, commercial licence for larger organisations), while the Collider agent is Apache-2.0.",
-      "title": "Fermion releases Neutrino-2, 26.4B reasoning model compressed to 4.8 GB",
-      "url": "https://www.fermionresearch.com/changelog/",
-      "verified_at": "2026-12-26"
+      "event_date": "2026-12-26",
+      "source": "GitHub Changelog",
+      "source_published_at": "2026-12-26",
+      "summary": "GitHub added secret-scanning detectors on 26 December for Anthropic OAuth access tokens, OAuth refresh tokens and OAuth client secrets, alongside Baseten API keys and two other providers. Where push protection is enabled, the three Anthropic OAuth types are now blocked by default, so a commit containing one is rejected rather than merely flagged after landing. The update is free for public repositories; organisation-owned private and internal repositories need GitHub Secret Protection. GitHub did not announce a validity check for these types or a completion date for rescanning existing history, so an empty alert list is not proof no token was ever committed.",
+      "title": "GitHub secret scanning now blocks Anthropic OAuth tokens at push",
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "verified_at": "2026-12-28"
     },
     {
-      "category": "Gaming",
-      "event_date": "2026-12-25",
-      "source": "Gematsu",
-      "source_published_at": "2026-12-25",
-      "summary": "Developer Kogado Studio announced that the Switch version of romance visual novel Sugar Lies will launch on 28 April 2027 in Japan, physically and digitally, with pre-orders open at retailers such as Play-Asia. The game first launched for PC via Steam on 9 December; no release date for other regions was announced.",
-      "title": "Sugar Lies for Switch launches April 28, 2027 in Japan",
-      "url": "https://www.gematsu.com/2026/12/sugar-lies-for-switch-launches-april-28-2027",
-      "verified_at": "2026-12-26"
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-25",
-      "source": "One or Eight (press release, 25 December)",
-      "source_published_at": "2026-12-25",
-      "summary": "One or Eight revealed on 25 December the roadmap for village-building action RPG Warota: I Live Next to The Demon King's Castle LOL, currently in Early Access on Steam: Chapter 2 information around February 2027, a Chapter 2 update with village visits around May 2027, Creative Mode around July 2027 and full release planned around November 2027. The roadmap is explicitly tentative and subject to change, and no price change was announced.",
-      "title": "Warota tentative roadmap targets full release around November 2027",
-      "url": "https://pressreleasefeed.org/releases/warota-i-live-next-to-the-demon-king-s-castle-lol-cd739cc8",
-      "verified_at": "2026-12-26"
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-25",
-      "source": "Square Enix (official guideline)",
+      "category": "AI",
+      "event_date": "2026-12-28",
+      "source": "Dexmal (GitHub)",
       "source_published_at": null,
-      "summary": "Square Enix released PARANORMASIGHT FILE444: Awai no Shinrei Camera for free in Japan on 25 December, a smartphone-browser alternate-reality-game collaboration with creative group Daiyon Kyokai and the first series entry set in the Reiwa era, following new detective Subaru Erio. It is smartphone-only with no PC support, progress is saved in the phone browser (private browsing and cache clearing are advised against), the official guide is in Japanese, and no release in other countries was announced.",
-      "title": "PARANORMASIGHT FILE444 launches free as smartphone-browser ARG in Japan",
-      "url": "https://www.jp.square-enix.com/game/guideline/paranormasight_file444/",
-      "verified_at": "2026-12-26"
+      "summary": "Dexmal officially released DM1-Flash on 28 December, a 5-billion-parameter robot foundation model unifying reasoning and dexterous manipulation in one policy across single-arm, dual-arm and humanoid embodiments, with weights under Apache 2.0 and no access gate. Dexmal reports 62.92% zero-shot success across 178 real manipulation tasks, up from 24.16% for DM0.5, but those are the maker's own evaluations with no independent reproduction yet, and roughly 37% of zero-shot attempts still failed. Serving uses its Dexinf runtime tested on a single RTX 4090; supervised fine-tuning code and recipes were still listed as coming in an upcoming update. The 37% failure share is the complement of that zero-shot success rate; the default Non-Thinking mode scored lower at 54.87%, and performance varies widely across robot embodiments.",
+      "title": "Dexmal releases DM1-Flash 5B robot foundation model under Apache 2.0",
+      "url": "https://github.com/dexmal/opendm",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-28",
+      "source": "Qwen Code (GitHub Releases)",
+      "source_published_at": "2026-12-28",
+      "summary": "Alibaba's Qwen Code team published v0.33.1 of its Apache 2.0 terminal coding agent on 28 December, with no known breaking changes. A new build script compiles the CLI into a single self-contained qwen executable for macOS arm64 and glibc Linux x64/arm64 requiring neither Node nor Bun, and the release adds encrypted backup and restore of Qwen data to a directory repository. The single-file binary is an added build path rather than a stated replacement for the npm package, and official signed distribution was not part of this release. The single-file executable is a contributor build script, not a ready signed binary, with official signing and installation deferred; backup was tested only on Linux, with no scheduled or remote backup yet, and does not include credentials.",
+      "title": "Qwen Code v0.33.1 adds single-file executable and encrypted backups",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "verified_at": "2026-12-28"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-24",
+      "event_date": "2026-12-28",
+      "source": "4Gamer",
+      "source_published_at": "2026-12-28",
+      "summary": "Japanese film label NOTHING NEW announced its first game, REACH 1000, on 28 December, a first-person survival horror title due on Steam in spring 2027 at a planned 1,100 yen including tax, with wishlist registration open. Players climb a tower in a mental realm toward its 1,000th floor while water rises from below and creatures block the way, choosing between repairing generators to run elevators or taking the stairs to gather resources. Development is by Zama of solo team 727 Not Hound. Only a spring 2027 window has been given; no exact release date has been announced.",
+      "title": "NOTHING NEW announces first game REACH 1000 for Steam, spring 2027",
+      "url": "https://www.4gamer.net/games/070/G107056/20261228011/",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-28",
+      "source": "Wildlands Interactive (Steam News)",
+      "source_published_at": null,
+      "summary": "Ultimate Hunting entered Steam Early Access on 28 December, a single-player first-person hunting simulator from Wildlands Interactive built around one rebuilt African reserve with four biomes, eight animal species, ten weapons, 24 ammunition variants and six main missions. The developer is candid about what is unfinished: it had promised at least ten species and launches with eight, only two of nine new scopes are fully working, and its trophy-scoring system is not yet calibrated for every animal, so many default to scoring by weight. No dates were given for future milestones, and multiplayer is not part of the Early Access release.",
+      "title": "Ultimate Hunting enters Steam Early Access with rebuilt Africa reserve",
+      "url": "https://store.steampowered.com/news/app/1376880/view/756205396310362087",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-27",
       "source": "Gematsu",
       "source_published_at": null,
-      "summary": "AQUAPLUS released the first trailer, details and screenshots for WHITE ALBUM2 Visual Enhanced, due 25 March 2027 for Switch in Japan (Japanese only) and PC via Steam worldwide with English, Japanese, Traditional Chinese and Simplified Chinese text - the visual novel's first official English release. The remaster adds newly drawn event illustrations and bundles previously released side stories, audio dramas and novels; Steam pricing was not announced in the report.",
-      "title": "WHITE ALBUM2 Visual Enhanced gets first trailer, English Steam release March 25, 2027",
-      "url": "https://www.gematsu.com/2026/12/white-album2-visual-enhanced-first-details-trailer-and-screenshots",
-      "verified_at": "2026-12-26"
+      "summary": "NorthStar Games, an independent studio based in Ho Chi Minh City, Vietnam, announced Ever Fables on 27 December, a dark fairy-tale adventure coming to PlayStation 5, Xbox Series, Nintendo Switch 2 and PC via Steam. In its world, living things are forbidden to grow or change, and animals that did - a long-necked giraffe, a herd-forming sheep, a hunting tiger - were captured; players guide a girl carrying an ancient light through a realm of shadows to free them. An announcement trailer is out, but no release date or window has been announced.",
+      "title": "Ever Fables dark fairy-tale adventure announced for PS5, Xbox Series, Switch 2 and PC",
+      "url": "https://www.gematsu.com/2026/12/dark-fairy-tale-adventure-game-ever-fables-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "verified_at": "2026-12-28"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-24",
-      "source": "HAMSTER Corporation",
-      "source_published_at": "2026-12-24",
-      "summary": "HAMSTER released Konami's 1993 arcade action game GAIAPOLIS digitally on 24 December: Arcade Archives GAIAPOLIS for Nintendo Switch and PlayStation 4 at US$7.99, and Arcade Archives 2 GAIAPOLIS for Nintendo Switch 2, PlayStation 5 and Xbox Series X|S at US$9.99. Availability varies by country or region depending on the local online store, and no PC version was announced.",
-      "title": "Arcade Archives GAIAPOLIS launches on five consoles",
-      "url": "https://www.hamster.co.jp/en/release/10251/",
-      "verified_at": "2026-12-26"
+      "event_date": "2026-12-27",
+      "source": "Gematsu",
+      "source_published_at": null,
+      "summary": "YHKT Entertainment opened sign-ups on 27 December for a mobile tech alpha of Bringer, its narrative-driven fantasy action RPG, to be held on Android devices beginning in January 2027. The Unreal Engine 5 game is a 3D action RPG with real-time party-member switching, weapon modules, parries and dodges, set in a world shaped by the Thalassa and colossal creatures called Arkiloth. This is an early technical test on Android only, not a full release; no launch date for the finished game has been announced.",
+      "title": "Bringer opens Android mobile tech alpha sign-ups for January 2027",
+      "url": "https://www.gematsu.com/2026/12/bringer-mobile-tech-alpha-for-android-set-for-january-2027",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-26",
+      "source": "SteamDB",
+      "source_published_at": null,
+      "summary": "VRChat set a new all-time Steam concurrent-player record on 26 December, reaching 89,979 people on the platform at once according to SteamDB tracking, just short of 90,000 and about 13% above its previous Steam record from February 2026. The figure counts Steam users only: VRChat also runs on standalone Meta Quest headsets, iPhone and Android, and no headset is required, so its all-platform total is considerably higher and no all-platform figure for 26 December was published. The social platform first arrived on Steam in February 2017 and is still labelled early access, with no date set for leaving that stage.",
+      "title": "VRChat sets new all-time Steam peak of 89,979 concurrent players",
+      "url": "https://steamdb.info/app/438100/charts/",
+      "verified_at": "2026-12-28"
     }
   ],
-  "updated": "2026-12-26"
+  "updated": "2026-12-28"
 }

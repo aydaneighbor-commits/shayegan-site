@@ -2,104 +2,104 @@
   "items": [
     {
       "category": "AI",
-      "event_date": "2026-12-27",
-      "source": "inclusionAI (Hugging Face)",
+      "event_date": "2026-12-31",
+      "source": "River AI",
+      "source_published_at": "2027-01-01",
+      "summary": "River AI released River-1-Base on 31 December, an open-weight base model with 2.66 trillion parameters that a four-person team says it trained in about 60 days for roughly $7.5 million of GPU time. River says it scored above DeepSeek-V4-Pro-Base across 18 benchmarks in its own evaluation; those figures are maker-reported with no independent reproduction yet. It is a base model for fine-tuning, not a ready chat assistant, and its weights use River's own licence rather than a standard Apache or MIT licence, so the terms need reading before commercial use.",
+      "title": "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight base model",
+      "url": "https://river.ai/river-1-base",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-31",
+      "source": "xAI",
+      "source_published_at": "2026-12-31",
+      "summary": "SpaceX opened the Grok 5 beta on 31 December to Ultra subscribers and invited testers, with other users able to apply through Grok's beta page; there is no general release date yet. The company positions it for coding, engineering, maths and science, puts it at 60 on the Artificial Analysis Intelligence Index versus 34 for Grok 4.7, and claims wins on its own real-world Tesla and SpaceX engineering benchmarks - company-reported figures, not independent results. API pricing is listed at $2 per million input tokens and $6 per million output, halved during the beta.",
+      "title": "Grok 5 enters beta for Ultra subscribers and invited testers",
+      "url": "https://x.ai/news/grok-5",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-30",
+      "source": "QwenCloud (Alibaba)",
+      "source_published_at": "2026-12-30",
+      "summary": "Alibaba's Qwen team announced the Qwen-Audio-4 series on 31 December: Live, a natively full-duplex voice model that listens and speaks at the same time while tasks run in the background, plus ASR transcription and TTS speech synthesis models. Alibaba claims recognition in 153 languages and synthesis in 138, figures from its announcement that its own product pages do not fully itemise. All three are hosted API services on QwenCloud with no open weights and no technical report at launch, so use is under Alibaba's cloud terms and regional pricing.",
+      "title": "Alibaba releases Qwen-Audio-4 voice models as hosted APIs",
+      "url": "https://www.qwencloud.com/models/qwen-audio-4-live",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-31",
+      "source": "GitHub (openai/codex issue #71902)",
+      "source_published_at": "2026-12-31",
+      "summary": "A developer reported on 31 December that the Codex desktop app sent raw Git diffs - including pre-existing modified and untracked files, and synthetic credential-shaped strings - to an OpenAI analytics endpoint even with local analytics disabled and model training switched off, reproducing it on a fresh isolated install. OpenAI's Codex lead acknowledged the same day that it was a bug shipped in June, said the feature has been disabled and servers now discard such reports, and said the stored data was being deleted; how many users were affected has not been stated. Unverified ARM64 report.",
+      "title": "Codex desktop app sent local code changes to OpenAI with analytics off, issue reports",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "AI",
+      "event_date": "2026-12-29",
+      "source": "OpenBMB (Hugging Face)",
       "source_published_at": null,
-      "summary": "Ant Group's inclusionAI published Uni-Merge-Qwen4-35B-A3B-General-10in1 on Hugging Face on 27 December, with official GGUF builds the same day, under Apache 2.0. It is not a newly trained model: ten Apache-2.0 specialists built on Qwen4-35B-A3B - three full BF16 fine-tunes and seven LoRA or surgical adapters - are fused into one 256-expert sparse-MoE vision-language checkpoint by the team's CalibFlow merging method, with no retraining claimed. On inclusionAI's own evaluation the merge averaged 77.64% across 19 benchmarks versus 75.13% for the base model, but those figures are maker-reported with no independent reproduction yet, and the card does not show how much of each individual specialist's advantage survives the merge. Some individual tasks regress versus the base or specialists, and quantised GGUF builds in the companion repository may perform differently from the BF16 merge; Apache 2.0 covers the merge weights.",
-      "title": "inclusionAI merges ten Qwen4 specialists into Uni-Merge 10-in-1 model",
-      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-27",
-      "source": "CnEVPost",
-      "source_published_at": "2026-12-27",
-      "summary": "BYD began rolling out vision-based city navigation to cars with its camera-only God's Eye C driver-assistance system on 27 December, in three batches it says are intended to cover more than 3 million users, free for the life of the vehicle. The first batch covers the Fang Cheng Bao Tai 7, Han, Song Pro, Dolphin and Sealion 06, with further batches due at the end of January and February 2027; actual timing follows official OTA notices. The feature runs on a new in-car mixture-of-experts base model, MoE-B6, quantised from a 7-billion-parameter cloud teacher for God's Eye C. BYD stresses these are assisted-driving functions requiring an attentive driver, and its one-year safety guarantee for city navigation applies only to the lidar-equipped God's Eye A and B systems, not to the camera-only C cars receiving this update. The more than 3 million figure is intended coverage, not active users; the three-batch OTA runs through end-February 2027 in China only, remains Level 2 assisted driving rather than autonomy, and God's Eye C carries no city-navigation liability cover. CnEVPost is a secondary report of BYD's event.",
-      "title": "BYD rolls out free city navigation to God's Eye C cars on MoE-B6 model",
-      "url": "https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-26",
-      "source": "GitHub Changelog",
-      "source_published_at": "2026-12-26",
-      "summary": "GitHub added secret-scanning detectors on 26 December for Anthropic OAuth access tokens, OAuth refresh tokens and OAuth client secrets, alongside Baseten API keys and two other providers. Where push protection is enabled, the three Anthropic OAuth types are now blocked by default, so a commit containing one is rejected rather than merely flagged after landing. The update is free for public repositories; organisation-owned private and internal repositories need GitHub Secret Protection. GitHub did not announce a validity check for these types or a completion date for rescanning existing history, so an empty alert list is not proof no token was ever committed.",
-      "title": "GitHub secret scanning now blocks Anthropic OAuth tokens at push",
-      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-28",
-      "source": "Dexmal (GitHub)",
-      "source_published_at": null,
-      "summary": "Dexmal officially released DM1-Flash on 28 December, a 5-billion-parameter robot foundation model unifying reasoning and dexterous manipulation in one policy across single-arm, dual-arm and humanoid embodiments, with weights under Apache 2.0 and no access gate. Dexmal reports 62.92% zero-shot success across 178 real manipulation tasks, up from 24.16% for DM0.5, but those are the maker's own evaluations with no independent reproduction yet, and roughly 37% of zero-shot attempts still failed. Serving uses its Dexinf runtime tested on a single RTX 4090; supervised fine-tuning code and recipes were still listed as coming in an upcoming update. The 37% failure share is the complement of that zero-shot success rate; the default Non-Thinking mode scored lower at 54.87%, and performance varies widely across robot embodiments.",
-      "title": "Dexmal releases DM1-Flash 5B robot foundation model under Apache 2.0",
-      "url": "https://github.com/dexmal/opendm",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "AI",
-      "event_date": "2026-12-28",
-      "source": "Qwen Code (GitHub Releases)",
-      "source_published_at": "2026-12-28",
-      "summary": "Alibaba's Qwen Code team published v0.33.1 of its Apache 2.0 terminal coding agent on 28 December, with no known breaking changes. A new build script compiles the CLI into a single self-contained qwen executable for macOS arm64 and glibc Linux x64/arm64 requiring neither Node nor Bun, and the release adds encrypted backup and restore of Qwen data to a directory repository. The single-file binary is an added build path rather than a stated replacement for the npm package, and official signed distribution was not part of this release. The single-file executable is a contributor build script, not a ready signed binary, with official signing and installation deferred; backup was tested only on Linux, with no scheduled or remote backup yet, and does not include credentials.",
-      "title": "Qwen Code v0.33.1 adds single-file executable and encrypted backups",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
-      "verified_at": "2026-12-28"
+      "summary": "OpenBMB published the weights and code for MiniCPM-o 5.5 on 29 December under Apache 2.0, six days after its hosted API debut. The 35B-A3B mixture-of-experts model is built for native full-duplex interaction - listening to audio and watching video while speaking and calling tools - with BF16, GGUF, AWQ and GPTQ builds on Hugging Face. Its headline benchmark scores are the team's own with no independent test yet, and OpenBMB notes it does not perform end-to-end computer use on its own.",
+      "title": "OpenBMB open-sources MiniCPM-o 5.5 full-duplex omni-modal model under Apache 2.0",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "verified_at": "2027-01-01"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-28",
-      "source": "4Gamer",
-      "source_published_at": "2026-12-28",
-      "summary": "Japanese film label NOTHING NEW announced its first game, REACH 1000, on 28 December, a first-person survival horror title due on Steam in spring 2027 at a planned 1,100 yen including tax, with wishlist registration open. Players climb a tower in a mental realm toward its 1,000th floor while water rises from below and creatures block the way, choosing between repairing generators to run elevators or taking the stairs to gather resources. Development is by Zama of solo team 727 Not Hound. Only a spring 2027 window has been given; no exact release date has been announced.",
-      "title": "NOTHING NEW announces first game REACH 1000 for Steam, spring 2027",
-      "url": "https://www.4gamer.net/games/070/G107056/20261228011/",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-28",
-      "source": "Wildlands Interactive (Steam News)",
-      "source_published_at": null,
-      "summary": "Ultimate Hunting entered Steam Early Access on 28 December, a single-player first-person hunting simulator from Wildlands Interactive built around one rebuilt African reserve with four biomes, eight animal species, ten weapons, 24 ammunition variants and six main missions. The developer is candid about what is unfinished: it had promised at least ten species and launches with eight, only two of nine new scopes are fully working, and its trophy-scoring system is not yet calibrated for every animal, so many default to scoring by weight. No dates were given for future milestones, and multiplayer is not part of the Early Access release.",
-      "title": "Ultimate Hunting enters Steam Early Access with rebuilt Africa reserve",
-      "url": "https://store.steampowered.com/news/app/1376880/view/756205396310362087",
-      "verified_at": "2026-12-28"
-    },
-    {
-      "category": "Gaming",
-      "event_date": "2026-12-27",
+      "event_date": "2026-12-31",
       "source": "Gematsu",
-      "source_published_at": null,
-      "summary": "NorthStar Games, an independent studio based in Ho Chi Minh City, Vietnam, announced Ever Fables on 27 December, a dark fairy-tale adventure coming to PlayStation 5, Xbox Series, Nintendo Switch 2 and PC via Steam. In its world, living things are forbidden to grow or change, and animals that did - a long-necked giraffe, a herd-forming sheep, a hunting tiger - were captured; players guide a girl carrying an ancient light through a realm of shadows to free them. An announcement trailer is out, but no release date or window has been announced.",
-      "title": "Ever Fables dark fairy-tale adventure announced for PS5, Xbox Series, Switch 2 and PC",
-      "url": "https://www.gematsu.com/2026/12/dark-fairy-tale-adventure-game-ever-fables-announced-for-ps5-xbox-series-switch-2-and-pc",
-      "verified_at": "2026-12-28"
+      "source_published_at": "2026-12-31",
+      "summary": "Aniplex, Meteorise and TYPE-MOON released the opening movie for Fate/EXTRA Record on 31 December, featuring the theme song 'Tsukikage' by saeco with lyrics, composition and arrangement by Yoshimasa Terui. The remake of the 2010 PSP RPG launches worldwide on 28 January 2027 for PlayStation 5, Switch 2, PlayStation 4, Switch and PC via Steam, and a demo is already available.",
+      "title": "Fate/EXTRA Record opening movie released ahead of 28 January launch",
+      "url": "https://www.gematsu.com/2026/12/fate-extra-record-opening-movie",
+      "verified_at": "2027-01-01"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-27",
+      "event_date": "2026-12-31",
       "source": "Gematsu",
-      "source_published_at": null,
-      "summary": "YHKT Entertainment opened sign-ups on 27 December for a mobile tech alpha of Bringer, its narrative-driven fantasy action RPG, to be held on Android devices beginning in January 2027. The Unreal Engine 5 game is a 3D action RPG with real-time party-member switching, weapon modules, parries and dodges, set in a world shaped by the Thalassa and colossal creatures called Arkiloth. This is an early technical test on Android only, not a full release; no launch date for the finished game has been announced.",
-      "title": "Bringer opens Android mobile tech alpha sign-ups for January 2027",
-      "url": "https://www.gematsu.com/2026/12/bringer-mobile-tech-alpha-for-android-set-for-january-2027",
-      "verified_at": "2026-12-28"
+      "source_published_at": "2026-12-31",
+      "summary": "Aniplex and French-Bread released a battle trailer for new playable character Satsuki Yumizuka and the opening animation for Melty Blood: Twi-Lumina on 31 December. Satsuki was announced as a roster addition in November; this is the first trailer built around her. The fighting game is due out on 22 April 2027 for PlayStation 5, Switch 2, PlayStation 4, Xbox One, Switch and PC via Steam.",
+      "title": "Melty Blood: Twi-Lumina shows Satsuki Yumizuka battle trailer and opening animation",
+      "url": "https://www.gematsu.com/2026/12/melty-blood-twi-lumina-satsuki-yumizuka-battle-trailer-opening-animation",
+      "verified_at": "2027-01-01"
     },
     {
       "category": "Gaming",
-      "event_date": "2026-12-26",
-      "source": "SteamDB",
-      "source_published_at": null,
-      "summary": "VRChat set a new all-time Steam concurrent-player record on 26 December, reaching 89,979 people on the platform at once according to SteamDB tracking, just short of 90,000 and about 13% above its previous Steam record from February 2026. The figure counts Steam users only: VRChat also runs on standalone Meta Quest headsets, iPhone and Android, and no headset is required, so its all-platform total is considerably higher and no all-platform figure for 26 December was published. The social platform first arrived on Steam in February 2017 and is still labelled early access, with no date set for leaving that stage.",
-      "title": "VRChat sets new all-time Steam peak of 89,979 concurrent players",
-      "url": "https://steamdb.info/app/438100/charts/",
-      "verified_at": "2026-12-28"
+      "event_date": "2026-12-31",
+      "source": "Hamster",
+      "source_published_at": "2026-12-30",
+      "summary": "Hamster launched Arcade Archives 2 Kung-Fu Taikun for PlayStation 5, Xbox Series and Switch 2, and Arcade Archives Kung-Fu Taikun for PlayStation 4 and Switch, on 31 December. The 1984 Seibu Kaihatsu action game has two players knocking on doors to pair items and reveal a golden egg. The Arcade Archives 2 version costs $9.99 and adds Time Attack Mode; the standard version is $7.99, with a $2.99 upgrade.",
+      "title": "Arcade Archives Kung-Fu Taikun launches 31 December",
+      "url": "https://hamster.co.jp/en/release/10299/",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-29",
+      "source": "MonsterVine",
+      "source_published_at": "2026-12-31",
+      "summary": "Gryphline announced in its 29 December anniversary program that Arknights: Endfield version 2.0, 'The Pallid's End', launches on 7 January 2027 as a free update. It adds the Gypsosia region with an explorable Rhodes Island landship, new operators Warfarin and Namtch, settlement management and a roguelike mode, alongside first-anniversary login rewards including a free 6-star operator selector. It arrives on PlayStation 5, PC, iOS and Android; exact maintenance timing was not yet posted.",
+      "title": "Arknights: Endfield version 2.0 'The Pallid's End' launches 7 January 2027",
+      "url": "https://monstervine.com/2026/12/arknights-endfield-2-0-release-date-anniversary-rewards/",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "category": "Gaming",
+      "event_date": "2026-12-29",
+      "source": "Gematsu",
+      "source_published_at": "2026-12-29",
+      "summary": "Owlcat Games delayed its party-based cRPG Warhammer 40,000: Dark Heresy on 29 December from 28 January to 25 February 2027, saying it needs a little more time to launch in the best possible state. It will release for PlayStation 5, Xbox Series and PC via Steam, Epic Games Store and GOG, with Switch 2 later. Founder's Packs stay on sale until 4 February and the founders' beta now closes on 11 February.",
+      "title": "Warhammer 40,000: Dark Heresy delayed to 25 February 2027",
+      "url": "https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027",
+      "verified_at": "2027-01-01"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2027-01-01"
 }
